@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<!--
+	Adluxe 2017
+	0.3 + Retina
+-->
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="authoring-tool" content="Adobe_Animate_CC">
+<meta name="alx" content="verion=0.4">
+<meta name="canas_id" content="canvas">
+<meta name="bg_color" content="rgba(0, 0, 0, 1.00)">
+<meta name="anim_container_id" content="alx-animation_container">
+<meta name="dom_overlay_id" content="alx-dom_overlay_container">
+<meta name="ad.size" content="width=990,height=250">
+<title>index</title>
+<!-- write your code here -->
+<script src="https://code.createjs.com/createjs-2015.11.26.min.js"></script>
+<!-- %%EXPORT_LIB_FROM%% -->
+<script>
+(function (cjs, an) {
+var p; // shortcut to reference prototypes
+var lib={};var ss={};var img={};
+lib.webFontTxtInst = {}; 
+var loadedTypekitCount = 0;
+var loadedGoogleCount = 0;
+var gFontsUpdateCacheList = [];
+var tFontsUpdateCacheList = [];
+var rect; // used to reference frame bounds
+lib.ssMetadata = [];
+lib.updateListCache = function (cacheList) {		
+	for(var i = 0; i < cacheList.length; i++) {		
+		if(cacheList[i].cacheCanvas)		
+			cacheList[i].updateCache();		
+	}		
+};		
+lib.addElementsToCache = function (textInst, cacheList) {		
+	var cur = textInst;		
+	while(cur != null && cur != exportRoot) {		
+		if(cacheList.indexOf(cur) != -1)		
+			break;		
+		cur = cur.parent;		
+	}		
+	if(cur != exportRoot) {		
+		var cur2 = textInst;		
+		var index = cacheList.indexOf(cur);		
+		while(cur2 != null && cur2 != cur) {		
+			cacheList.splice(index, 0, cur2);		
+			cur2 = cur2.parent;		
+			index++;		
+		}		
+	}		
+	else {		
+		cur = textInst;		
+		while(cur != null && cur != exportRoot) {		
+			cacheList.push(cur);		
+			cur = cur.parent;		
+		}		
+	}		
+};		
+lib.gfontAvailable = function(family, totalGoogleCount) {		
+	lib.properties.webfonts[family] = true;		
+	var txtInst = lib.webFontTxtInst && lib.webFontTxtInst[family] || [];		
+	for(var f = 0; f < txtInst.length; ++f)		
+		lib.addElementsToCache(txtInst[f], gFontsUpdateCacheList);		
+	loadedGoogleCount++;		
+	if(loadedGoogleCount == totalGoogleCount) {		
+		lib.updateListCache(gFontsUpdateCacheList);		
+	}		
+};		
+lib.tfontAvailable = function(family, totalTypekitCount) {		
+	lib.properties.webfonts[family] = true;		
+	var txtInst = lib.webFontTxtInst && lib.webFontTxtInst[family] || [];		
+	for(var f = 0; f < txtInst.length; ++f)		
+		lib.addElementsToCache(txtInst[f], tFontsUpdateCacheList);		
+	loadedTypekitCount++;		
+	if(loadedTypekitCount == totalTypekitCount) {		
+		lib.updateListCache(tFontsUpdateCacheList);		
+	}		
+};
+// symbols:
+(lib.logo = function() {
+	this.initialize(img.logo);
+}).prototype = p = new cjs.Bitmap();
+p.nominalBounds = new cjs.Rectangle(0,0,190,60);
+(lib.pic1 = function() {
+	this.initialize(img.pic1);
+}).prototype = p = new cjs.Bitmap();
+p.nominalBounds = new cjs.Rectangle(0,0,1200,290);
+(lib.pic2 = function() {
+	this.initialize(img.pic2);
+}).prototype = p = new cjs.Bitmap();
+p.nominalBounds = new cjs.Rectangle(0,0,1200,300);// helper functions:
+function mc_symbol_clone() {
+	var clone = this._cloneProps(new this.constructor(this.mode, this.startPosition, this.loop));
+	clone.gotoAndStop(this.currentFrame);
+	clone.paused = this.paused;
+	clone.framerate = this.framerate;
+	return clone;
+}
+function getMCSymbolPrototype(symbol, nominalBounds, frameBounds) {
+	var prototype = cjs.extend(symbol, cjs.MovieClip);
+	prototype.clone = mc_symbol_clone;
+	prototype.nominalBounds = nominalBounds;
+	prototype.frameBounds = frameBounds;
+	return prototype;
+	}
+(lib.t3 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f("#FFFFFF").s().p("ACgAtIAAgPIgvAAIAAAPIgJAAIAAgXIAFAAIAEgGIADgHIACgRIACgkIArAAIAABCIAGAAIAAAXgAB/gIIgCASQgCAHgDAFIAiAAIAAg6IgZAAgAl5AtIAAgPIgvAAIAAAPIgJAAIAAgXIAFAAIAEgGIADgHIACgRIACgkIArAAIAABCIAGAAIAAAXgAmagIIgCASQgCAHgDAFIAiAAIAAg6IgZAAgAGRAeIgFgBIgFgEIgEgEQgCgDgDgJIgCgOIACgPIAFgMIAEgFIAFgDIAFgBIAGgBIAGABIAGABIAEADIAEAFQAEAHABAFIACAPQAAAKgCAEQgCAJgDADIgEAEIgEAEIgGABIgGABIgGgBgAGPggQgDACgCAEQgDADgBAGIgBAMIABAKQABAGADAEQACAEADACQAEACAEAAQAFAAADgCQAEgCACgEIADgKIABgKIgBgMQgBgGgCgDQgCgEgEgCQgDgCgFAAQgEAAgEACgAAnAdQgEgCgDgEQgEgDgBgGQgCgFAAgGQAAgFACgGQABgFAEgEQADgDAEgCQAFgDAGAAIAHACQAEAAADACIAFAFIADAFIgHAEQgCgFgEgCQgEgDgFAAQgEAAgDACIgFADQgCADgBAEQgBAEAAAEQAAAFABAEIADAGIAFAEQADACAEgBQAFABAEgDQAEgDACgFIAHAEIgDAFIgFAGIgHACIgHABQgGAAgFgCgAhPAeIgGgBIgFgEIgEgEIAFgGQADAEAEADQAFABAEAAIAGgBIAEgBQAEgDAAgEQAAgDgCgCQgDgDgFAAIgMAAIAAgHIALAAQAEAAACgCQADgCAAgDQAAgEgDgCQgDgDgGAAQgEAAgEACQgDABgCADIgGgFQADgFAFgBIALgDQAFAAAEACQAEABACACQADACABADIACAGQAAAEgCADIgGAEQAFACACADQADADAAAEIgBAHIgFAGIgHADIgKABIgGgBgAiJAdQgEgBgDgFQgEgDgBgGQgCgFAAgGQAAgFACgGQABgFAEgEQADgEAEgCQAFgCAGAAQAFAAAEACQAFACADAEQADADACAGQABAFAAAEIAAAEIgnAAQAAAFACADQABAEACACIAFADQADACAEgBQAFAAAEgBQAEgCACgFIAGAGIgEADIgFAEIgGACIgHABQgGAAgFgCgAhwgBIgBgGIgDgGIgFgDIgFgBIgGABIgFADIgDAFIgCAHIAeAAIAAAAgAkEAdQgEgBgDgFQgEgDgBgGQgCgFAAgGQAAgFACgGQABgFAEgEQADgEAEgCQAFgCAGAAQAFAAAEACQAFACADAEQADADACAGQABAFAAAEIAAAEIgnAAQAAAFACADQABAEACACIAFADQADACAEgBQAFAAAEgBQAEgCACgFIAGAGIgEADIgFAEIgGACIgHABQgGAAgFgCgAjrgBIgBgGIgDgGIgFgDIgFgBIgGABIgFADIgDAFIgCAHIAeAAIAAAAgAFMAeIAAAAIAdg/IgjAAIAAgIIAtAAIAAAHIgcBAgAExAeIAAgfIAAgLIAAAAQgBADgFAGIgZAhIgIAAIAAg1IAJAAIAAAeQAAAIgBADIABAAIAGgJIAZggIAHAAIAAA1gAD2AeIgUgZIgFAAIAAAZIgJAAIAAgZIgGAAIgUAZIgLAAIAAAAIAYgcIgVgZIAAAAIALAAIARAWIAGAAIAAgWIAJAAIAAAWIAFAAIASgWIAKAAIAAAAIgUAZIAXAcIAAAAgAACAeIAAgfIAAgLIAAAAQgBADgEAGIgZAhIgIAAIAAg1IAJAAIAAAeQAAAIgBADIABAAIAGgJIAYggIAHAAIAAA1gAiuAeIAAgYIgdAAIAAAYIgJAAIAAg1IAJAAIAAAWIAdAAIAAgWIAIAAIAAA1gAkjAeIgUgZIgFAAIAAAZIgJAAIAAgZIgGAAIgUAZIgLAAIAAAAIAYgcIgVgZIAAAAIALAAIARAWIAGAAIAAgWIAJAAIAAAWIAFAAIASgWIAKAAIAAAAIgUAZIAXAcIAAAAg");
+	this.shape.setTransform(45.6,9.1);
+	this.timeline.addTween(cjs.Tween.get(this.shape).wait(1));
+}).prototype = getMCSymbolPrototype(lib.t3, rect = new cjs.Rectangle(0,0,100,17.6), [rect]);
+(lib.t1_4 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f("#FFFFFF").s().p("AgKA+QgFgBgEgDIgIgFQgFgEgDgEQgEgFgEgPQgCgHgBgSQAAgIADgRIADgKIAFgJIAIgIIAIgGQAEgCAFgBIAKgBIALABQAFABAEACQAFACADAEIAIAIIAEAJIAFAKQACARAAAIQgBASgBAHQgFAPgEAFQgEAEgEAEQgDADgFACQgEADgFABQgFABgGAAIgKgBgAgIg0IgIADQgHADgFAIQgEAHgDAKQgCAKAAALQAAAMACAJQADALAEAGQAFAIAHAEQAEACAEABQAEABAEAAQAFAAAEgBQAFgBADgCQAHgEAFgIQAEgGADgLQADgJgBgMQABgLgDgKQgDgKgEgHQgFgIgHgDIgIgDIgJgBIgIABg");
+	this.shape.setTransform(171,12.5);
+	this.shape_1 = new cjs.Shape();
+	this.shape_1.graphics.f("#FFFFFF").s().p("AgYA9IAAAAIAzhwIhCAAIAAgJIBPAAIAAACIg2B3g");
+	this.shape_1.setTransform(161,12.4);
+	this.shape_2 = new cjs.Shape();
+	this.shape_2.graphics.f("#FFFFFF").s().p("AgIA+QgGgBgFgDIgLgGIgJgHIgHgKQgEgFgCgFIgDgNIgBgMIABgMQAAgGADgGQACgFAEgFIAHgJIAJgJIAKgGIALgDIAMgBQAJAAAIACQAHACAIAEQAGADAFAHQAFAFAEAGIgHAGQgDgHgEgEQgGgFgFgDQgGgDgHgDQgHgBgHAAIgKABIgKADIgJAFIgIAHQgHAKgDAGQgDAOAAAHIABALIACAKIAFAJIAGAIIAHAHIAJAEIALAEQAFABAGAAIANgBIAMgFIALgFIAHgHIAAgfIgaAAIAAgIIAjAAIAAArIgLAKIgMAHIgPAFIgOABQgHAAgGgBg");
+	this.shape_2.setTransform(149.9,12.5);
+	this.shape_3 = new cjs.Shape();
+	this.shape_3.graphics.f("#FFFFFF").s().p("AgNA8QgHgCgEgFQgFgFgEgGQgCgFgCgHIAIgDQACAGADAFQACAFAEAEQAEADAFACQAFACAFAAQAHAAAEgCQAGgCADgDQAEgEACgFQACgEAAgGQAAgFgBgEQgCgDgDgEQgDgDgEgCIgKgFIgMgCQgFgCgEgDIgJgHIgFgJQgBgEAAgGQAAgGADgGQABgFAFgFQAFgFAGgCQAGgCAHAAQAGAAAGACQAGACAFAEIAHAIQADAEABAFIgIADQgBgEgDgEQgCgEgEgCIgIgEIgIgBQgEAAgFABQgEACgEADQgEADgBAEQgCAEAAAFQAAAEABAEIAEAGQAFAFAIADIAMAEIAMAFQAGADADAEQAEAEACAGQACAFAAAGQAAAHgCAGQgDAGgFAGQgFAFgGACQgIADgIAAQgHAAgHgDg");
+	this.shape_3.setTransform(133.9,12.5);
+	this.shape_4 = new cjs.Shape();
+	this.shape_4.graphics.f("#FFFFFF").s().p("AgDA9IAAh5IAIAAIAAB5g");
+	this.shape_4.setTransform(127.2,12.4);
+	this.shape_5 = new cjs.Shape();
+	this.shape_5.graphics.f("#FFFFFF").s().p("AgNA8QgGgCgFgFQgFgFgDgGQgDgFgCgHIAIgDQABAGAEAFQACAFAEAEQAEADAFACQAFACAFAAQAHAAAFgCQAFgCAEgDQADgEACgFQACgEAAgGQAAgFgBgEQgCgDgDgEQgDgDgEgCIgKgFIgLgCQgGgCgEgDIgIgHIgGgJQgBgEAAgGQAAgGACgGQACgFAFgFQAEgFAHgCQAGgCAHAAQAHAAAFACQAGACAFAEIAHAIQADAEABAFIgIADQgBgEgDgEQgCgEgEgCIgHgEIgJgBQgEAAgFABQgEACgEADQgDADgCAEQgCAEAAAFQAAAEABAEIAEAGQAFAFAIADIAMAEIANAFQAFADAEAEQADAEACAGQACAFAAAGQAAAHgDAGQgCAGgFAGQgFAFgHACQgGADgJAAQgHAAgHgDg");
+	this.shape_5.setTransform(120.2,12.5);
+	this.shape_6 = new cjs.Shape();
+	this.shape_6.graphics.f("#FFFFFF").s().p("AgdA9IAAh5IA7AAIAAAJIgyAAIAAAvIAuAAIAAAIIguAAIAAAxIAyAAIAAAIg");
+	this.shape_6.setTransform(111.6,12.4);
+	this.shape_7 = new cjs.Shape();
+	this.shape_7.graphics.f("#FFFFFF").s().p("AAwA/IhYhpIAABnIgJAAIAAh7IADAAIBYBoIAAhnIAJAAIAAB8g");
+	this.shape_7.setTransform(100.1,12.5);
+	this.shape_8 = new cjs.Shape();
+	this.shape_8.graphics.f("#FFFFFF").s().p("AgdA9IAAh5IA7AAIAAAJIgyAAIAAAvIAuAAIAAAIIguAAIAAAxIAyAAIAAAIg");
+	this.shape_8.setTransform(89.2,12.4);
+	this.shape_9 = new cjs.Shape();
+	this.shape_9.graphics.f("#FFFFFF").s().p("AgIA+QgGgBgFgDIgMgGIgJgHIgGgKQgEgFgCgFIgDgNIgCgMIACgMQABgGACgGQACgFAEgFIAGgJIAJgJIALgGIAMgDIALgBQAKAAAHACQAHACAIAEQAGADAFAHQAGAFADAGIgHAGQgDgHgFgEQgFgFgFgDQgGgDgGgDQgIgBgHAAIgKABIgKADIgJAFIgIAHQgIAKgBAGQgEAOgBAHIACALIADAKIAEAJIAGAIIAIAHIAJAEIAKAEQAGABAEAAIAOgBIAMgFIAKgFIAIgHIAAgfIgaAAIAAgIIAjAAIAAArIgLAKIgMAHIgOAFIgQABQgFAAgHgBg");
+	this.shape_9.setTransform(77.7,12.5);
+	this.shape_10 = new cjs.Shape();
+	this.shape_10.graphics.f("#FFFFFF").s().p("AgxBPIAAh8IAJAAIAABnIBYhoIADAAIAAB7IgJAAIAAhnIhZBpgAgIg2QgEgBgEgDQgEgDgCgEQgEgEgCgGIAIgDIAFAIQACAEADACQAFADAFAAQAHAAAGgDQACgCACgEIAFgIIAIADQgCAGgDAEQgDAEgEADQgDADgFABIgKABIgIgBg");
+	this.shape_10.setTransform(59.7,10.9);
+	this.shape_11 = new cjs.Shape();
+	this.shape_11.graphics.f("#FFFFFF").s().p("AAqA9IAAh5IAJAAIAAB5gAgyA9IAAh5IAJAAIAAA3IATAAQAKgBAIADQAHACAFAEQAFAEADAHQADAGAAAHQAAAIgDAGQgDAGgFAFQgFAEgHADQgIACgKAAgAgpA1IATAAQAIAAAGgCQAGgCADgDQAEgDACgFQACgFAAgGQAAgFgCgFQgCgFgEgDQgDgDgGgCQgGgCgIAAIgTAAg");
+	this.shape_11.setTransform(46,12.4);
+	this.shape_12 = new cjs.Shape();
+	this.shape_12.graphics.f("#FFFFFF").s().p("AgjA9IAAh5IAeAAQAHAAAHACQAHACAEAEQAFAEADAGQACAGAAAHQAAAFgBAEIgDAHIgGAGIgHAEIAJADIAHAHQADAEACAFQACAFAAAGQAAAHgDAGQgDAHgFAEQgFAFgHADQgIACgIAAgAgaA1IAXAAQAGAAAGgCQAGgCAEgEQADgDACgFQACgFAAgFQAAgGgCgFQgCgFgDgDQgEgEgGgBQgGgCgGAAIgXAAgAgagHIAUAAQAGAAAEgBQAGgCADgDQAEgCACgFQACgEAAgFQAAgGgCgEQgCgEgEgDQgDgDgGgBIgKgBIgUAAg");
+	this.shape_12.setTransform(34.6,12.4);
+	this.shape_13 = new cjs.Shape();
+	this.shape_13.graphics.f("#FFFFFF").s().p("AgMA+IgMgEIgLgGIgJgHIgGgKQgEgFgCgFIgDgNIgCgMIACgMQABgGACgGQACgFAEgFIAGgJIAJgJIALgGIAMgDIAMgBIANABIAMADIAKAGIAJAJIAHAJIAGAKIAEAMIAAAMIAAAMIgEANIgGAKIgHAKIgJAHIgKAGQgGADgGABQgHABgGAAIgMgBgAgLg0IgJADIgJAFIgIAHIgGAHIgEAJQgEAOgBAHIACALIADAKIAEAJIAGAIIAIAHIAJAEIAJAEQAGABAFAAIALgBIAKgEIAJgEIAHgHIAHgIIAFgJIACgKIABgLQAAgHgDgOIgFgJIgHgHIgHgHIgJgFIgKgDIgLgBIgLABg");
+	this.shape_13.setTransform(22.3,12.5);
+	this.shape_14 = new cjs.Shape();
+	this.shape_14.graphics.f("#FFFFFF").s().p("AAoA9IAAg5IhPAAIAAA5IgJAAIAAh5IAJAAIAAA4IBPAAIAAg4IAJAAIAAB5g");
+	this.shape_14.setTransform(8.6,12.4);
+	this.timeline.addTween(cjs.Tween.get({}).to({state:[]}).to({state:[{t:this.shape_14},{t:this.shape_13},{t:this.shape_12},{t:this.shape_11},{t:this.shape_10},{t:this.shape_9},{t:this.shape_8},{t:this.shape_7},{t:this.shape_6},{t:this.shape_5},{t:this.shape_4},{t:this.shape_3},{t:this.shape_2},{t:this.shape_1},{t:this.shape}]},59).wait(1));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(0,0,188,26.3);
+p.frameBounds = [rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.t1_2a = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f("#FFFFFF").s().p("AgJA0IgIgDIgHgFIgGgGIgEgHIgEgJIgCgWQgBgHADgNIAEgJIAEgIIAGgHIAHgEIAIgDIAJgBIAKABIAHADIAIAEIAGAHIAEAIIAEAJQACANAAAHQgBAPgBAHIgEAJIgEAHIgGAGIgIAFIgHADIgKABIgJgBgAgMgkQgEADgEAFQgEAGgBAHQgCAHAAAIQAAAJACAHQABAHAEAGQAEAFAEADQAGADAGAAQAHAAAGgDQAEgDAEgFQADgGACgHQACgHAAgJQAAgIgCgHQgCgHgDgGQgEgFgEgDQgGgDgHAAQgGAAgGADg");
+	this.shape.setTransform(144,10.7);
+	this.shape_1 = new cjs.Shape();
+	this.shape_1.graphics.f("#FFFFFF").s().p("AgXAzIAAAAIAnhZIgxAAIAAgMIBEAAIAAACIgrBjg");
+	this.shape_1.setTransform(135.7,10.7);
+	this.shape_2 = new cjs.Shape();
+	this.shape_2.graphics.f("#FFFFFF").s().p("AgGAzIgKgCQgFgCgEgDIgIgGIgGgIIgFgJIgDgKIgBgLIABgKIADgKIAFgJIAGgIIAHgGIAJgFIAKgDIAKgBQAHAAAHACQAHACAFADQAGADAEAEQAFAFADAGIgKAHIgGgIIgIgFIgJgFIgLAAQgIgBgHADQgHAEgEAEQgFAGgDAIQgDAGAAAIQAAAJADAGQADAIAFAGQAFAFAHACIAIADIAHABQAHAAALgEQAIgDAFgFIAAgUIgUAAIAAgLIAiAAIAAAlIgJAHIgLAHIgMADQgGACgHAAIgKgCg");
+	this.shape_2.setTransform(126.3,10.7);
+	this.shape_3 = new cjs.Shape();
+	this.shape_3.graphics.f("#FFFFFF").s().p("AgMAzQgFgCgFgFIgIgIIgFgKIALgFIAEAHIAGAGQADADAEACIAIABIAJgBIAGgEIAEgFIACgHQAAgHgEgEIgFgEIgIgCIgJgDIgKgDIgIgGIgFgHQgCgFAAgFQAAgGACgGQADgEAEgFQAEgDAGgCQAGgDAGAAQAGAAAFACIAKAEQAEADADAEIAFAHIgLAGQgEgGgFgDQgGgDgHAAIgGAAIgGADIgDAFQgCADAAAEQAAAFAEADQADAEAHABIAJADIAMAEIAJAGQADADACAGQACAEAAAGQAAAGgDAGQgCAGgFAEQgEAEgHADQgGACgIAAQgGAAgHgCg");
+	this.shape_3.setTransform(113.1,10.7);
+	this.shape_4 = new cjs.Shape();
+	this.shape_4.graphics.f("#FFFFFF").s().p("AgGAzIAAhlIANAAIAABlg");
+	this.shape_4.setTransform(107.1,10.7);
+	this.shape_5 = new cjs.Shape();
+	this.shape_5.graphics.f("#FFFFFF").s().p("AgMAzQgFgCgFgFIgIgIIgFgKIALgFIAEAHIAGAGQADADAEACIAIABIAJgBIAGgEIAEgFIACgHQAAgHgEgEIgFgEIgIgCIgJgDIgKgDIgIgGIgFgHQgCgFAAgFQAAgGACgGQADgEAEgFQAEgDAGgCQAGgDAGAAQAGAAAFACIAKAEQAEADADAEIAFAHIgLAGQgEgGgFgDQgGgDgHAAIgGAAIgGADIgDAFQgCADAAAEQAAAFAEADQADAEAHABIAJADIAMAEIAJAGQADADACAGQACAEAAAGQAAAGgDAGQgCAGgFAEQgEAEgHADQgGACgIAAQgGAAgHgCg");
+	this.shape_5.setTransform(100.9,10.7);
+	this.shape_6 = new cjs.Shape();
+	this.shape_6.graphics.f("#FFFFFF").s().p("AgaAzIAAhlIA0AAIAAAMIgmAAIAAAhIAjAAIAAALIgjAAIAAAhIAmAAIAAAMg");
+	this.shape_6.setTransform(93.5,10.7);
+	this.shape_7 = new cjs.Shape();
+	this.shape_7.graphics.f("#FFFFFF").s().p("AAoA1IhFhJIAABHIgOAAIAAhnIAEAAIBFBKIAAhIIANAAIAABng");
+	this.shape_7.setTransform(84,10.7);
+	this.shape_8 = new cjs.Shape();
+	this.shape_8.graphics.f("#FFFFFF").s().p("AgaAzIAAhlIA0AAIAAAMIgmAAIAAAhIAkAAIAAALIgkAAIAAAhIAmAAIAAAMg");
+	this.shape_8.setTransform(74.9,10.7);
+	this.shape_9 = new cjs.Shape();
+	this.shape_9.graphics.f("#FFFFFF").s().p("AgGAzIgKgCQgFgCgEgDIgIgGIgGgIIgFgJIgDgKIgBgLIABgKIADgKIAFgJIAGgIIAHgGIAJgFIAKgDIAKgBQAHAAAHACQAHACAFADQAGADAEAEQAFAFADAGIgKAHIgGgIIgIgFIgJgFIgLAAQgIgBgHADQgHAEgEAEQgFAGgDAIQgDAGAAAIQAAAJADAGQADAIAFAGQAFAFAHACIAIADIAHABQAHAAALgEQAIgDAFgFIAAgUIgUAAIAAgLIAiAAIAAAlIgJAHIgLAHIgMADQgGACgHAAIgKgCg");
+	this.shape_9.setTransform(65.3,10.7);
+	this.shape_10 = new cjs.Shape();
+	this.shape_10.graphics.f("#FFFFFF").s().p("AgrBDIAAhnIAOAAIAABHIBFhJIADAAIAABnIgNAAIAAhIIhFBKgAgIgsIgHgEIgFgGIgFgHIAJgFQADAHAEADQAFADAEAAQAEAAAFgDQAEgDADgHIAJAFIgEAHIgGAGIgHAEIgIABIgIgBg");
+	this.shape_10.setTransform(50.7,9.3);
+	this.shape_11 = new cjs.Shape();
+	this.shape_11.graphics.f("#FFFFFF").s().p("AAiAzIAAhlIANAAIAABlgAguAzIAAhlIANAAIAAArIAOAAQAJAAAGACQAGACAFADQAEAEACAFQACAFABAIQgBAGgCAFQgCAGgEAEQgFAEgGACQgGACgJAAgAghAnIAOAAIAJgBQAEgCADgCQACgCABgDQABgEAAgDQAAgFgBgDIgDgFQgDgCgEgBIgJgBIgOAAg");
+	this.shape_11.setTransform(39,10.7);
+	this.shape_12 = new cjs.Shape();
+	this.shape_12.graphics.f("#FFFFFF").s().p("AgfAzIAAhlIAcAAQAGAAAGACQAFACAFADQAEADACAFQACAGAAAGQAAAGgDAGQgEAFgGAEIAHACIAGAGQACADABAEQACAEAAAFQAAAGgDAGQgCAFgFAEQgEAEgGACQgHACgGAAgAgRAnIAPAAQAEAAAEgBQAEgCACgCQADgCABgDQACgEAAgDQAAgFgCgDIgEgGIgGgDIgIgBIgPAAgAgRgHIAMAAIAHgBQAEgBACgCIAEgFIABgGIgBgHIgEgFQgCgCgEgBIgHgBIgMAAg");
+	this.shape_12.setTransform(29.2,10.7);
+	this.shape_13 = new cjs.Shape();
+	this.shape_13.graphics.f("#FFFFFF").s().p("AgKAzIgKgCQgFgCgEgDIgHgGIgGgIIgFgJIgDgKIgBgLIABgKIADgKIAFgJIAGgIIAHgGIAJgFIAKgDIAKgBIALABIAKADIAIAFIAIAGIAGAIIAFAJIADAKIABAKIgBALIgDAKIgFAJIgGAIIgIAGQgEADgEACIgKACIgLACIgKgCgAgPgkQgHAEgEAEQgFAGgDAIQgDAGAAAIQAAAJADAGQADAIAFAGQAEAFAHACQAHAEAIAAQAIAAAHgEQAHgCAFgFQAFgGADgIQACgGAAgJQAAgIgCgGQgDgIgFgGQgFgEgHgEQgHgDgIABQgIgBgHADg");
+	this.shape_13.setTransform(18.9,10.7);
+	this.shape_14 = new cjs.Shape();
+	this.shape_14.graphics.f("#FFFFFF").s().p("AAdAzIAAgtIg5AAIAAAtIgNAAIAAhlIANAAIAAAtIA5AAIAAgtIANAAIAABlg");
+	this.shape_14.setTransform(7.6,10.7);
+	this.timeline.addTween(cjs.Tween.get({}).to({state:[{t:this.shape_14},{t:this.shape_13},{t:this.shape_12},{t:this.shape_11},{t:this.shape_10},{t:this.shape_9},{t:this.shape_8},{t:this.shape_7},{t:this.shape_6},{t:this.shape_5},{t:this.shape_4},{t:this.shape_3},{t:this.shape_2},{t:this.shape_1},{t:this.shape}]}).wait(1));
+}).prototype = getMCSymbolPrototype(lib.t1_2a, rect = new cjs.Rectangle(0,0,173.1,22.6), [rect]);
+(lib.t1_1c = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 2
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f("#FFFFFF").s().p("AouC/IAAgYIhgAAIAAAYIgJAAIAAghIAJAAIAvhzIACAAIAuBzIAKAAIAAAhgAo4CeIgnhgIglBgIBMAAgAs/CnIgLgDIgLgGIgJgIIgHgJQgEgFgCgGIgDgMIgBgMIABgNQABgGACgGQACgGAEgFIAHgJIAJgIIALgGIALgDIAOgBQAIAAAJACQAIACAHAFQAIAEAFAGQAGAHADAHIgHAEQgDgGgFgFQgFgGgGgEQgGgDgIgCQgGgCgIAAIgMABIgKADIgJAFIgIAGIgFAIIgFAJQgEAOAAAIIABALIADAKIAFAJIAFAIIAIAGIAJAFIAKADQAFACAHAAQAIAAAGgCQAIgCAGgEQAGgEAFgFQAFgGADgGIAHAEQgDAIgGAGQgFAGgIAEQgHAFgIACQgJADgIAAIgOgCgAkeCnIAAgPIAPAAIAAAPgAlFCnIAAg6IhPAAIAAA6IgJAAIAAh7IAJAAIAAA5IBPAAIAAg5IAJAAIAAB7gAm8CnIgNgiIg8AAIgPAiIgKAAIA1h8IADAAIA0B8gAnNB9IgbhAIgaBAIA1AAgArjCnIAAh7IA8AAIAAAJIgzAAIAAAwIAwAAIAAAIIgwAAIAAAxIAzAAIAAAJgAHegKIAAgZIhgAAIAAAZIgJAAIAAghIAJAAIAuh0IADAAIAvB0IAJAAIAAAhgAHUgrIgnhhIglBhIBMAAgAMLghIAAh8IAJAAIAABnIBZhpIADAAIAAB8IgJAAIAAhnIhZBpgAEdgiIgMgEIgKgGIgJgHIgHgKQgEgFgCgFIgDgMIgBgNIABgNQABgGACgFQACgGAEgFIAHgJIAJgIIAKgGIAMgEIANgBIAMABIAMAEIALAGIAJAIIAHAJIAGALIADALIABANIgBANIgDAMIgGAKIgHAKIgJAHIgLAGQgFADgHABQgFABgHAAIgNgBgAEeiVIgKADIgJAFIgHAHIgGAHIgFAKQgDANAAAIIABALIACAKIAFAKIAGAHIAHAHIAJAFIAKADQAGABAGAAIALgBIAKgDIAJgFIAIgHIAGgHIAFgKIACgKIABgLQAAgIgDgNIgFgKIgGgHIgIgHIgJgFIgKgDIgLgBIgMABgAALghIAAh8IAJAAIAABnIBahpIACAAIAAB8IgJAAIAAhnIhZBpgAk5giIgMgEIgLgGIgJgHIgHgKQgDgFgCgFIgEgMIgBgNIABgNQABgGADgFQACgGADgFIAHgJIAJgIIALgGIAMgEIANgBIAMABIANAEIAKAGIAJAIIAIAJIAFALIAEALIABANIgBANIgEAMIgFAKIgIAKIgJAHIgKAGQgGADgHABQgGABgGAAIgNgBgAk3iVIgKADIgJAFIgIAHIgGAHIgEAKQgFANAAAIIABALIAEAKIAEAKIAGAHIAIAHIAJAFIAKADQAFABAGAAIALgBIAKgDIAJgFIAHgHIAHgHIAEgKIADgKIABgLQAAgIgEgNIgEgKIgHgHIgHgHIgJgFIgKgDIgLgBIgLABgAq8giIgMgEIgLgGIgJgHIgHgKQgDgFgCgFIgEgMIgBgNIABgNQABgGADgFQACgGADgFIAHgJIAJgIIALgGIAMgEIANgBIAMABIANAEIAKAGIAJAIIAIAJIAFALIAEALIABANIgBANIgEAMIgFAKIgIAKIgJAHIgKAGQgGADgHABQgGABgGAAIgNgBgAq6iVIgKADIgJAFIgIAHIgGAHIgEAKQgFANAAAIIABALIAEAKIAEAKIAGAHIAIAHIAJAFIAKADQAFABAGAAIALgBIAKgDIAJgFIAHgHIAHgHIAEgKIADgKIABgLQAAgIgEgNIgEgKIgHgHIgHgHIgJgFIgKgDIgLgBIgLABgALfgjIAAh6IAJAAIAAB6gAKCgjIAAh6IAJAAIAAA3IATAAQAKgBAIADQAHACAGAFQAFAEACAHQADAGABAHQgBAIgDAGQgCAGgFAFQgGAEgHADQgIACgKAAgAKLgrIATAAQAHAAAHgCQAGgCAEgDQAEgDACgFQACgFAAgGQAAgFgCgFQgCgFgEgDQgEgDgGgCQgHgCgHAAIgTAAgAJWgjIAAg5IhQAAIAAA5IgJAAIAAh6IAJAAIAAA4IBQAAIAAg4IAJAAIAAB6gACTgjIAAh6IAdAAQAJAAAHACQAGACAFAEQAFAEADAGQACAGAAAHQAAAFgCAEIgCAHIgGAGIgIAEIAJAEIAIAHQADAEACAFQACAFAAAGQAAAHgEAGQgCAHgFAEQgGAFgHADQgHACgJAAgACcgrIAWAAQAIAAAGgCQAGgCAEgEQADgDACgFQACgFAAgFQAAgGgCgFQgCgFgDgDQgEgEgGgBQgGgCgIAAIgWAAgACchoIATAAQAHAAAFgBQAGgCADgDQAEgCACgFQABgEAAgFQAAgGgBgEQgCgEgEgDQgDgDgGgBIgMgBIgTAAgAhSgjIAAh6IAhAAQAJAAAGACQAIACAFAEQAEAEADAGQADAHAAAHQAAAIgDAGQgDAHgEAEQgFAEgIACQgGACgJAAIgYAAIAAA5gAhJhlIAYAAQAGAAAFgBQAGgCAEgDQAEgDACgEQABgFAAgGQAAgGgBgEQgCgFgEgDQgEgDgGgBIgLgBIgYAAgAh+gjIAAhxIhNAAIAABxIgJAAIAAh6IBfAAIAAB6gAmNgjIAAg5IhQAAIAAA5IgJAAIAAh6IAJAAIAAA4IBQAAIAAg4IAJAAIAAB6gAoEgjIgshpIgsBpIgKAAIA1h8IACAAIA1B8gAsQgjIAAhxIhNAAIAABxIgJAAIAAh6IBfAAIAAB6gAM1imQgEgCgEgDQgEgCgDgFQgDgEgCgFIAIgDIAFAIQABADADACQAGAEAGAAQAHAAAFgEQADgCACgDIAEgIIAIADQgBAFgEAEQgDAFgDACQgEADgEACIgKABIgJgBg");
+	this.shape.setTransform(90.9,22.1);
+	this.timeline.addTween(cjs.Tween.get(this.shape).wait(1));
+}).prototype = getMCSymbolPrototype(lib.t1_1c, rect = new cjs.Rectangle(0,0,188,46.5), [rect]);
+(lib.t1_1a = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f("#FFFFFF").s().p("ALXCvIAAgYIhhAAIAAAYIgJAAIAAggIAKAAIAuh0IADAAIAuB0IAKAAIAAAggALNCPIgnhhIgmBhIBNAAgAIWCYIgMgEIgLgGIgJgHIgHgKQgDgFgCgFIgEgNIgBgMIABgNQABgGADgGQACgFADgFIAHgJIAJgJIALgGIAMgDIANgBIAMABIAMADIALAGIAJAJIAHAJIAGAKIADAMIABANIgBAMIgDANIgGAKIgHAKIgJAHIgLAGQgFADgHABQgGABgGAAIgNgBgAIXAlIgKADIgJAFIgHAHIgGAHIgFAJQgEAOAAAIIABALIADAKIAFAJIAGAIIAHAHIAJAEIAKAEQAGABAGAAIALgBIAKgEIAJgEIAHgHIAHgIIAEgJIADgKIABgLQAAgIgEgOIgEgJIgHgHIgHgHIgJgFIgKgDIgLgBIgMABgArQCYIgMgEIgLgGIgJgHIgHgKQgDgFgCgFIgEgNIgBgMIABgNQABgGADgGQACgFADgFIAHgJIAJgJIALgGIAMgDIANgBIAMABIAMADIALAGIAJAJIAHAJIAGAKIADAMIABANIgBAMIgDANIgGAKIgHAKIgJAHIgLAGQgFADgHABQgGABgGAAIgNgBgArPAlIgKADIgJAFIgHAHIgGAHIgFAJQgEAOAAAIIABALIADAKIAFAJIAGAIIAHAHIAJAEIAKAEQAGABAGAAIALgBIAKgEIAJgEIAHgHIAHgIIAEgJIADgKIABgLQAAgIgEgOIgEgJIgHgHIgHgHIgJgFIgKgDIgLgBIgMABgANICXIAAgPIAPAAIAAAPgAL2CXIAAh7IA7AAIAAAJIgyAAIAAAwIAvAAIAAAIIgvAAIAAAyIAyAAIAAAIgAHCCXIAAhiIg1BVIgDAAIg1hVIAABiIgJAAIAAh8IADAAIA9BhIA8hhIADAAIAAB8gAC8CXIAAh7IAeAAQAIAAAHACQAHADAEAEQAFAEADAGQACAFAAAIQAAAEgBAEIgDAHIgGAHIgHADIAJAFIAHAHQADADACAGQACAEAAAHQAAAHgDAGQgDAGgFAFQgFAFgHACQgIADgJAAgADFCPIAXAAQAHAAAGgDQAGgBAEgEQADgDACgFQACgFAAgFQAAgHgCgEQgCgFgDgDQgEgEgGgCQgGgBgHAAIgXAAgADFBSIAUAAQAGAAAFgBQAGgCADgDQAEgDACgEQACgEAAgGQAAgFgCgEQgCgEgEgDQgDgDgGgCIgLgBIgUAAgAA2CXIAAh7IA8AAIAAAJIgzAAIAAAwIAvAAIAAAIIgvAAIAAAyIAzAAIAAAIgAAKCXIAAg6IhOAAIAAA6IgJAAIAAh7IAJAAIAAA5IBOAAIAAg5IAJAAIAAB7gAjTCXIAAh7IA7AAIAAAJIgyAAIAAAwIAvAAIAAAIIgvAAIAAAyIAyAAIAAAIgAmdCXIAAh7IAJAAIAABzIBGAAIAAhzIAJAAIAABzIBGAAIAAhzIAJAAIAAB7gAn6CXIAAh7IAJAAIAAA3IAUAAQAKAAAIACQAHADAGAEQAFAFACAGQADAHAAAHQAAAHgDAHQgCAGgFAFQgGAEgHACQgIADgKAAgAnxCPIATAAQAIAAAHgDQAGgBAEgDQAEgEACgEQACgFAAgGQAAgFgCgFQgCgFgEgDQgEgDgGgCQgHgCgIAAIgTAAgAoYCXIgshpIgsBpIgKAAIA1h8IACAAIA1B8gAtWCXIAAh7IA9AAIAAAJIg0AAIAAAuIATAAQAKAAAIACQAIADAFAEQAFAFADAGQADAHAAAHQAAAHgDAHQgDAGgFAFQgFAEgIACQgIADgKAAgAtNCPIATAAQAIAAAGgDQAGgBAEgDQAEgEACgEQACgFAAgGQAAgFgCgFQgCgFgEgDQgEgDgGgCQgGgCgIAAIgTAAgAkjgyIgMgDIgKgHIgJgHIgHgKQgEgEgCgGIgDgMIgBgNIABgMQABgGACgGQACgGAEgFIAHgJIAJgIIAKgGIAMgEIANgBIANABIAMAEIAKAGIAJAIIAIAJIAFALIAEAMIABAMIgBANIgEAMIgFAKIgIAKIgJAHIgKAHQgGACgGABQgGABgHAAIgNgBgAkhilIgKAEIgJAEIgIAHIgGAIIgEAJQgEAOAAAHIABAMIADAKIAEAJIAGAIIAIAGIAJAFIAKADQAFABAGAAIALgBIAKgDIAJgFIAIgGIAGgIIAFgJIACgKIABgMQAAgHgDgOIgFgJIgGgIIgIgHIgJgEIgKgEIgLgBIgLABgAAjgzIAAh6IAJAAIAAB6gAg6gzIAAh6IAJAAIAAA3IAUAAQAKgBAIADQAHADAFAEQAFAEACAHQADAGAAAHQAAAIgDAHQgCAFgFAFQgFAEgHADQgIADgKgBgAgxg7IATAAQAIAAAHgCQAGgCAEgDQAEgDABgFQACgEAAgHQAAgFgCgFQgBgEgEgEQgEgDgGgBQgHgCgIAAIgTAAgAhmgzIAAg5IhPAAIAAA5IgJAAIAAh6IAJAAIAAA5IBPAAIAAg5IAJAAIAAB6gAlpgzIgshpIgsBpIgKAAIA1h8IACAAIA1B8gAobgzIAAh6IA9AAIAAAJIg0AAIAAAuIAUAAQAKgBAIADQAHADAGAEQAFAEACAHQADAGAAAHQAAAIgDAHQgCAFgFAFQgGAEgHADQgIADgKgBgAoSg7IATAAQAIAAAHgCQAGgCAEgDQAEgDACgFQACgEAAgHQAAgFgCgFQgCgEgEgEQgEgDgGgBQgHgCgIAAIgTAAgAo5gzIgOghIg8AAIgOAhIgKAAIA1h8IACAAIA1B8gApLhdIgag/IgbA/IA1AAgAtWgzIAAh6IAJAAIAAByIBGAAIAAhyIAJAAIAAByIBGAAIAAhyIAJAAIAAB6g");
+	this.shape.setTransform(89.3,23.7);
+	this.timeline.addTween(cjs.Tween.get(this.shape).wait(1));
+}).prototype = getMCSymbolPrototype(lib.t1_1a, rect = new cjs.Rectangle(0,0,188,46.5), [rect]);
+(lib.Symbol1 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 1
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f().s("#FFFFFF").ss(1,1,1).p("AgVgqIAqAqIgqAr");
+	this.shape.setTransform(89.9,4.9);
+	this.shape_1 = new cjs.Shape();
+	this.shape_1.graphics.f("#FFFFFF").s().p("AF5ApQgEgCgEgEQgDgEgDgGQgCgFAAgIQAAgHACgFQADgFADgEQAEgEAEgCQAFgDAGAAQAHAAAEADQAFACADAEQAEAEACAFQABAFAAAGIAAAEIgrAAIADAJQABADACADIAGAEQADABADAAQAGAAAEgCQAFgCACgFIAHAGIgEAEIgFAEIgHADIgIABQgHAAgFgDgAF/gIIgGADQgCADgBACIgCAHIAhAAQgBgEgBgDQgBgCgDgCQgBgDgDgBQgDgBgEAAQgDAAgCABgABMApQgFgCgEgEQgDgEgCgGQgCgGAAgHQAAgGACgGQACgFADgEQAEgEAFgCQAFgDAHAAQAGAAAFADQAFACAEAEQAEAEACAFQACAGAAAGQAAAHgCAGQgCAGgEAEQgEAEgFACQgFADgGAAQgHAAgFgDgABQgIIgGAFIgDAGIgBAJIABAKQABAEACADIAGAFQADABAFAAQAEAAADgBIAGgFIAEgHIABgKIgBgJIgEgGQgDgDgDgCQgDgBgEAAQgFAAgDABgAAIApQgFgCgDgFQgDgFgCgGQgBgHgBgIIABgRQABgIADgGQACgFADgEQAFgEAHgCIANgDIAOgCIAAAJIgMACIgNACQgEACgDACIgEAGIgDAIIgBAKIAEgFIAEgEIAGgCIAGgBQAGAAAFACQAEACAEAEQADAEACAEQABAGAAAGQAAAGgBAGQgCAFgDAEQgEAEgFACQgGADgGAAQgHAAgFgDgAANgEIgFAEIgEAFIgBAJIABAJIAEAHIAFAEIAHABQAEAAADgBIAGgEIADgHIABgJIgBgJIgDgFIgGgEQgDgCgEAAIgHACgAjMAqQgDgBgDgDIgFgGQgBgEAAgEQAAgEABgEIAFgGQADgDADgBIAJgCQAGAAADACIAIAFIAAgGIgBgFIgCgFIgFgDQgDgBgDAAQgFAAgEACIgGAFIgGgHQAEgEAEgCIAGgCIAHgBQAGAAAFACQAEACADADQADADABAEQACAEAAAFIAAAlIgKAAIAAgGQgDAEgEACQgEACgGAAIgJgCgAjHAOQgDAAgCACQgDADAAAFQAAAFADADIAFADIAGABQAEAAAEgCQAFgCACgEIAAgIQgCgEgFgCQgEgCgEAAQgDAAgDACgAlJArIgGgCIgGgEIgEgEIAFgHQADAEAFADQAFACAFAAIAHgBIAEgCQAEgDAAgEQAAgEgCgCQgDgDgGAAIgNAAIAAgIIANAAQAEAAACgDQACgCABgDQgBgEgDgCQgDgDgGAAQgEAAgFACQgDABgCADIgGgFQADgFAFgCIAFgCIAHgBQAFAAAFACIAHADIAEAGIACAHQAAADgDAEIgFAFQAEACAEADQACAEAAAFIgBAHIgFAFIgIAEQgEACgHAAIgHgBgAB9AjQAAAAABAAQAAAAABAAQAAAAABgBQABAAAAAAIADgDQACgEABgMIABgfIAsAAIAAA6IgJAAIAAgyIgZAAIgCAXIgBAOQgCAFgCADQgCADgEACQgDABgFAAgAEFAqIAAg6IAKAAIAAAyIAcAAIAAgyIAJAAIAAAyIAcAAIAAgyIAKAAIAAA6gADIAqIAAg6IAJAAIAAAVIARAAQAFAAAEACQAFABACACQADADABADQACAEAAAEQAAAEgCADQgBADgDADQgCACgFACQgEABgFAAgADRAiIAQAAIAGgBIADgCQADgCAAgFQAAgFgDgDIgDgCIgGgBIgQAAgAheAqIAAg6IAKAAIAAAVIAQAAQAFAAAEACQAEABADACQADADABADQABAEABAEQgBAEgBADQgBADgDADQgDACgEACQgEABgFAAgAhUAiIAPAAIAGgBIADgCQAEgCAAgFQAAgFgEgDIgDgCIgGgBIgPAAgAiIAqIAAgyIgUAAIAAgIIAxAAIAAAIIgTAAIAAAygAjxAqIAAgaIgfAAIAAAaIgJAAIAAg6IAJAAIAAAYIAfAAIAAgYIAJAAIAAA6gAmWAqIAAgIIAEAAQAFAAADgCQADgDADgFIACgDIgcg7IAAAAIALAAIARAoQAEAHAAADIAEgKIASgoIAKAAIAAAAIgdBBIgFAHIgEAFQgDACgEAAIgGABg");
+	this.shape_1.setTransform(41.5,4.4);
+	this.timeline.addTween(cjs.Tween.get({}).to({state:[{t:this.shape_1},{t:this.shape}]}).wait(1));
+}).prototype = getMCSymbolPrototype(lib.Symbol1, rect = new cjs.Rectangle(0,-0.4,93.1,10.6), [rect]);
+(lib.S = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 1
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f().s("#000000").ss(1,1,1).p("AgVgqIAqAqIgqAr");
+	this.shape.setTransform(89.9,4.9);
+	this.shape_1 = new cjs.Shape();
+	this.shape_1.graphics.f("#000000").s().p("AF5ApQgEgCgEgEQgDgEgDgGQgCgFAAgIQAAgHACgFQADgFADgEQAEgEAEgCQAFgDAGAAQAHAAAEADQAFACADAEQAEAEACAFQABAFAAAGIAAAEIgrAAIADAJQABADACADIAGAEQADABADAAQAGAAAEgCQAFgCACgFIAHAGIgEAEIgFAEIgHADIgIABQgHAAgFgDgAF/gIIgGADQgCADgBACIgCAHIAhAAQgBgEgBgDQgBgCgDgCQgBgDgDgBQgDgBgEAAQgDAAgCABgABMApQgFgCgEgEQgDgEgCgGQgCgGAAgHQAAgGACgGQACgFADgEQAEgEAFgCQAFgDAHAAQAGAAAFADQAFACAEAEQAEAEACAFQACAGAAAGQAAAHgCAGQgCAGgEAEQgEAEgFACQgFADgGAAQgHAAgFgDgABQgIIgGAFIgDAGIgBAJIABAKQABAEACADIAGAFQADABAFAAQAEAAADgBIAGgFIAEgHIABgKIgBgJIgEgGQgDgDgDgCQgDgBgEAAQgFAAgDABgAAIApQgFgCgDgFQgDgFgCgGQgBgHgBgIIABgRQABgIADgGQACgFADgEQAFgEAHgCIANgDIAOgCIAAAJIgMACIgNACQgEACgDACIgEAGIgDAIIgBAKIAEgFIAEgEIAGgCIAGgBQAGAAAFACQAEACAEAEQADAEACAEQABAGAAAGQAAAGgBAGQgCAFgDAEQgEAEgFACQgGADgGAAQgHAAgFgDgAANgEIgFAEIgEAFIgBAJIABAJIAEAHIAFAEIAHABQAEAAADgBIAGgEIADgHIABgJIgBgJIgDgFIgGgEQgDgCgEAAIgHACgAjMAqQgDgBgDgDIgFgGQgBgEAAgEQAAgEABgEIAFgGQADgDADgBIAJgCQAGAAADACIAIAFIAAgGIgBgFIgCgFIgFgDQgDgBgDAAQgFAAgEACIgGAFIgGgHQAEgEAEgCIAGgCIAHgBQAGAAAFACQAEACADADQADADABAEQACAEAAAFIAAAlIgKAAIAAgGQgDAEgEACQgEACgGAAIgJgCgAjHAOQgDAAgCACQgDADAAAFQAAAFADADIAFADIAGABQAEAAAEgCQAFgCACgEIAAgIQgCgEgFgCQgEgCgEAAQgDAAgDACgAlJArIgGgCIgGgEIgEgEIAFgHQADAEAFADQAFACAFAAIAHgBIAEgCQAEgDAAgEQAAgEgCgCQgDgDgGAAIgNAAIAAgIIANAAQAEAAACgDQACgCABgDQgBgEgDgCQgDgDgGAAQgEAAgFACQgDABgCADIgGgFQADgFAFgCIAFgCIAHgBQAFAAAFACIAHADIAEAGIACAHQAAADgDAEIgFAFQAEACAEADQACAEAAAFIgBAHIgFAFIgIAEQgEACgHAAIgHgBgAB9AjQAAAAABAAQAAAAABAAQAAAAABgBQABAAAAAAIADgDQACgEABgMIABgfIAsAAIAAA6IgJAAIAAgyIgZAAIgCAXIgBAOQgCAFgCADQgCADgEACQgDABgFAAgAEFAqIAAg6IAKAAIAAAyIAcAAIAAgyIAJAAIAAAyIAcAAIAAgyIAKAAIAAA6gADIAqIAAg6IAJAAIAAAVIARAAQAFAAAEACQAFABACACQADADABADQACAEAAAEQAAAEgCADQgBADgDADQgCACgFACQgEABgFAAgADRAiIAQAAIAGgBIADgCQADgCAAgFQAAgFgDgDIgDgCIgGgBIgQAAgAheAqIAAg6IAKAAIAAAVIAQAAQAFAAAEACQAEABADACQADADABADQABAEABAEQgBAEgBADQgBADgDADQgDACgEACQgEABgFAAgAhUAiIAPAAIAGgBIADgCQAEgCAAgFQAAgFgEgDIgDgCIgGgBIgPAAgAiIAqIAAgyIgUAAIAAgIIAxAAIAAAIIgTAAIAAAygAjxAqIAAgaIgfAAIAAAaIgJAAIAAg6IAJAAIAAAYIAfAAIAAgYIAJAAIAAA6gAmWAqIAAgIIAEAAQAFAAADgCQADgDADgFIACgDIgcg7IAAAAIALAAIARAoQAEAHAAADIAEgKIASgoIAKAAIAAAAIgdBBIgFAHIgEAFQgDACgEAAIgGABg");
+	this.shape_1.setTransform(41.5,4.4);
+	this.timeline.addTween(cjs.Tween.get({}).to({state:[{t:this.shape_1},{t:this.shape}]}).wait(1));
+}).prototype = getMCSymbolPrototype(lib.S, rect = new cjs.Rectangle(0,-0.4,93.1,10.6), [rect]);
+(lib.pic2_1 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 1
+	this.instance = new lib.pic2();
+	this.instance.parent = this;
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(1));
+}).prototype = getMCSymbolPrototype(lib.pic2_1, rect = new cjs.Rectangle(0,0,1200,300), [rect]);
+(lib.pic1_1 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.instance = new lib.pic1();
+	this.instance.parent = this;
+	this.instance.setTransform(-600,-145);
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(1));
+}).prototype = getMCSymbolPrototype(lib.pic1_1, rect = new cjs.Rectangle(-600,-145,1200,290), [rect]);
+(lib.logo1 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 2
+	this.instance = new lib.logo();
+	this.instance.parent = this;
+	this.instance.setTransform(0,0,0.4,0.4);
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(1));
+	// Слой 1
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f("#FFFFFF").s().p("AheB+IAFgpQASAIAVAGQAaAHASAAQAfAAAMgRQAJgNgDgOQgDgSgYgNIgvgYQgggPgPgPQgWgVABgcQABgcAbgSQAcgSAvAAQApAAApAPIgGAgQgtgTgmAAQgSAAgMAJQgMAIAAANQgBAQAVAOQAKAHAjAQQAnATAQANQAaAWAAAdQgBAqgiATQgeASg0AAQgfAAgvgLg");
+	this.shape.setTransform(56.6,32.5,0.252,0.255);
+	this.shape_1 = new cjs.Shape();
+	this.shape_1.graphics.f("#FFFFFF").s().p("AheB+IAFgpQASAIAVAGQAaAHASAAQAfAAAMgRQAJgMgDgPQgEgSgXgNQgHgFgogTQghgPgPgPQgVgVABgcQAAgcAbgSQAdgSAvAAQApAAAqAPIgHAgQgtgTgmAAQgSAAgMAJQgMAIgBANQAAAQAUAOQALAHAiAQQAoATAQANQAaAWgBAdQgBApghAUQgeASg0AAQgdAAgxgLg");
+	this.shape_1.setTransform(47.4,32.5,0.252,0.255);
+	this.shape_2 = new cjs.Shape();
+	this.shape_2.graphics.f("#FFFFFF").s().p("ABNCDIiJivIAACvIgmAAIAAjmQAAgKgLgGIgJgGIAFgJIAyAAICPC3IAAi3IAnAAIAAEFg");
+	this.shape_2.setTransform(34,32.5,0.252,0.255);
+	this.shape_3 = new cjs.Shape();
+	this.shape_3.graphics.f("#FFFFFF").s().p("AhSBlQgngkAAhAQAAgzAagjQAZgiAtgLQAigJApAFQAkAEAhAOIgMArQgkghgsAAQgqAAgZAfQgYAeAAAtQAAAgAPAeQAKATAWAMQATAMAWAAQAVABAWgLIAAhEQAAgHgCgDQgDgEgGgCIgXgLIADgIIBWAAIAAB2QgLAIgXAIQghALgnAAQg9AAglgkg");
+	this.shape_3.setTransform(20.1,32.5,0.252,0.255);
+	this.shape_4 = new cjs.Shape();
+	this.shape_4.graphics.f("#FFFFFF").s().p("AgQCDIAAjlQAAgGgCgEQgCgDgGgEIgKgGIAFgJIBEAAIAAEFg");
+	this.shape_4.setTransform(51.8,32.5,0.252,0.255);
+	this.shape_5 = new cjs.Shape();
+	this.shape_5.graphics.f("#FFFFFF").s().p("AhSCDIAAjlQAAgGgCgEQgCgDgGgEIgKgGIAFgJIC+AAIAKAeIiDAAIAABRIBxAAIAAAdIhxAAIAABaICCAAIAAAfg");
+	this.shape_5.setTransform(41,32.5,0.252,0.255);
+	this.shape_6 = new cjs.Shape();
+	this.shape_6.graphics.f("#FFFFFF").s().p("AhSCDIAAjlQAAgGgCgEQgDgDgFgEIgKgGIAEgJIC/AAIAKAeIiDAAIAABRIByAAIAAAdIhyAAIAABaICCAAIAAAfg");
+	this.shape_6.setTransform(27.2,32.5,0.252,0.255);
+	this.timeline.addTween(cjs.Tween.get({}).to({state:[{t:this.shape_6},{t:this.shape_5},{t:this.shape_4},{t:this.shape_3},{t:this.shape_2},{t:this.shape_1},{t:this.shape}]}).wait(1));
+}).prototype = getMCSymbolPrototype(lib.logo1, rect = new cjs.Rectangle(0,0,76,36), [rect]);
+(lib.line_vert_1 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 3
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f().s("#985934").ss(1,2,1).p("ECcLAAAMk4VAAA");
+	this.shape.setTransform(-1000.5,222.5);
+	this.timeline.addTween(cjs.Tween.get(this.shape).wait(300));
+	// Layer 1
+	this.shape_1 = new cjs.Shape();
+	this.shape_1.graphics.f().s("#985934").ss(1,2,1).p("AAAxVMAAAAir");
+	this.shape_1.setTransform(-0.5,111);
+	this.timeline.addTween(cjs.Tween.get(this.shape_1).wait(300));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(-2001,-1,2001.5,224.5);
+p.frameBounds = [rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.line_vert = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 1
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f().s("#985934").ss(1,2,1).p("AAAgdIAAA7");
+	this.shape.setTransform(0,3);
+	this.shape_1 = new cjs.Shape();
+	this.shape_1.graphics.f().s("#985934").ss(1,2,1).p("AAACyIAAlj");
+	this.shape_1.setTransform(0.1,17.8);
+	this.shape_2 = new cjs.Shape();
+	this.shape_2.graphics.f().s("#985934").ss(1,2,1).p("AAAE7IAAp1");
+	this.shape_2.setTransform(0.2,31.5);
+	this.shape_3 = new cjs.Shape();
+	this.shape_3.graphics.f().s("#985934").ss(1,2,1).p("AAAG5IAAtx");
+	this.shape_3.setTransform(0.2,44.1);
+	this.shape_4 = new cjs.Shape();
+	this.shape_4.graphics.f().s("#985934").ss(1,2,1).p("AAAItIAAxZ");
+	this.shape_4.setTransform(0.3,55.7);
+	this.shape_5 = new cjs.Shape();
+	this.shape_5.graphics.f().s("#985934").ss(1,2,1).p("AAAKVIAA0p");
+	this.shape_5.setTransform(0.3,66.1);
+	this.shape_6 = new cjs.Shape();
+	this.shape_6.graphics.f().s("#985934").ss(1,2,1).p("AAALyIAA3j");
+	this.shape_6.setTransform(0.4,75.4);
+	this.shape_7 = new cjs.Shape();
+	this.shape_7.graphics.f().s("#985934").ss(1,2,1).p("AAANEIAA6H");
+	this.shape_7.setTransform(0.4,83.6);
+	this.shape_8 = new cjs.Shape();
+	this.shape_8.graphics.f().s("#985934").ss(1,2,1).p("AAAOMIAA8X");
+	this.shape_8.setTransform(0.4,90.8);
+	this.shape_9 = new cjs.Shape();
+	this.shape_9.graphics.f().s("#985934").ss(1,2,1).p("AAAPIIAA+P");
+	this.shape_9.setTransform(0.5,96.8);
+	this.shape_10 = new cjs.Shape();
+	this.shape_10.graphics.f().s("#985934").ss(1,2,1).p("AAAP5IAA/x");
+	this.shape_10.setTransform(0.5,101.7);
+	this.shape_11 = new cjs.Shape();
+	this.shape_11.graphics.f().s("#985934").ss(1,2,1).p("AAAQgMAAAgg/");
+	this.shape_11.setTransform(0.5,105.6);
+	this.shape_12 = new cjs.Shape();
+	this.shape_12.graphics.f().s("#985934").ss(1,2,1).p("AAAQ7MAAAgh1");
+	this.shape_12.setTransform(0.5,108.3);
+	this.shape_13 = new cjs.Shape();
+	this.shape_13.graphics.f().s("#985934").ss(1,2,1).p("AAARMMAAAgiX");
+	this.shape_13.setTransform(0.5,110);
+	this.shape_14 = new cjs.Shape();
+	this.shape_14.graphics.f().s("#985934").ss(1,2,1).p("AAAxQMAAAAih");
+	this.shape_14.setTransform(0.5,110.5);
+	this.timeline.addTween(cjs.Tween.get({}).to({state:[{t:this.shape}]}).to({state:[{t:this.shape_1}]},1).to({state:[{t:this.shape_2}]},1).to({state:[{t:this.shape_3}]},1).to({state:[{t:this.shape_4}]},1).to({state:[{t:this.shape_5}]},1).to({state:[{t:this.shape_6}]},1).to({state:[{t:this.shape_7}]},1).to({state:[{t:this.shape_8}]},1).to({state:[{t:this.shape_9}]},1).to({state:[{t:this.shape_10}]},1).to({state:[{t:this.shape_11}]},1).to({state:[{t:this.shape_12}]},1).to({state:[{t:this.shape_13}]},1).to({state:[{t:this.shape_14}]},1).wait(286));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(-1,-1,2,8);
+p.frameBounds = [rect, new cjs.Rectangle(-0.9,-1,2,37.6), new cjs.Rectangle(-0.8,-1,2,65.1), new cjs.Rectangle(-0.8,-1,2,90.3), new cjs.Rectangle(-0.7,-1,2,113.3), new cjs.Rectangle(-0.7,-1,2,134.2), new cjs.Rectangle(-0.6,-1,2,152.8), new cjs.Rectangle(-0.6,-1,2,169.3), new cjs.Rectangle(-0.6,-1,2,183.5), new cjs.Rectangle(-0.5,-1,2,195.6), new cjs.Rectangle(-0.5,-1,2,205.5), new cjs.Rectangle(-0.5,-1,2,213.2), new cjs.Rectangle(-0.5,-1,2,218.6), new cjs.Rectangle(-0.5,-1,2,221.9), rect=new cjs.Rectangle(-0.5,-1,2,223), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.line = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 1
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f().s("#999999").ss(2,1,1).p("AAAzhMAAAAnD");
+	this.timeline.addTween(cjs.Tween.get(this.shape).wait(1));
+}).prototype = getMCSymbolPrototype(lib.line, rect = new cjs.Rectangle(-1,-126,2,252), [rect]);
+(lib.fade_1 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f("#000000").s().p("EsNPASwMAAAglfMYafAAAMAAAAlfg");
+	this.shape.setTransform(0,125,1,1.042);
+	this.timeline.addTween(cjs.Tween.get(this.shape).wait(1));
+}).prototype = getMCSymbolPrototype(lib.fade_1, rect = new cjs.Rectangle(-5000,0,10000,250), [rect]);
+(lib.black = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f("#000000").s().p("EsNPATiMAAAgnDMYafAAAMAAAAnDg");
+	this.shape.setTransform(0,125);
+	this.timeline.addTween(cjs.Tween.get(this.shape).wait(1));
+}).prototype = getMCSymbolPrototype(lib.black, rect = new cjs.Rectangle(-5000,0,10000,250), [rect]);
+(lib.t3_anim = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.instance = new lib.t3();
+	this.instance.parent = this;
+	this.instance.setTransform(40.5,22.6,1,1,0,0,0,40.5,22.6);
+	this.instance.alpha = 0;
+	this.timeline.addTween(cjs.Tween.get(this.instance).to({alpha:1},24).wait(1));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(2.2,4.6,86.9,9);
+p.frameBounds = [rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.t1_3 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.instance = new lib.t1_1c();
+	this.instance.parent = this;
+	this.instance.alpha = 0;
+	this.timeline.addTween(cjs.Tween.get(this.instance).to({alpha:1},24).wait(36));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(2.9,3,176,38.3);
+p.frameBounds = [rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.t1_2 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.instance = new lib.t1_2a();
+	this.instance.parent = this;
+	this.instance.alpha = 0;
+	this.timeline.addTween(cjs.Tween.get(this.instance).to({alpha:1},24).wait(56));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(0,0,173.1,22.6);
+p.frameBounds = [rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.t1_1 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.instance = new lib.t1_1a();
+	this.instance.parent = this;
+	this.instance.alpha = 0;
+	this.timeline.addTween(cjs.Tween.get(this.instance).to({alpha:1},24).wait(50).to({alpha:0},10).wait(1));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(3.8,6.2,171.1,35.1);
+p.frameBounds = [rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.pics_anim_3 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 2
+	this.instance = new lib.pic2_1();
+	this.instance.parent = this;
+	this.instance.setTransform(-700,0);
+	this.instance._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(179).to({_off:false},0).to({y:-50},120).wait(1));
+	// Слой 1
+	this.instance_1 = new lib.pic1_1();
+	this.instance_1.parent = this;
+	this.instance_1.setTransform(0,125,0.862,0.862);
+	this.timeline.addTween(cjs.Tween.get(this.instance_1).to({scaleX:1,scaleY:1},178).to({_off:true},1).wait(121));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(-517.3,0,1034.7,250);
+p.frameBounds = [rect, new cjs.Rectangle(-517.7,0,1035.6,250.2), new cjs.Rectangle(-518.2,-0.1,1036.5,250.4), new cjs.Rectangle(-518.7,-0.3,1037.4,250.6), new cjs.Rectangle(-519.1,-0.4,1038.4,250.9), new cjs.Rectangle(-519.6,-0.4,1039.3,251.1), new cjs.Rectangle(-520.1,-0.6,1040.2,251.3), new cjs.Rectangle(-520.5,-0.7,1041.2,251.5), new cjs.Rectangle(-521,-0.8,1042.1,251.8), new cjs.Rectangle(-521.5,-0.9,1043,252), new cjs.Rectangle(-521.9,-1,1044,252.2), new cjs.Rectangle(-522.4,-1.2,1044.9,252.4), new cjs.Rectangle(-522.8,-1.3,1045.8,252.7), new cjs.Rectangle(-523.3,-1.3,1046.7,252.9), new cjs.Rectangle(-523.8,-1.5,1047.7,253.1), new cjs.Rectangle(-524.2,-1.6,1048.6,253.4), new cjs.Rectangle(-524.7,-1.7,1049.5,253.6), new cjs.Rectangle(-525.2,-1.8,1050.5,253.8), new cjs.Rectangle(-525.6,-1.9,1051.4,254), new cjs.Rectangle(-526.1,-2.1,1052.3,254.2), new cjs.Rectangle(-526.6,-2.2,1053.2,254.5), new cjs.Rectangle(-527,-2.2,1054.2,254.7), new cjs.Rectangle(-527.5,-2.4,1055.1,254.9), new cjs.Rectangle(-528,-2.5,1056,255.1), new cjs.Rectangle(-528.4,-2.6,1057,255.4), new cjs.Rectangle(-528.9,-2.7,1057.9,255.6), new cjs.Rectangle(-529.4,-2.8,1058.8,255.8), new cjs.Rectangle(-529.8,-3,1059.7,256), new cjs.Rectangle(-530.3,-3.1,1060.7,256.3), new cjs.Rectangle(-530.7,-3.1,1061.6,256.5), new cjs.Rectangle(-531.2,-3.2,1062.5,256.7), new cjs.Rectangle(-531.7,-3.4,1063.5,256.9), new cjs.Rectangle(-532.1,-3.5,1064.4,257.2), new cjs.Rectangle(-532.6,-3.6,1065.3,257.4), new cjs.Rectangle(-533.1,-3.7,1066.3,257.6), new cjs.Rectangle(-533.5,-3.9,1067.2,257.8), new cjs.Rectangle(-534,-4,1068.1,258.1), new cjs.Rectangle(-534.5,-4,1069,258.3), new cjs.Rectangle(-534.9,-4.1,1070,258.5), new cjs.Rectangle(-535.4,-4.3,1070.9,258.7), new cjs.Rectangle(-535.9,-4.4,1071.8,259), new cjs.Rectangle(-536.3,-4.5,1072.8,259.2), new cjs.Rectangle(-536.8,-4.6,1073.7,259.4), new cjs.Rectangle(-537.2,-4.8,1074.6,259.6), new cjs.Rectangle(-537.7,-4.9,1075.5,259.8), new cjs.Rectangle(-538.2,-4.9,1076.5,260.1), new cjs.Rectangle(-538.6,-5,1077.4,260.3), new cjs.Rectangle(-539.1,-5.2,1078.3,260.5), new cjs.Rectangle(-539.6,-5.3,1079.3,260.8), new cjs.Rectangle(-540,-5.4,1080.2,261), new cjs.Rectangle(-540.5,-5.5,1081.1,261.2), new cjs.Rectangle(-541,-5.7,1082.1,261.4), new cjs.Rectangle(-541.4,-5.8,1083,261.7), new cjs.Rectangle(-541.9,-5.8,1083.9,261.9), new cjs.Rectangle(-542.4,-5.9,1084.9,262.1), new cjs.Rectangle(-542.8,-6.1,1085.8,262.3), new cjs.Rectangle(-543.3,-6.2,1086.7,262.6), new cjs.Rectangle(-543.8,-6.3,1087.6,262.8), new cjs.Rectangle(-544.2,-6.4,1088.6,263), new cjs.Rectangle(-544.7,-6.6,1089.5,263.2), new cjs.Rectangle(-545.1,-6.7,1090.4,263.5), new cjs.Rectangle(-545.6,-6.7,1091.4,263.7), new cjs.Rectangle(-546.1,-6.8,1092.3,263.9), new cjs.Rectangle(-546.5,-7,1093.2,264.1), new cjs.Rectangle(-547,-7.1,1094.1,264.3), new cjs.Rectangle(-547.5,-7.2,1095.1,264.6), new cjs.Rectangle(-547.9,-7.3,1096,264.8), new cjs.Rectangle(-548.4,-7.5,1096.9,265), new cjs.Rectangle(-548.9,-7.6,1097.9,265.3), new cjs.Rectangle(-549.3,-7.7,1098.8,265.5), new cjs.Rectangle(-549.8,-7.7,1099.7,265.7), new cjs.Rectangle(-550.3,-7.9,1100.6,265.9), new cjs.Rectangle(-550.7,-8,1101.6,266.1), new cjs.Rectangle(-551.2,-8.1,1102.5,266.3), new cjs.Rectangle(-551.7,-8.2,1103.4,266.6), new cjs.Rectangle(-552.1,-8.4,1104.4,266.8), new cjs.Rectangle(-552.6,-8.5,1105.3,267.1), new cjs.Rectangle(-553,-8.6,1106.2,267.3), new cjs.Rectangle(-553.5,-8.6,1107.2,267.5), new cjs.Rectangle(-554,-8.8,1108.1,267.7), new cjs.Rectangle(-554.4,-8.9,1109,268), new cjs.Rectangle(-554.9,-9,1109.9,268.2), new cjs.Rectangle(-555.4,-9.1,1110.9,268.4), new cjs.Rectangle(-555.8,-9.3,1111.8,268.6), new cjs.Rectangle(-556.3,-9.4,1112.7,268.8), new cjs.Rectangle(-556.8,-9.5,1113.7,269.1), new cjs.Rectangle(-557.2,-9.5,1114.6,269.3), new cjs.Rectangle(-557.7,-9.7,1115.5,269.5), new cjs.Rectangle(-558.2,-9.8,1116.4,269.7), new cjs.Rectangle(-558.6,-9.9,1117.4,270), new cjs.Rectangle(-559,-10,1118.3,270.2), new cjs.Rectangle(-559.5,-10.1,1119.2,270.4), new cjs.Rectangle(-560,-10.3,1120.2,270.6), new cjs.Rectangle(-560.4,-10.4,1121.1,270.8), new cjs.Rectangle(-560.9,-10.4,1122,271.1), new cjs.Rectangle(-561.4,-10.5,1122.9,271.3), new cjs.Rectangle(-561.8,-10.7,1123.9,271.5), new cjs.Rectangle(-562.3,-10.8,1124.8,271.8), new cjs.Rectangle(-562.8,-10.9,1125.7,272), new cjs.Rectangle(-563.2,-11,1126.7,272.2), new cjs.Rectangle(-563.7,-11.2,1127.6,272.4), new cjs.Rectangle(-564.1,-11.3,1128.5,272.7), new cjs.Rectangle(-564.6,-11.3,1129.4,272.9), new cjs.Rectangle(-565.1,-11.4,1130.4,273.1), new cjs.Rectangle(-565.5,-11.6,1131.3,273.3), new cjs.Rectangle(-566,-11.7,1132.2,273.6), new cjs.Rectangle(-566.5,-11.8,1133.2,273.8), new cjs.Rectangle(-566.9,-11.9,1134.1,274), new cjs.Rectangle(-567.4,-12.1,1135,274.2), new cjs.Rectangle(-567.9,-12.2,1135.9,274.5), new cjs.Rectangle(-568.3,-12.2,1136.9,274.7), new cjs.Rectangle(-568.8,-12.3,1137.8,274.9), new cjs.Rectangle(-569.3,-12.5,1138.7,275.1), new cjs.Rectangle(-569.7,-12.6,1139.7,275.3), new cjs.Rectangle(-570.2,-12.7,1140.6,275.6), new cjs.Rectangle(-570.7,-12.8,1141.5,275.8), new cjs.Rectangle(-571.1,-13,1142.4,276), new cjs.Rectangle(-571.6,-13.1,1143.4,276.3), new cjs.Rectangle(-572,-13.1,1144.3,276.5), new cjs.Rectangle(-572.5,-13.2,1145.3,276.7), new cjs.Rectangle(-573,-13.4,1146.2,276.9), new cjs.Rectangle(-573.4,-13.5,1147.1,277.2), new cjs.Rectangle(-573.9,-13.6,1148,277.4), new cjs.Rectangle(-574.4,-13.7,1148.9,277.6), new cjs.Rectangle(-574.8,-13.9,1149.9,277.8), new cjs.Rectangle(-575.3,-14,1150.8,278.1), new cjs.Rectangle(-575.8,-14,1151.8,278.3), new cjs.Rectangle(-576.2,-14.1,1152.7,278.5), new cjs.Rectangle(-576.7,-14.3,1153.6,278.7), new cjs.Rectangle(-577.2,-14.4,1154.5,279), new cjs.Rectangle(-577.6,-14.5,1155.4,279.2), new cjs.Rectangle(-578.1,-14.6,1156.4,279.4), new cjs.Rectangle(-578.5,-14.8,1157.3,279.6), new cjs.Rectangle(-579,-14.9,1158.3,279.8), new cjs.Rectangle(-579.5,-14.9,1159.2,280.1), new cjs.Rectangle(-580,-15,1160.1,280.3), new cjs.Rectangle(-580.4,-15.2,1161,280.5), new cjs.Rectangle(-580.9,-15.3,1161.9,280.8), new cjs.Rectangle(-581.3,-15.4,1162.9,281), new cjs.Rectangle(-581.8,-15.5,1163.8,281.2), new cjs.Rectangle(-582.3,-15.7,1164.8,281.4), new cjs.Rectangle(-582.7,-15.8,1165.7,281.7), new cjs.Rectangle(-583.2,-15.8,1166.6,281.9), new cjs.Rectangle(-583.7,-15.9,1167.6,282.1), new cjs.Rectangle(-584.1,-16.1,1168.4,282.3), new cjs.Rectangle(-584.6,-16.2,1169.4,282.6), new cjs.Rectangle(-585.1,-16.3,1170.3,282.8), new cjs.Rectangle(-585.5,-16.4,1171.3,283), new cjs.Rectangle(-586,-16.6,1172.2,283.2), new cjs.Rectangle(-586.5,-16.7,1173.1,283.5), new cjs.Rectangle(-586.9,-16.8,1174.1,283.7), new cjs.Rectangle(-587.4,-16.8,1174.9,283.9), new cjs.Rectangle(-587.8,-17,1175.9,284.1), new cjs.Rectangle(-588.3,-17.1,1176.8,284.3), new cjs.Rectangle(-588.8,-17.2,1177.8,284.6), new cjs.Rectangle(-589.2,-17.3,1178.7,284.8), new cjs.Rectangle(-589.7,-17.4,1179.6,285), new cjs.Rectangle(-590.2,-17.6,1180.6,285.3), new cjs.Rectangle(-590.6,-17.7,1181.4,285.5), new cjs.Rectangle(-591.1,-17.7,1182.4,285.7), new cjs.Rectangle(-591.6,-17.9,1183.3,285.9), new cjs.Rectangle(-592,-18,1184.3,286.1), new cjs.Rectangle(-592.5,-18.1,1185.2,286.3), new cjs.Rectangle(-593,-18.2,1186.1,286.6), new cjs.Rectangle(-593.4,-18.3,1187.1,286.8), new cjs.Rectangle(-593.9,-18.5,1187.9,287), new cjs.Rectangle(-594.4,-18.6,1188.9,287.3), new cjs.Rectangle(-594.8,-18.6,1189.9,287.5), new cjs.Rectangle(-595.3,-18.7,1190.8,287.7), new cjs.Rectangle(-595.7,-18.9,1191.7,287.9), new cjs.Rectangle(-596.2,-19,1192.6,288.2), new cjs.Rectangle(-596.7,-19.1,1193.6,288.4), new cjs.Rectangle(-597.1,-19.2,1194.4,288.6), new cjs.Rectangle(-597.6,-19.4,1195.4,288.8), new cjs.Rectangle(-598.1,-19.5,1196.4,289.1), new cjs.Rectangle(-598.5,-19.5,1197.3,289.3), new cjs.Rectangle(-599,-19.6,1198.2,289.5), new cjs.Rectangle(-599.5,-19.8,1199.1,289.7), new cjs.Rectangle(-600,-20,1200.1,289.9), new cjs.Rectangle(-700,0,1200,300), new cjs.Rectangle(-700,-0.4,1200,300), new cjs.Rectangle(-700,-0.8,1200,300), new cjs.Rectangle(-700,-1.2,1200,300), new cjs.Rectangle(-700,-1.6,1200,300), new cjs.Rectangle(-700,-2.1,1200,300), new cjs.Rectangle(-700,-2.5,1200,300), new cjs.Rectangle(-700,-2.9,1200,300), new cjs.Rectangle(-700,-3.3,1200,300), new cjs.Rectangle(-700,-3.7,1200,300), new cjs.Rectangle(-700,-4.1,1200,300), new cjs.Rectangle(-700,-4.6,1200,300), new cjs.Rectangle(-700,-5,1200,300), new cjs.Rectangle(-700,-5.4,1200,300), new cjs.Rectangle(-700,-5.8,1200,300), new cjs.Rectangle(-700,-6.2,1200,300), new cjs.Rectangle(-700,-6.6,1200,300), new cjs.Rectangle(-700,-7.1,1200,300), new cjs.Rectangle(-700,-7.5,1200,300), new cjs.Rectangle(-700,-7.9,1200,300), new cjs.Rectangle(-700,-8.3,1200,300), new cjs.Rectangle(-700,-8.7,1200,300), new cjs.Rectangle(-700,-9.1,1200,300), new cjs.Rectangle(-700,-9.6,1200,300), new cjs.Rectangle(-700,-10,1200,300), new cjs.Rectangle(-700,-10.4,1200,300), new cjs.Rectangle(-700,-10.8,1200,300), new cjs.Rectangle(-700,-11.2,1200,300), new cjs.Rectangle(-700,-11.6,1200,300), new cjs.Rectangle(-700,-12.1,1200,300), new cjs.Rectangle(-700,-12.5,1200,300), new cjs.Rectangle(-700,-12.9,1200,300), new cjs.Rectangle(-700,-13.3,1200,300), new cjs.Rectangle(-700,-13.7,1200,300), new cjs.Rectangle(-700,-14.1,1200,300), new cjs.Rectangle(-700,-14.6,1200,300), new cjs.Rectangle(-700,-15,1200,300), new cjs.Rectangle(-700,-15.4,1200,300), new cjs.Rectangle(-700,-15.8,1200,300), new cjs.Rectangle(-700,-16.2,1200,300), new cjs.Rectangle(-700,-16.6,1200,300), new cjs.Rectangle(-700,-17.1,1200,300), new cjs.Rectangle(-700,-17.5,1200,300), new cjs.Rectangle(-700,-17.9,1200,300), new cjs.Rectangle(-700,-18.3,1200,300), new cjs.Rectangle(-700,-18.7,1200,300), new cjs.Rectangle(-700,-19.1,1200,300), new cjs.Rectangle(-700,-19.6,1200,300), new cjs.Rectangle(-700,-20,1200,300), new cjs.Rectangle(-700,-20.4,1200,300), new cjs.Rectangle(-700,-20.8,1200,300), new cjs.Rectangle(-700,-21.2,1200,300), new cjs.Rectangle(-700,-21.6,1200,300), new cjs.Rectangle(-700,-22.1,1200,300), new cjs.Rectangle(-700,-22.5,1200,300), new cjs.Rectangle(-700,-22.9,1200,300), new cjs.Rectangle(-700,-23.3,1200,300), new cjs.Rectangle(-700,-23.7,1200,300), new cjs.Rectangle(-700,-24.1,1200,300), new cjs.Rectangle(-700,-24.6,1200,300), new cjs.Rectangle(-700,-25,1200,300), new cjs.Rectangle(-700,-25.4,1200,300), new cjs.Rectangle(-700,-25.8,1200,300), new cjs.Rectangle(-700,-26.2,1200,300), new cjs.Rectangle(-700,-26.6,1200,300), new cjs.Rectangle(-700,-27.1,1200,300), new cjs.Rectangle(-700,-27.5,1200,300), new cjs.Rectangle(-700,-27.9,1200,300), new cjs.Rectangle(-700,-28.3,1200,300), new cjs.Rectangle(-700,-28.7,1200,300), new cjs.Rectangle(-700,-29.1,1200,300), new cjs.Rectangle(-700,-29.6,1200,300), new cjs.Rectangle(-700,-30,1200,300), new cjs.Rectangle(-700,-30.4,1200,300), new cjs.Rectangle(-700,-30.8,1200,300), new cjs.Rectangle(-700,-31.2,1200,300), new cjs.Rectangle(-700,-31.6,1200,300), new cjs.Rectangle(-700,-32.1,1200,300), new cjs.Rectangle(-700,-32.5,1200,300), new cjs.Rectangle(-700,-32.9,1200,300), new cjs.Rectangle(-700,-33.3,1200,300), new cjs.Rectangle(-700,-33.7,1200,300), new cjs.Rectangle(-700,-34.1,1200,300), new cjs.Rectangle(-700,-34.6,1200,300), new cjs.Rectangle(-700,-35,1200,300), new cjs.Rectangle(-700,-35.4,1200,300), new cjs.Rectangle(-700,-35.8,1200,300), new cjs.Rectangle(-700,-36.2,1200,300), new cjs.Rectangle(-700,-36.6,1200,300), new cjs.Rectangle(-700,-37.1,1200,300), new cjs.Rectangle(-700,-37.5,1200,300), new cjs.Rectangle(-700,-37.9,1200,300), new cjs.Rectangle(-700,-38.3,1200,300), new cjs.Rectangle(-700,-38.7,1200,300), new cjs.Rectangle(-700,-39.1,1200,300), new cjs.Rectangle(-700,-39.6,1200,300), new cjs.Rectangle(-700,-40,1200,300), new cjs.Rectangle(-700,-40.4,1200,300), new cjs.Rectangle(-700,-40.8,1200,300), new cjs.Rectangle(-700,-41.2,1200,300), new cjs.Rectangle(-700,-41.6,1200,300), new cjs.Rectangle(-700,-42.1,1200,300), new cjs.Rectangle(-700,-42.5,1200,300), new cjs.Rectangle(-700,-42.9,1200,300), new cjs.Rectangle(-700,-43.3,1200,300), new cjs.Rectangle(-700,-43.7,1200,300), new cjs.Rectangle(-700,-44.1,1200,300), new cjs.Rectangle(-700,-44.6,1200,300), new cjs.Rectangle(-700,-45,1200,300), new cjs.Rectangle(-700,-45.4,1200,300), new cjs.Rectangle(-700,-45.8,1200,300), new cjs.Rectangle(-700,-46.2,1200,300), new cjs.Rectangle(-700,-46.6,1200,300), new cjs.Rectangle(-700,-47.1,1200,300), new cjs.Rectangle(-700,-47.5,1200,300), new cjs.Rectangle(-700,-47.9,1200,300), new cjs.Rectangle(-700,-48.3,1200,300), new cjs.Rectangle(-700,-48.7,1200,300), new cjs.Rectangle(-700,-49.1,1200,300), new cjs.Rectangle(-700,-49.6,1200,300), new cjs.Rectangle(-700,-50,1200,300)];
+(lib.pics_anim = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 2
+	this.instance = new lib.pic2_1();
+	this.instance.parent = this;
+	this.instance.setTransform(-600,0);
+	this.instance._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(179).to({_off:false},0).to({y:-50},120).wait(1));
+	// Слой 1
+	this.instance_1 = new lib.pic1_1();
+	this.instance_1.parent = this;
+	this.instance_1.setTransform(0,125,0.862,0.862);
+	this.timeline.addTween(cjs.Tween.get(this.instance_1).to({scaleX:1,scaleY:1},178).to({_off:true},1).wait(121));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(-517.3,0,1034.7,250);
+p.frameBounds = [rect, new cjs.Rectangle(-517.7,0,1035.6,250.2), new cjs.Rectangle(-518.2,-0.1,1036.5,250.4), new cjs.Rectangle(-518.7,-0.3,1037.4,250.6), new cjs.Rectangle(-519.1,-0.4,1038.4,250.9), new cjs.Rectangle(-519.6,-0.4,1039.3,251.1), new cjs.Rectangle(-520.1,-0.6,1040.2,251.3), new cjs.Rectangle(-520.5,-0.7,1041.2,251.5), new cjs.Rectangle(-521,-0.8,1042.1,251.8), new cjs.Rectangle(-521.5,-0.9,1043,252), new cjs.Rectangle(-521.9,-1,1044,252.2), new cjs.Rectangle(-522.4,-1.2,1044.9,252.4), new cjs.Rectangle(-522.8,-1.3,1045.8,252.7), new cjs.Rectangle(-523.3,-1.3,1046.7,252.9), new cjs.Rectangle(-523.8,-1.5,1047.7,253.1), new cjs.Rectangle(-524.2,-1.6,1048.6,253.4), new cjs.Rectangle(-524.7,-1.7,1049.5,253.6), new cjs.Rectangle(-525.2,-1.8,1050.5,253.8), new cjs.Rectangle(-525.6,-1.9,1051.4,254), new cjs.Rectangle(-526.1,-2.1,1052.3,254.2), new cjs.Rectangle(-526.6,-2.2,1053.2,254.5), new cjs.Rectangle(-527,-2.2,1054.2,254.7), new cjs.Rectangle(-527.5,-2.4,1055.1,254.9), new cjs.Rectangle(-528,-2.5,1056,255.1), new cjs.Rectangle(-528.4,-2.6,1057,255.4), new cjs.Rectangle(-528.9,-2.7,1057.9,255.6), new cjs.Rectangle(-529.4,-2.8,1058.8,255.8), new cjs.Rectangle(-529.8,-3,1059.7,256), new cjs.Rectangle(-530.3,-3.1,1060.7,256.3), new cjs.Rectangle(-530.7,-3.1,1061.6,256.5), new cjs.Rectangle(-531.2,-3.2,1062.5,256.7), new cjs.Rectangle(-531.7,-3.4,1063.5,256.9), new cjs.Rectangle(-532.1,-3.5,1064.4,257.2), new cjs.Rectangle(-532.6,-3.6,1065.3,257.4), new cjs.Rectangle(-533.1,-3.7,1066.3,257.6), new cjs.Rectangle(-533.5,-3.9,1067.2,257.8), new cjs.Rectangle(-534,-4,1068.1,258.1), new cjs.Rectangle(-534.5,-4,1069,258.3), new cjs.Rectangle(-534.9,-4.1,1070,258.5), new cjs.Rectangle(-535.4,-4.3,1070.9,258.7), new cjs.Rectangle(-535.9,-4.4,1071.8,259), new cjs.Rectangle(-536.3,-4.5,1072.8,259.2), new cjs.Rectangle(-536.8,-4.6,1073.7,259.4), new cjs.Rectangle(-537.2,-4.8,1074.6,259.6), new cjs.Rectangle(-537.7,-4.9,1075.5,259.8), new cjs.Rectangle(-538.2,-4.9,1076.5,260.1), new cjs.Rectangle(-538.6,-5,1077.4,260.3), new cjs.Rectangle(-539.1,-5.2,1078.3,260.5), new cjs.Rectangle(-539.6,-5.3,1079.3,260.8), new cjs.Rectangle(-540,-5.4,1080.2,261), new cjs.Rectangle(-540.5,-5.5,1081.1,261.2), new cjs.Rectangle(-541,-5.7,1082.1,261.4), new cjs.Rectangle(-541.4,-5.8,1083,261.7), new cjs.Rectangle(-541.9,-5.8,1083.9,261.9), new cjs.Rectangle(-542.4,-5.9,1084.9,262.1), new cjs.Rectangle(-542.8,-6.1,1085.8,262.3), new cjs.Rectangle(-543.3,-6.2,1086.7,262.6), new cjs.Rectangle(-543.8,-6.3,1087.6,262.8), new cjs.Rectangle(-544.2,-6.4,1088.6,263), new cjs.Rectangle(-544.7,-6.6,1089.5,263.2), new cjs.Rectangle(-545.1,-6.7,1090.4,263.5), new cjs.Rectangle(-545.6,-6.7,1091.4,263.7), new cjs.Rectangle(-546.1,-6.8,1092.3,263.9), new cjs.Rectangle(-546.5,-7,1093.2,264.1), new cjs.Rectangle(-547,-7.1,1094.1,264.3), new cjs.Rectangle(-547.5,-7.2,1095.1,264.6), new cjs.Rectangle(-547.9,-7.3,1096,264.8), new cjs.Rectangle(-548.4,-7.5,1096.9,265), new cjs.Rectangle(-548.9,-7.6,1097.9,265.3), new cjs.Rectangle(-549.3,-7.7,1098.8,265.5), new cjs.Rectangle(-549.8,-7.7,1099.7,265.7), new cjs.Rectangle(-550.3,-7.9,1100.6,265.9), new cjs.Rectangle(-550.7,-8,1101.6,266.1), new cjs.Rectangle(-551.2,-8.1,1102.5,266.3), new cjs.Rectangle(-551.7,-8.2,1103.4,266.6), new cjs.Rectangle(-552.1,-8.4,1104.4,266.8), new cjs.Rectangle(-552.6,-8.5,1105.3,267.1), new cjs.Rectangle(-553,-8.6,1106.2,267.3), new cjs.Rectangle(-553.5,-8.6,1107.2,267.5), new cjs.Rectangle(-554,-8.8,1108.1,267.7), new cjs.Rectangle(-554.4,-8.9,1109,268), new cjs.Rectangle(-554.9,-9,1109.9,268.2), new cjs.Rectangle(-555.4,-9.1,1110.9,268.4), new cjs.Rectangle(-555.8,-9.3,1111.8,268.6), new cjs.Rectangle(-556.3,-9.4,1112.7,268.8), new cjs.Rectangle(-556.8,-9.5,1113.7,269.1), new cjs.Rectangle(-557.2,-9.5,1114.6,269.3), new cjs.Rectangle(-557.7,-9.7,1115.5,269.5), new cjs.Rectangle(-558.2,-9.8,1116.4,269.7), new cjs.Rectangle(-558.6,-9.9,1117.4,270), new cjs.Rectangle(-559,-10,1118.3,270.2), new cjs.Rectangle(-559.5,-10.1,1119.2,270.4), new cjs.Rectangle(-560,-10.3,1120.2,270.6), new cjs.Rectangle(-560.4,-10.4,1121.1,270.8), new cjs.Rectangle(-560.9,-10.4,1122,271.1), new cjs.Rectangle(-561.4,-10.5,1122.9,271.3), new cjs.Rectangle(-561.8,-10.7,1123.9,271.5), new cjs.Rectangle(-562.3,-10.8,1124.8,271.8), new cjs.Rectangle(-562.8,-10.9,1125.7,272), new cjs.Rectangle(-563.2,-11,1126.7,272.2), new cjs.Rectangle(-563.7,-11.2,1127.6,272.4), new cjs.Rectangle(-564.1,-11.3,1128.5,272.7), new cjs.Rectangle(-564.6,-11.3,1129.4,272.9), new cjs.Rectangle(-565.1,-11.4,1130.4,273.1), new cjs.Rectangle(-565.5,-11.6,1131.3,273.3), new cjs.Rectangle(-566,-11.7,1132.2,273.6), new cjs.Rectangle(-566.5,-11.8,1133.2,273.8), new cjs.Rectangle(-566.9,-11.9,1134.1,274), new cjs.Rectangle(-567.4,-12.1,1135,274.2), new cjs.Rectangle(-567.9,-12.2,1135.9,274.5), new cjs.Rectangle(-568.3,-12.2,1136.9,274.7), new cjs.Rectangle(-568.8,-12.3,1137.8,274.9), new cjs.Rectangle(-569.3,-12.5,1138.7,275.1), new cjs.Rectangle(-569.7,-12.6,1139.7,275.3), new cjs.Rectangle(-570.2,-12.7,1140.6,275.6), new cjs.Rectangle(-570.7,-12.8,1141.5,275.8), new cjs.Rectangle(-571.1,-13,1142.4,276), new cjs.Rectangle(-571.6,-13.1,1143.4,276.3), new cjs.Rectangle(-572,-13.1,1144.3,276.5), new cjs.Rectangle(-572.5,-13.2,1145.3,276.7), new cjs.Rectangle(-573,-13.4,1146.2,276.9), new cjs.Rectangle(-573.4,-13.5,1147.1,277.2), new cjs.Rectangle(-573.9,-13.6,1148,277.4), new cjs.Rectangle(-574.4,-13.7,1148.9,277.6), new cjs.Rectangle(-574.8,-13.9,1149.9,277.8), new cjs.Rectangle(-575.3,-14,1150.8,278.1), new cjs.Rectangle(-575.8,-14,1151.8,278.3), new cjs.Rectangle(-576.2,-14.1,1152.7,278.5), new cjs.Rectangle(-576.7,-14.3,1153.6,278.7), new cjs.Rectangle(-577.2,-14.4,1154.5,279), new cjs.Rectangle(-577.6,-14.5,1155.4,279.2), new cjs.Rectangle(-578.1,-14.6,1156.4,279.4), new cjs.Rectangle(-578.5,-14.8,1157.3,279.6), new cjs.Rectangle(-579,-14.9,1158.3,279.8), new cjs.Rectangle(-579.5,-14.9,1159.2,280.1), new cjs.Rectangle(-580,-15,1160.1,280.3), new cjs.Rectangle(-580.4,-15.2,1161,280.5), new cjs.Rectangle(-580.9,-15.3,1161.9,280.8), new cjs.Rectangle(-581.3,-15.4,1162.9,281), new cjs.Rectangle(-581.8,-15.5,1163.8,281.2), new cjs.Rectangle(-582.3,-15.7,1164.8,281.4), new cjs.Rectangle(-582.7,-15.8,1165.7,281.7), new cjs.Rectangle(-583.2,-15.8,1166.6,281.9), new cjs.Rectangle(-583.7,-15.9,1167.6,282.1), new cjs.Rectangle(-584.1,-16.1,1168.4,282.3), new cjs.Rectangle(-584.6,-16.2,1169.4,282.6), new cjs.Rectangle(-585.1,-16.3,1170.3,282.8), new cjs.Rectangle(-585.5,-16.4,1171.3,283), new cjs.Rectangle(-586,-16.6,1172.2,283.2), new cjs.Rectangle(-586.5,-16.7,1173.1,283.5), new cjs.Rectangle(-586.9,-16.8,1174.1,283.7), new cjs.Rectangle(-587.4,-16.8,1174.9,283.9), new cjs.Rectangle(-587.8,-17,1175.9,284.1), new cjs.Rectangle(-588.3,-17.1,1176.8,284.3), new cjs.Rectangle(-588.8,-17.2,1177.8,284.6), new cjs.Rectangle(-589.2,-17.3,1178.7,284.8), new cjs.Rectangle(-589.7,-17.4,1179.6,285), new cjs.Rectangle(-590.2,-17.6,1180.6,285.3), new cjs.Rectangle(-590.6,-17.7,1181.4,285.5), new cjs.Rectangle(-591.1,-17.7,1182.4,285.7), new cjs.Rectangle(-591.6,-17.9,1183.3,285.9), new cjs.Rectangle(-592,-18,1184.3,286.1), new cjs.Rectangle(-592.5,-18.1,1185.2,286.3), new cjs.Rectangle(-593,-18.2,1186.1,286.6), new cjs.Rectangle(-593.4,-18.3,1187.1,286.8), new cjs.Rectangle(-593.9,-18.5,1187.9,287), new cjs.Rectangle(-594.4,-18.6,1188.9,287.3), new cjs.Rectangle(-594.8,-18.6,1189.9,287.5), new cjs.Rectangle(-595.3,-18.7,1190.8,287.7), new cjs.Rectangle(-595.7,-18.9,1191.7,287.9), new cjs.Rectangle(-596.2,-19,1192.6,288.2), new cjs.Rectangle(-596.7,-19.1,1193.6,288.4), new cjs.Rectangle(-597.1,-19.2,1194.4,288.6), new cjs.Rectangle(-597.6,-19.4,1195.4,288.8), new cjs.Rectangle(-598.1,-19.5,1196.4,289.1), new cjs.Rectangle(-598.5,-19.5,1197.3,289.3), new cjs.Rectangle(-599,-19.6,1198.2,289.5), new cjs.Rectangle(-599.5,-19.8,1199.1,289.7), new cjs.Rectangle(-600,-20,1200.1,289.9), new cjs.Rectangle(-600,0,1200,300), new cjs.Rectangle(-600,-0.4,1200,300), new cjs.Rectangle(-600,-0.8,1200,300), new cjs.Rectangle(-600,-1.2,1200,300), new cjs.Rectangle(-600,-1.6,1200,300), new cjs.Rectangle(-600,-2.1,1200,300), new cjs.Rectangle(-600,-2.5,1200,300), new cjs.Rectangle(-600,-2.9,1200,300), new cjs.Rectangle(-600,-3.3,1200,300), new cjs.Rectangle(-600,-3.7,1200,300), new cjs.Rectangle(-600,-4.1,1200,300), new cjs.Rectangle(-600,-4.6,1200,300), new cjs.Rectangle(-600,-5,1200,300), new cjs.Rectangle(-600,-5.4,1200,300), new cjs.Rectangle(-600,-5.8,1200,300), new cjs.Rectangle(-600,-6.2,1200,300), new cjs.Rectangle(-600,-6.6,1200,300), new cjs.Rectangle(-600,-7.1,1200,300), new cjs.Rectangle(-600,-7.5,1200,300), new cjs.Rectangle(-600,-7.9,1200,300), new cjs.Rectangle(-600,-8.3,1200,300), new cjs.Rectangle(-600,-8.7,1200,300), new cjs.Rectangle(-600,-9.1,1200,300), new cjs.Rectangle(-600,-9.6,1200,300), new cjs.Rectangle(-600,-10,1200,300), new cjs.Rectangle(-600,-10.4,1200,300), new cjs.Rectangle(-600,-10.8,1200,300), new cjs.Rectangle(-600,-11.2,1200,300), new cjs.Rectangle(-600,-11.6,1200,300), new cjs.Rectangle(-600,-12.1,1200,300), new cjs.Rectangle(-600,-12.5,1200,300), new cjs.Rectangle(-600,-12.9,1200,300), new cjs.Rectangle(-600,-13.3,1200,300), new cjs.Rectangle(-600,-13.7,1200,300), new cjs.Rectangle(-600,-14.1,1200,300), new cjs.Rectangle(-600,-14.6,1200,300), new cjs.Rectangle(-600,-15,1200,300), new cjs.Rectangle(-600,-15.4,1200,300), new cjs.Rectangle(-600,-15.8,1200,300), new cjs.Rectangle(-600,-16.2,1200,300), new cjs.Rectangle(-600,-16.6,1200,300), new cjs.Rectangle(-600,-17.1,1200,300), new cjs.Rectangle(-600,-17.5,1200,300), new cjs.Rectangle(-600,-17.9,1200,300), new cjs.Rectangle(-600,-18.3,1200,300), new cjs.Rectangle(-600,-18.7,1200,300), new cjs.Rectangle(-600,-19.1,1200,300), new cjs.Rectangle(-600,-19.6,1200,300), new cjs.Rectangle(-600,-20,1200,300), new cjs.Rectangle(-600,-20.4,1200,300), new cjs.Rectangle(-600,-20.8,1200,300), new cjs.Rectangle(-600,-21.2,1200,300), new cjs.Rectangle(-600,-21.6,1200,300), new cjs.Rectangle(-600,-22.1,1200,300), new cjs.Rectangle(-600,-22.5,1200,300), new cjs.Rectangle(-600,-22.9,1200,300), new cjs.Rectangle(-600,-23.3,1200,300), new cjs.Rectangle(-600,-23.7,1200,300), new cjs.Rectangle(-600,-24.1,1200,300), new cjs.Rectangle(-600,-24.6,1200,300), new cjs.Rectangle(-600,-25,1200,300), new cjs.Rectangle(-600,-25.4,1200,300), new cjs.Rectangle(-600,-25.8,1200,300), new cjs.Rectangle(-600,-26.2,1200,300), new cjs.Rectangle(-600,-26.6,1200,300), new cjs.Rectangle(-600,-27.1,1200,300), new cjs.Rectangle(-600,-27.5,1200,300), new cjs.Rectangle(-600,-27.9,1200,300), new cjs.Rectangle(-600,-28.3,1200,300), new cjs.Rectangle(-600,-28.7,1200,300), new cjs.Rectangle(-600,-29.1,1200,300), new cjs.Rectangle(-600,-29.6,1200,300), new cjs.Rectangle(-600,-30,1200,300), new cjs.Rectangle(-600,-30.4,1200,300), new cjs.Rectangle(-600,-30.8,1200,300), new cjs.Rectangle(-600,-31.2,1200,300), new cjs.Rectangle(-600,-31.6,1200,300), new cjs.Rectangle(-600,-32.1,1200,300), new cjs.Rectangle(-600,-32.5,1200,300), new cjs.Rectangle(-600,-32.9,1200,300), new cjs.Rectangle(-600,-33.3,1200,300), new cjs.Rectangle(-600,-33.7,1200,300), new cjs.Rectangle(-600,-34.1,1200,300), new cjs.Rectangle(-600,-34.6,1200,300), new cjs.Rectangle(-600,-35,1200,300), new cjs.Rectangle(-600,-35.4,1200,300), new cjs.Rectangle(-600,-35.8,1200,300), new cjs.Rectangle(-600,-36.2,1200,300), new cjs.Rectangle(-600,-36.6,1200,300), new cjs.Rectangle(-600,-37.1,1200,300), new cjs.Rectangle(-600,-37.5,1200,300), new cjs.Rectangle(-600,-37.9,1200,300), new cjs.Rectangle(-600,-38.3,1200,300), new cjs.Rectangle(-600,-38.7,1200,300), new cjs.Rectangle(-600,-39.1,1200,300), new cjs.Rectangle(-600,-39.6,1200,300), new cjs.Rectangle(-600,-40,1200,300), new cjs.Rectangle(-600,-40.4,1200,300), new cjs.Rectangle(-600,-40.8,1200,300), new cjs.Rectangle(-600,-41.2,1200,300), new cjs.Rectangle(-600,-41.6,1200,300), new cjs.Rectangle(-600,-42.1,1200,300), new cjs.Rectangle(-600,-42.5,1200,300), new cjs.Rectangle(-600,-42.9,1200,300), new cjs.Rectangle(-600,-43.3,1200,300), new cjs.Rectangle(-600,-43.7,1200,300), new cjs.Rectangle(-600,-44.1,1200,300), new cjs.Rectangle(-600,-44.6,1200,300), new cjs.Rectangle(-600,-45,1200,300), new cjs.Rectangle(-600,-45.4,1200,300), new cjs.Rectangle(-600,-45.8,1200,300), new cjs.Rectangle(-600,-46.2,1200,300), new cjs.Rectangle(-600,-46.6,1200,300), new cjs.Rectangle(-600,-47.1,1200,300), new cjs.Rectangle(-600,-47.5,1200,300), new cjs.Rectangle(-600,-47.9,1200,300), new cjs.Rectangle(-600,-48.3,1200,300), new cjs.Rectangle(-600,-48.7,1200,300), new cjs.Rectangle(-600,-49.1,1200,300), new cjs.Rectangle(-600,-49.6,1200,300), new cjs.Rectangle(-600,-50,1200,300)];
+(lib.logo_1 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.instance = new lib.logo1();
+	this.instance.parent = this;
+	this.instance.setTransform(-38.2,-17.7,1,1,0,0,0,37.8,18.3);
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(1));
+}).prototype = getMCSymbolPrototype(lib.logo_1, rect = new cjs.Rectangle(-76,-36,76,36), [rect]);
+(lib.fade_anim = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.instance = new lib.black();
+	this.instance.parent = this;
+	this.instance.setTransform(120,200,1,1,0,0,0,120,200);
+	this.instance.alpha = 0;
+	this.timeline.addTween(cjs.Tween.get(this.instance).to({alpha:1},19).to({alpha:0},20).wait(1));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(-5000,0,10000,250);
+p.frameBounds = [rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.centre3 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 1
+	this.instance = new lib.pics_anim_3("synched",0,false);
+	this.instance.parent = this;
+	this.instance.setTransform(20.1,0.1,1,1,0,0,0,0.1,0.1);
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(300));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(-497.3,0,1034.8,250);
+p.frameBounds = [rect, new cjs.Rectangle(-497.8,0,1035.7,250.2), new cjs.Rectangle(-498.2,-0.1,1036.6,250.4), new cjs.Rectangle(-498.7,-0.2,1037.5,250.6), new cjs.Rectangle(-499.2,-0.3,1038.5,250.9), new cjs.Rectangle(-499.6,-0.4,1039.4,251.1), new cjs.Rectangle(-500.1,-0.5,1040.3,251.3), new cjs.Rectangle(-500.6,-0.7,1041.3,251.5), new cjs.Rectangle(-501,-0.8,1042.2,251.8), new cjs.Rectangle(-501.5,-0.9,1043.1,252), new cjs.Rectangle(-502,-1,1044.1,252.2), new cjs.Rectangle(-502.4,-1.1,1045,252.4), new cjs.Rectangle(-502.9,-1.2,1045.9,252.7), new cjs.Rectangle(-503.4,-1.3,1046.8,252.9), new cjs.Rectangle(-503.8,-1.4,1047.8,253.1), new cjs.Rectangle(-504.3,-1.6,1048.7,253.3), new cjs.Rectangle(-504.7,-1.7,1049.6,253.5), new cjs.Rectangle(-505.2,-1.8,1050.6,253.8), new cjs.Rectangle(-505.7,-1.9,1051.5,254), new cjs.Rectangle(-506.1,-2,1052.4,254.2), new cjs.Rectangle(-506.6,-2.1,1053.4,254.5), new cjs.Rectangle(-507.1,-2.2,1054.3,254.7), new cjs.Rectangle(-507.5,-2.3,1055.2,254.9), new cjs.Rectangle(-508,-2.4,1056.1,255.1), new cjs.Rectangle(-508.5,-2.6,1057.1,255.3), new cjs.Rectangle(-508.9,-2.7,1058,255.6), new cjs.Rectangle(-509.4,-2.7,1058.9,255.8), new cjs.Rectangle(-509.9,-2.9,1059.8,256), new cjs.Rectangle(-510.3,-3,1060.8,256.3), new cjs.Rectangle(-510.8,-3.1,1061.7,256.5), new cjs.Rectangle(-511.3,-3.2,1062.6,256.7), new cjs.Rectangle(-511.7,-3.3,1063.6,256.9), new cjs.Rectangle(-512.2,-3.5,1064.5,257.1), new cjs.Rectangle(-512.6,-3.6,1065.4,257.4), new cjs.Rectangle(-513.1,-3.6,1066.4,257.6), new cjs.Rectangle(-513.6,-3.8,1067.3,257.8), new cjs.Rectangle(-514,-3.9,1068.2,258), new cjs.Rectangle(-514.5,-4,1069.2,258.3), new cjs.Rectangle(-515,-4.1,1070.1,258.5), new cjs.Rectangle(-515.4,-4.2,1071,258.7), new cjs.Rectangle(-515.9,-4.4,1071.9,258.9), new cjs.Rectangle(-516.4,-4.5,1072.9,259.2), new cjs.Rectangle(-516.8,-4.5,1073.8,259.4), new cjs.Rectangle(-517.3,-4.7,1074.7,259.6), new cjs.Rectangle(-517.8,-4.8,1075.6,259.8), new cjs.Rectangle(-518.2,-4.9,1076.6,260.1), new cjs.Rectangle(-518.7,-5,1077.5,260.3), new cjs.Rectangle(-519.2,-5.1,1078.4,260.5), new cjs.Rectangle(-519.6,-5.3,1079.4,260.7), new cjs.Rectangle(-520.1,-5.4,1080.3,261), new cjs.Rectangle(-520.6,-5.4,1081.2,261.2), new cjs.Rectangle(-521,-5.6,1082.1,261.4), new cjs.Rectangle(-521.5,-5.7,1083.1,261.6), new cjs.Rectangle(-521.9,-5.8,1084,261.9), new cjs.Rectangle(-522.4,-5.9,1084.9,262), new cjs.Rectangle(-522.9,-6,1085.9,262.3), new cjs.Rectangle(-523.3,-6.2,1086.8,262.5), new cjs.Rectangle(-523.8,-6.3,1087.7,262.8), new cjs.Rectangle(-524.3,-6.3,1088.7,263), new cjs.Rectangle(-524.7,-6.5,1089.6,263.2), new cjs.Rectangle(-525.2,-6.6,1090.5,263.4), new cjs.Rectangle(-525.7,-6.7,1091.4,263.7), new cjs.Rectangle(-526.1,-6.8,1092.4,263.9), new cjs.Rectangle(-526.6,-6.9,1093.3,264.1), new cjs.Rectangle(-527.1,-7.1,1094.2,264.3), new cjs.Rectangle(-527.5,-7.2,1095.2,264.6), new cjs.Rectangle(-528,-7.2,1096.1,264.8), new cjs.Rectangle(-528.4,-7.4,1097,265), new cjs.Rectangle(-528.9,-7.5,1097.9,265.2), new cjs.Rectangle(-529.4,-7.6,1098.9,265.5), new cjs.Rectangle(-529.8,-7.7,1099.8,265.7), new cjs.Rectangle(-530.3,-7.8,1100.7,265.9), new cjs.Rectangle(-530.8,-8,1101.7,266.1), new cjs.Rectangle(-531.2,-8.1,1102.6,266.4), new cjs.Rectangle(-531.7,-8.1,1103.5,266.5), new cjs.Rectangle(-532.2,-8.3,1104.4,266.8), new cjs.Rectangle(-532.6,-8.4,1105.4,267), new cjs.Rectangle(-533.1,-8.5,1106.3,267.3), new cjs.Rectangle(-533.6,-8.6,1107.2,267.5), new cjs.Rectangle(-534,-8.7,1108.2,267.7), new cjs.Rectangle(-534.5,-8.9,1109.1,267.9), new cjs.Rectangle(-535,-9,1110,268.2), new cjs.Rectangle(-535.4,-9,1111,268.4), new cjs.Rectangle(-535.9,-9.2,1111.9,268.6), new cjs.Rectangle(-536.3,-9.3,1112.8,268.8), new cjs.Rectangle(-536.8,-9.4,1113.7,269.1), new cjs.Rectangle(-537.3,-9.5,1114.7,269.3), new cjs.Rectangle(-537.7,-9.6,1115.6,269.5), new cjs.Rectangle(-538.2,-9.8,1116.5,269.7), new cjs.Rectangle(-538.6,-9.9,1117.4,270), new cjs.Rectangle(-539.1,-10,1118.4,270.2), new cjs.Rectangle(-539.5,-10.1,1119.3,270.4), new cjs.Rectangle(-540,-10.2,1120.3,270.6), new cjs.Rectangle(-540.5,-10.3,1121.2,270.9), new cjs.Rectangle(-540.9,-10.4,1122.1,271.1), new cjs.Rectangle(-541.4,-10.5,1123,271.3), new cjs.Rectangle(-541.9,-10.7,1123.9,271.5), new cjs.Rectangle(-542.3,-10.8,1124.9,271.7), new cjs.Rectangle(-542.8,-10.9,1125.8,272), new cjs.Rectangle(-543.3,-10.9,1126.8,272.2), new cjs.Rectangle(-543.7,-11.1,1127.7,272.4), new cjs.Rectangle(-544.2,-11.2,1128.6,272.6), new cjs.Rectangle(-544.7,-11.3,1129.5,272.9), new cjs.Rectangle(-545.1,-11.4,1130.4,273), new cjs.Rectangle(-545.6,-11.5,1131.4,273.3), new cjs.Rectangle(-546.1,-11.7,1132.3,273.5), new cjs.Rectangle(-546.5,-11.8,1133.3,273.8), new cjs.Rectangle(-547,-11.8,1134.2,274), new cjs.Rectangle(-547.4,-12,1135.1,274.2), new cjs.Rectangle(-547.9,-12.1,1136.1,274.4), new cjs.Rectangle(-548.4,-12.2,1137,274.7), new cjs.Rectangle(-548.8,-12.3,1137.9,274.9), new cjs.Rectangle(-549.3,-12.4,1138.8,275.1), new cjs.Rectangle(-549.8,-12.6,1139.8,275.3), new cjs.Rectangle(-550.2,-12.7,1140.7,275.6), new cjs.Rectangle(-550.7,-12.7,1141.6,275.8), new cjs.Rectangle(-551.2,-12.9,1142.5,276), new cjs.Rectangle(-551.6,-13,1143.4,276.2), new cjs.Rectangle(-552.1,-13.1,1144.4,276.5), new cjs.Rectangle(-552.6,-13.2,1145.3,276.7), new cjs.Rectangle(-553,-13.3,1146.3,276.9), new cjs.Rectangle(-553.5,-13.5,1147.2,277.1), new cjs.Rectangle(-554,-13.6,1148.1,277.4), new cjs.Rectangle(-554.4,-13.6,1149.1,277.5), new cjs.Rectangle(-554.9,-13.8,1149.9,277.8), new cjs.Rectangle(-555.3,-13.9,1150.9,278), new cjs.Rectangle(-555.8,-14,1151.8,278.3), new cjs.Rectangle(-556.3,-14.1,1152.8,278.5), new cjs.Rectangle(-556.7,-14.2,1153.7,278.7), new cjs.Rectangle(-557.2,-14.4,1154.6,278.9), new cjs.Rectangle(-557.7,-14.5,1155.6,279.2), new cjs.Rectangle(-558.1,-14.5,1156.5,279.4), new cjs.Rectangle(-558.6,-14.7,1157.4,279.6), new cjs.Rectangle(-559.1,-14.8,1158.4,279.8), new cjs.Rectangle(-559.5,-14.9,1159.3,280.1), new cjs.Rectangle(-560,-15,1160.2,280.3), new cjs.Rectangle(-560.5,-15.1,1161.1,280.5), new cjs.Rectangle(-560.9,-15.3,1162.1,280.7), new cjs.Rectangle(-561.4,-15.4,1163,281), new cjs.Rectangle(-561.9,-15.4,1163.9,281.2), new cjs.Rectangle(-562.3,-15.6,1164.9,281.4), new cjs.Rectangle(-562.8,-15.7,1165.8,281.6), new cjs.Rectangle(-563.2,-15.8,1166.7,281.9), new cjs.Rectangle(-563.7,-15.9,1167.7,282), new cjs.Rectangle(-564.2,-16,1168.6,282.3), new cjs.Rectangle(-564.6,-16.2,1169.5,282.5), new cjs.Rectangle(-565.1,-16.3,1170.4,282.8), new cjs.Rectangle(-565.6,-16.3,1171.4,283), new cjs.Rectangle(-566,-16.5,1172.3,283.2), new cjs.Rectangle(-566.5,-16.6,1173.2,283.4), new cjs.Rectangle(-567,-16.7,1174.2,283.7), new cjs.Rectangle(-567.4,-16.8,1175.1,283.9), new cjs.Rectangle(-567.9,-16.9,1176,284.1), new cjs.Rectangle(-568.4,-17.1,1176.9,284.3), new cjs.Rectangle(-568.8,-17.2,1177.9,284.6), new cjs.Rectangle(-569.3,-17.2,1178.8,284.8), new cjs.Rectangle(-569.8,-17.4,1179.7,285), new cjs.Rectangle(-570.2,-17.5,1180.7,285.2), new cjs.Rectangle(-570.7,-17.6,1181.6,285.5), new cjs.Rectangle(-571.1,-17.7,1182.5,285.7), new cjs.Rectangle(-571.6,-17.8,1183.4,285.9), new cjs.Rectangle(-572.1,-18,1184.4,286.1), new cjs.Rectangle(-572.5,-18.1,1185.3,286.4), new cjs.Rectangle(-573,-18.1,1186.3,286.5), new cjs.Rectangle(-573.5,-18.3,1187.2,286.8), new cjs.Rectangle(-573.9,-18.4,1188.1,287), new cjs.Rectangle(-574.4,-18.5,1189,287.3), new cjs.Rectangle(-574.9,-18.6,1189.9,287.5), new cjs.Rectangle(-575.3,-18.7,1190.9,287.7), new cjs.Rectangle(-575.8,-18.8,1191.8,287.9), new cjs.Rectangle(-576.3,-19,1192.7,288.2), new cjs.Rectangle(-576.7,-19,1193.7,288.4), new cjs.Rectangle(-577.2,-19.1,1194.6,288.5), new cjs.Rectangle(-577.7,-19.3,1195.5,288.8), new cjs.Rectangle(-578.1,-19.4,1196.4,289), new cjs.Rectangle(-578.6,-19.5,1197.4,289.3), new cjs.Rectangle(-579,-19.6,1198.3,289.5), new cjs.Rectangle(-579.5,-19.7,1199.2,289.7), new cjs.Rectangle(-580,-20,1200.2,290), new cjs.Rectangle(-680,0,1200.1,300), new cjs.Rectangle(-680,-0.3,1200.1,300), new cjs.Rectangle(-680,-0.8,1200.1,300), new cjs.Rectangle(-680,-1.2,1200.1,300), new cjs.Rectangle(-680,-1.6,1200.1,300), new cjs.Rectangle(-680,-2,1200.1,300), new cjs.Rectangle(-680,-2.4,1200.1,300), new cjs.Rectangle(-680,-2.8,1200.1,300), new cjs.Rectangle(-680,-3.3,1200.1,300), new cjs.Rectangle(-680,-3.7,1200.1,300), new cjs.Rectangle(-680,-4.1,1200.1,300), new cjs.Rectangle(-680,-4.5,1200.1,300), new cjs.Rectangle(-680,-4.9,1200.1,300), new cjs.Rectangle(-680,-5.3,1200.1,300), new cjs.Rectangle(-680,-5.8,1200.1,300), new cjs.Rectangle(-680,-6.2,1200.1,300), new cjs.Rectangle(-680,-6.6,1200.1,300), new cjs.Rectangle(-680,-7,1200.1,300), new cjs.Rectangle(-680,-7.4,1200.1,300), new cjs.Rectangle(-680,-7.8,1200.1,300), new cjs.Rectangle(-680,-8.3,1200.1,300), new cjs.Rectangle(-680,-8.7,1200.1,300), new cjs.Rectangle(-680,-9.1,1200.1,300), new cjs.Rectangle(-680,-9.5,1200.1,300), new cjs.Rectangle(-680,-9.9,1200.1,300), new cjs.Rectangle(-680,-10.3,1200.1,300), new cjs.Rectangle(-680,-10.8,1200.1,300), new cjs.Rectangle(-680,-11.2,1200.1,300), new cjs.Rectangle(-680,-11.6,1200.1,300), new cjs.Rectangle(-680,-12,1200.1,300), new cjs.Rectangle(-680,-12.4,1200.1,300), new cjs.Rectangle(-680,-12.8,1200.1,300), new cjs.Rectangle(-680,-13.3,1200.1,300), new cjs.Rectangle(-680,-13.7,1200.1,300), new cjs.Rectangle(-680,-14.1,1200.1,300), new cjs.Rectangle(-680,-14.5,1200.1,300), new cjs.Rectangle(-680,-14.9,1200.1,300), new cjs.Rectangle(-680,-15.3,1200.1,300), new cjs.Rectangle(-680,-15.8,1200.1,300), new cjs.Rectangle(-680,-16.2,1200.1,300), new cjs.Rectangle(-680,-16.6,1200.1,300), new cjs.Rectangle(-680,-17,1200.1,300), new cjs.Rectangle(-680,-17.4,1200.1,300), new cjs.Rectangle(-680,-17.8,1200.1,300), new cjs.Rectangle(-680,-18.3,1200.1,300), new cjs.Rectangle(-680,-18.7,1200.1,300), new cjs.Rectangle(-680,-19.1,1200.1,300), new cjs.Rectangle(-680,-19.5,1200.1,300), new cjs.Rectangle(-680,-19.9,1200.1,300), new cjs.Rectangle(-680,-20.3,1200.1,300), new cjs.Rectangle(-680,-20.8,1200.1,300), new cjs.Rectangle(-680,-21.2,1200.1,300), new cjs.Rectangle(-680,-21.6,1200.1,300), new cjs.Rectangle(-680,-22,1200.1,300), new cjs.Rectangle(-680,-22.4,1200.1,300), new cjs.Rectangle(-680,-22.8,1200.1,300), new cjs.Rectangle(-680,-23.3,1200.1,300), new cjs.Rectangle(-680,-23.7,1200.1,300), new cjs.Rectangle(-680,-24.1,1200.1,300), new cjs.Rectangle(-680,-24.5,1200.1,300), new cjs.Rectangle(-680,-24.9,1200.1,300), new cjs.Rectangle(-680,-25.3,1200.1,300), new cjs.Rectangle(-680,-25.8,1200.1,300), new cjs.Rectangle(-680,-26.2,1200.1,300), new cjs.Rectangle(-680,-26.6,1200.1,300), new cjs.Rectangle(-680,-27,1200.1,300), new cjs.Rectangle(-680,-27.4,1200.1,300), new cjs.Rectangle(-680,-27.8,1200.1,300), new cjs.Rectangle(-680,-28.3,1200.1,300), new cjs.Rectangle(-680,-28.7,1200.1,300), new cjs.Rectangle(-680,-29.1,1200.1,300), new cjs.Rectangle(-680,-29.5,1200.1,300), new cjs.Rectangle(-680,-29.9,1200.1,300), new cjs.Rectangle(-680,-30.3,1200.1,300), new cjs.Rectangle(-680,-30.8,1200.1,300), new cjs.Rectangle(-680,-31.2,1200.1,300), new cjs.Rectangle(-680,-31.6,1200.1,300), new cjs.Rectangle(-680,-32,1200.1,300), new cjs.Rectangle(-680,-32.4,1200.1,300), new cjs.Rectangle(-680,-32.8,1200.1,300), new cjs.Rectangle(-680,-33.3,1200.1,300), new cjs.Rectangle(-680,-33.7,1200.1,300), new cjs.Rectangle(-680,-34.1,1200.1,300), new cjs.Rectangle(-680,-34.5,1200.1,300), new cjs.Rectangle(-680,-34.9,1200.1,300), new cjs.Rectangle(-680,-35.3,1200.1,300), new cjs.Rectangle(-680,-35.8,1200.1,300), new cjs.Rectangle(-680,-36.2,1200.1,300), new cjs.Rectangle(-680,-36.6,1200.1,300), new cjs.Rectangle(-680,-37,1200.1,300), new cjs.Rectangle(-680,-37.4,1200.1,300), new cjs.Rectangle(-680,-37.8,1200.1,300), new cjs.Rectangle(-680,-38.3,1200.1,300), new cjs.Rectangle(-680,-38.7,1200.1,300), new cjs.Rectangle(-680,-39.1,1200.1,300), new cjs.Rectangle(-680,-39.5,1200.1,300), new cjs.Rectangle(-680,-39.9,1200.1,300), new cjs.Rectangle(-680,-40.3,1200.1,300), new cjs.Rectangle(-680,-40.8,1200.1,300), new cjs.Rectangle(-680,-41.2,1200.1,300), new cjs.Rectangle(-680,-41.6,1200.1,300), new cjs.Rectangle(-680,-42,1200.1,300), new cjs.Rectangle(-680,-42.4,1200.1,300), new cjs.Rectangle(-680,-42.8,1200.1,300), new cjs.Rectangle(-680,-43.3,1200.1,300), new cjs.Rectangle(-680,-43.7,1200.1,300), new cjs.Rectangle(-680,-44.1,1200.1,300), new cjs.Rectangle(-680,-44.5,1200.1,300), new cjs.Rectangle(-680,-44.9,1200.1,300), new cjs.Rectangle(-680,-45.3,1200.1,300), new cjs.Rectangle(-680,-45.8,1200.1,300), new cjs.Rectangle(-680,-46.2,1200.1,300), new cjs.Rectangle(-680,-46.6,1200.1,300), new cjs.Rectangle(-680,-47,1200.1,300), new cjs.Rectangle(-680,-47.4,1200.1,300), new cjs.Rectangle(-680,-47.8,1200.1,300), new cjs.Rectangle(-680,-48.3,1200.1,300), new cjs.Rectangle(-680,-48.7,1200.1,300), new cjs.Rectangle(-680,-49.1,1200.1,300), new cjs.Rectangle(-680,-49.5,1200.1,300), new cjs.Rectangle(-680,-49.9,1200.1,300)];
+(lib.centre2 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 1
+	this.instance = new lib.pics_anim_3("synched",0,false);
+	this.instance.parent = this;
+	this.instance.setTransform(20.1,0.1,1,1,0,0,0,0.1,0.1);
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(300));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(-497.3,0,1034.8,250);
+p.frameBounds = [rect, new cjs.Rectangle(-497.8,0,1035.7,250.2), new cjs.Rectangle(-498.2,-0.1,1036.6,250.4), new cjs.Rectangle(-498.7,-0.2,1037.5,250.6), new cjs.Rectangle(-499.2,-0.3,1038.5,250.9), new cjs.Rectangle(-499.6,-0.4,1039.4,251.1), new cjs.Rectangle(-500.1,-0.5,1040.3,251.3), new cjs.Rectangle(-500.6,-0.7,1041.3,251.5), new cjs.Rectangle(-501,-0.8,1042.2,251.8), new cjs.Rectangle(-501.5,-0.9,1043.1,252), new cjs.Rectangle(-502,-1,1044.1,252.2), new cjs.Rectangle(-502.4,-1.1,1045,252.4), new cjs.Rectangle(-502.9,-1.2,1045.9,252.7), new cjs.Rectangle(-503.4,-1.3,1046.8,252.9), new cjs.Rectangle(-503.8,-1.4,1047.8,253.1), new cjs.Rectangle(-504.3,-1.6,1048.7,253.3), new cjs.Rectangle(-504.7,-1.7,1049.6,253.5), new cjs.Rectangle(-505.2,-1.8,1050.6,253.8), new cjs.Rectangle(-505.7,-1.9,1051.5,254), new cjs.Rectangle(-506.1,-2,1052.4,254.2), new cjs.Rectangle(-506.6,-2.1,1053.4,254.5), new cjs.Rectangle(-507.1,-2.2,1054.3,254.7), new cjs.Rectangle(-507.5,-2.3,1055.2,254.9), new cjs.Rectangle(-508,-2.4,1056.1,255.1), new cjs.Rectangle(-508.5,-2.6,1057.1,255.3), new cjs.Rectangle(-508.9,-2.7,1058,255.6), new cjs.Rectangle(-509.4,-2.7,1058.9,255.8), new cjs.Rectangle(-509.9,-2.9,1059.8,256), new cjs.Rectangle(-510.3,-3,1060.8,256.3), new cjs.Rectangle(-510.8,-3.1,1061.7,256.5), new cjs.Rectangle(-511.3,-3.2,1062.6,256.7), new cjs.Rectangle(-511.7,-3.3,1063.6,256.9), new cjs.Rectangle(-512.2,-3.5,1064.5,257.1), new cjs.Rectangle(-512.6,-3.6,1065.4,257.4), new cjs.Rectangle(-513.1,-3.6,1066.4,257.6), new cjs.Rectangle(-513.6,-3.8,1067.3,257.8), new cjs.Rectangle(-514,-3.9,1068.2,258), new cjs.Rectangle(-514.5,-4,1069.2,258.3), new cjs.Rectangle(-515,-4.1,1070.1,258.5), new cjs.Rectangle(-515.4,-4.2,1071,258.7), new cjs.Rectangle(-515.9,-4.4,1071.9,258.9), new cjs.Rectangle(-516.4,-4.5,1072.9,259.2), new cjs.Rectangle(-516.8,-4.5,1073.8,259.4), new cjs.Rectangle(-517.3,-4.7,1074.7,259.6), new cjs.Rectangle(-517.8,-4.8,1075.6,259.8), new cjs.Rectangle(-518.2,-4.9,1076.6,260.1), new cjs.Rectangle(-518.7,-5,1077.5,260.3), new cjs.Rectangle(-519.2,-5.1,1078.4,260.5), new cjs.Rectangle(-519.6,-5.3,1079.4,260.7), new cjs.Rectangle(-520.1,-5.4,1080.3,261), new cjs.Rectangle(-520.6,-5.4,1081.2,261.2), new cjs.Rectangle(-521,-5.6,1082.1,261.4), new cjs.Rectangle(-521.5,-5.7,1083.1,261.6), new cjs.Rectangle(-521.9,-5.8,1084,261.9), new cjs.Rectangle(-522.4,-5.9,1084.9,262), new cjs.Rectangle(-522.9,-6,1085.9,262.3), new cjs.Rectangle(-523.3,-6.2,1086.8,262.5), new cjs.Rectangle(-523.8,-6.3,1087.7,262.8), new cjs.Rectangle(-524.3,-6.3,1088.7,263), new cjs.Rectangle(-524.7,-6.5,1089.6,263.2), new cjs.Rectangle(-525.2,-6.6,1090.5,263.4), new cjs.Rectangle(-525.7,-6.7,1091.4,263.7), new cjs.Rectangle(-526.1,-6.8,1092.4,263.9), new cjs.Rectangle(-526.6,-6.9,1093.3,264.1), new cjs.Rectangle(-527.1,-7.1,1094.2,264.3), new cjs.Rectangle(-527.5,-7.2,1095.2,264.6), new cjs.Rectangle(-528,-7.2,1096.1,264.8), new cjs.Rectangle(-528.4,-7.4,1097,265), new cjs.Rectangle(-528.9,-7.5,1097.9,265.2), new cjs.Rectangle(-529.4,-7.6,1098.9,265.5), new cjs.Rectangle(-529.8,-7.7,1099.8,265.7), new cjs.Rectangle(-530.3,-7.8,1100.7,265.9), new cjs.Rectangle(-530.8,-8,1101.7,266.1), new cjs.Rectangle(-531.2,-8.1,1102.6,266.4), new cjs.Rectangle(-531.7,-8.1,1103.5,266.5), new cjs.Rectangle(-532.2,-8.3,1104.4,266.8), new cjs.Rectangle(-532.6,-8.4,1105.4,267), new cjs.Rectangle(-533.1,-8.5,1106.3,267.3), new cjs.Rectangle(-533.6,-8.6,1107.2,267.5), new cjs.Rectangle(-534,-8.7,1108.2,267.7), new cjs.Rectangle(-534.5,-8.9,1109.1,267.9), new cjs.Rectangle(-535,-9,1110,268.2), new cjs.Rectangle(-535.4,-9,1111,268.4), new cjs.Rectangle(-535.9,-9.2,1111.9,268.6), new cjs.Rectangle(-536.3,-9.3,1112.8,268.8), new cjs.Rectangle(-536.8,-9.4,1113.7,269.1), new cjs.Rectangle(-537.3,-9.5,1114.7,269.3), new cjs.Rectangle(-537.7,-9.6,1115.6,269.5), new cjs.Rectangle(-538.2,-9.8,1116.5,269.7), new cjs.Rectangle(-538.6,-9.9,1117.4,270), new cjs.Rectangle(-539.1,-10,1118.4,270.2), new cjs.Rectangle(-539.5,-10.1,1119.3,270.4), new cjs.Rectangle(-540,-10.2,1120.3,270.6), new cjs.Rectangle(-540.5,-10.3,1121.2,270.9), new cjs.Rectangle(-540.9,-10.4,1122.1,271.1), new cjs.Rectangle(-541.4,-10.5,1123,271.3), new cjs.Rectangle(-541.9,-10.7,1123.9,271.5), new cjs.Rectangle(-542.3,-10.8,1124.9,271.7), new cjs.Rectangle(-542.8,-10.9,1125.8,272), new cjs.Rectangle(-543.3,-10.9,1126.8,272.2), new cjs.Rectangle(-543.7,-11.1,1127.7,272.4), new cjs.Rectangle(-544.2,-11.2,1128.6,272.6), new cjs.Rectangle(-544.7,-11.3,1129.5,272.9), new cjs.Rectangle(-545.1,-11.4,1130.4,273), new cjs.Rectangle(-545.6,-11.5,1131.4,273.3), new cjs.Rectangle(-546.1,-11.7,1132.3,273.5), new cjs.Rectangle(-546.5,-11.8,1133.3,273.8), new cjs.Rectangle(-547,-11.8,1134.2,274), new cjs.Rectangle(-547.4,-12,1135.1,274.2), new cjs.Rectangle(-547.9,-12.1,1136.1,274.4), new cjs.Rectangle(-548.4,-12.2,1137,274.7), new cjs.Rectangle(-548.8,-12.3,1137.9,274.9), new cjs.Rectangle(-549.3,-12.4,1138.8,275.1), new cjs.Rectangle(-549.8,-12.6,1139.8,275.3), new cjs.Rectangle(-550.2,-12.7,1140.7,275.6), new cjs.Rectangle(-550.7,-12.7,1141.6,275.8), new cjs.Rectangle(-551.2,-12.9,1142.5,276), new cjs.Rectangle(-551.6,-13,1143.4,276.2), new cjs.Rectangle(-552.1,-13.1,1144.4,276.5), new cjs.Rectangle(-552.6,-13.2,1145.3,276.7), new cjs.Rectangle(-553,-13.3,1146.3,276.9), new cjs.Rectangle(-553.5,-13.5,1147.2,277.1), new cjs.Rectangle(-554,-13.6,1148.1,277.4), new cjs.Rectangle(-554.4,-13.6,1149.1,277.5), new cjs.Rectangle(-554.9,-13.8,1149.9,277.8), new cjs.Rectangle(-555.3,-13.9,1150.9,278), new cjs.Rectangle(-555.8,-14,1151.8,278.3), new cjs.Rectangle(-556.3,-14.1,1152.8,278.5), new cjs.Rectangle(-556.7,-14.2,1153.7,278.7), new cjs.Rectangle(-557.2,-14.4,1154.6,278.9), new cjs.Rectangle(-557.7,-14.5,1155.6,279.2), new cjs.Rectangle(-558.1,-14.5,1156.5,279.4), new cjs.Rectangle(-558.6,-14.7,1157.4,279.6), new cjs.Rectangle(-559.1,-14.8,1158.4,279.8), new cjs.Rectangle(-559.5,-14.9,1159.3,280.1), new cjs.Rectangle(-560,-15,1160.2,280.3), new cjs.Rectangle(-560.5,-15.1,1161.1,280.5), new cjs.Rectangle(-560.9,-15.3,1162.1,280.7), new cjs.Rectangle(-561.4,-15.4,1163,281), new cjs.Rectangle(-561.9,-15.4,1163.9,281.2), new cjs.Rectangle(-562.3,-15.6,1164.9,281.4), new cjs.Rectangle(-562.8,-15.7,1165.8,281.6), new cjs.Rectangle(-563.2,-15.8,1166.7,281.9), new cjs.Rectangle(-563.7,-15.9,1167.7,282), new cjs.Rectangle(-564.2,-16,1168.6,282.3), new cjs.Rectangle(-564.6,-16.2,1169.5,282.5), new cjs.Rectangle(-565.1,-16.3,1170.4,282.8), new cjs.Rectangle(-565.6,-16.3,1171.4,283), new cjs.Rectangle(-566,-16.5,1172.3,283.2), new cjs.Rectangle(-566.5,-16.6,1173.2,283.4), new cjs.Rectangle(-567,-16.7,1174.2,283.7), new cjs.Rectangle(-567.4,-16.8,1175.1,283.9), new cjs.Rectangle(-567.9,-16.9,1176,284.1), new cjs.Rectangle(-568.4,-17.1,1176.9,284.3), new cjs.Rectangle(-568.8,-17.2,1177.9,284.6), new cjs.Rectangle(-569.3,-17.2,1178.8,284.8), new cjs.Rectangle(-569.8,-17.4,1179.7,285), new cjs.Rectangle(-570.2,-17.5,1180.7,285.2), new cjs.Rectangle(-570.7,-17.6,1181.6,285.5), new cjs.Rectangle(-571.1,-17.7,1182.5,285.7), new cjs.Rectangle(-571.6,-17.8,1183.4,285.9), new cjs.Rectangle(-572.1,-18,1184.4,286.1), new cjs.Rectangle(-572.5,-18.1,1185.3,286.4), new cjs.Rectangle(-573,-18.1,1186.3,286.5), new cjs.Rectangle(-573.5,-18.3,1187.2,286.8), new cjs.Rectangle(-573.9,-18.4,1188.1,287), new cjs.Rectangle(-574.4,-18.5,1189,287.3), new cjs.Rectangle(-574.9,-18.6,1189.9,287.5), new cjs.Rectangle(-575.3,-18.7,1190.9,287.7), new cjs.Rectangle(-575.8,-18.8,1191.8,287.9), new cjs.Rectangle(-576.3,-19,1192.7,288.2), new cjs.Rectangle(-576.7,-19,1193.7,288.4), new cjs.Rectangle(-577.2,-19.1,1194.6,288.5), new cjs.Rectangle(-577.7,-19.3,1195.5,288.8), new cjs.Rectangle(-578.1,-19.4,1196.4,289), new cjs.Rectangle(-578.6,-19.5,1197.4,289.3), new cjs.Rectangle(-579,-19.6,1198.3,289.5), new cjs.Rectangle(-579.5,-19.7,1199.2,289.7), new cjs.Rectangle(-580,-20,1200.2,290), new cjs.Rectangle(-680,0,1200.1,300), new cjs.Rectangle(-680,-0.3,1200.1,300), new cjs.Rectangle(-680,-0.8,1200.1,300), new cjs.Rectangle(-680,-1.2,1200.1,300), new cjs.Rectangle(-680,-1.6,1200.1,300), new cjs.Rectangle(-680,-2,1200.1,300), new cjs.Rectangle(-680,-2.4,1200.1,300), new cjs.Rectangle(-680,-2.8,1200.1,300), new cjs.Rectangle(-680,-3.3,1200.1,300), new cjs.Rectangle(-680,-3.7,1200.1,300), new cjs.Rectangle(-680,-4.1,1200.1,300), new cjs.Rectangle(-680,-4.5,1200.1,300), new cjs.Rectangle(-680,-4.9,1200.1,300), new cjs.Rectangle(-680,-5.3,1200.1,300), new cjs.Rectangle(-680,-5.8,1200.1,300), new cjs.Rectangle(-680,-6.2,1200.1,300), new cjs.Rectangle(-680,-6.6,1200.1,300), new cjs.Rectangle(-680,-7,1200.1,300), new cjs.Rectangle(-680,-7.4,1200.1,300), new cjs.Rectangle(-680,-7.8,1200.1,300), new cjs.Rectangle(-680,-8.3,1200.1,300), new cjs.Rectangle(-680,-8.7,1200.1,300), new cjs.Rectangle(-680,-9.1,1200.1,300), new cjs.Rectangle(-680,-9.5,1200.1,300), new cjs.Rectangle(-680,-9.9,1200.1,300), new cjs.Rectangle(-680,-10.3,1200.1,300), new cjs.Rectangle(-680,-10.8,1200.1,300), new cjs.Rectangle(-680,-11.2,1200.1,300), new cjs.Rectangle(-680,-11.6,1200.1,300), new cjs.Rectangle(-680,-12,1200.1,300), new cjs.Rectangle(-680,-12.4,1200.1,300), new cjs.Rectangle(-680,-12.8,1200.1,300), new cjs.Rectangle(-680,-13.3,1200.1,300), new cjs.Rectangle(-680,-13.7,1200.1,300), new cjs.Rectangle(-680,-14.1,1200.1,300), new cjs.Rectangle(-680,-14.5,1200.1,300), new cjs.Rectangle(-680,-14.9,1200.1,300), new cjs.Rectangle(-680,-15.3,1200.1,300), new cjs.Rectangle(-680,-15.8,1200.1,300), new cjs.Rectangle(-680,-16.2,1200.1,300), new cjs.Rectangle(-680,-16.6,1200.1,300), new cjs.Rectangle(-680,-17,1200.1,300), new cjs.Rectangle(-680,-17.4,1200.1,300), new cjs.Rectangle(-680,-17.8,1200.1,300), new cjs.Rectangle(-680,-18.3,1200.1,300), new cjs.Rectangle(-680,-18.7,1200.1,300), new cjs.Rectangle(-680,-19.1,1200.1,300), new cjs.Rectangle(-680,-19.5,1200.1,300), new cjs.Rectangle(-680,-19.9,1200.1,300), new cjs.Rectangle(-680,-20.3,1200.1,300), new cjs.Rectangle(-680,-20.8,1200.1,300), new cjs.Rectangle(-680,-21.2,1200.1,300), new cjs.Rectangle(-680,-21.6,1200.1,300), new cjs.Rectangle(-680,-22,1200.1,300), new cjs.Rectangle(-680,-22.4,1200.1,300), new cjs.Rectangle(-680,-22.8,1200.1,300), new cjs.Rectangle(-680,-23.3,1200.1,300), new cjs.Rectangle(-680,-23.7,1200.1,300), new cjs.Rectangle(-680,-24.1,1200.1,300), new cjs.Rectangle(-680,-24.5,1200.1,300), new cjs.Rectangle(-680,-24.9,1200.1,300), new cjs.Rectangle(-680,-25.3,1200.1,300), new cjs.Rectangle(-680,-25.8,1200.1,300), new cjs.Rectangle(-680,-26.2,1200.1,300), new cjs.Rectangle(-680,-26.6,1200.1,300), new cjs.Rectangle(-680,-27,1200.1,300), new cjs.Rectangle(-680,-27.4,1200.1,300), new cjs.Rectangle(-680,-27.8,1200.1,300), new cjs.Rectangle(-680,-28.3,1200.1,300), new cjs.Rectangle(-680,-28.7,1200.1,300), new cjs.Rectangle(-680,-29.1,1200.1,300), new cjs.Rectangle(-680,-29.5,1200.1,300), new cjs.Rectangle(-680,-29.9,1200.1,300), new cjs.Rectangle(-680,-30.3,1200.1,300), new cjs.Rectangle(-680,-30.8,1200.1,300), new cjs.Rectangle(-680,-31.2,1200.1,300), new cjs.Rectangle(-680,-31.6,1200.1,300), new cjs.Rectangle(-680,-32,1200.1,300), new cjs.Rectangle(-680,-32.4,1200.1,300), new cjs.Rectangle(-680,-32.8,1200.1,300), new cjs.Rectangle(-680,-33.3,1200.1,300), new cjs.Rectangle(-680,-33.7,1200.1,300), new cjs.Rectangle(-680,-34.1,1200.1,300), new cjs.Rectangle(-680,-34.5,1200.1,300), new cjs.Rectangle(-680,-34.9,1200.1,300), new cjs.Rectangle(-680,-35.3,1200.1,300), new cjs.Rectangle(-680,-35.8,1200.1,300), new cjs.Rectangle(-680,-36.2,1200.1,300), new cjs.Rectangle(-680,-36.6,1200.1,300), new cjs.Rectangle(-680,-37,1200.1,300), new cjs.Rectangle(-680,-37.4,1200.1,300), new cjs.Rectangle(-680,-37.8,1200.1,300), new cjs.Rectangle(-680,-38.3,1200.1,300), new cjs.Rectangle(-680,-38.7,1200.1,300), new cjs.Rectangle(-680,-39.1,1200.1,300), new cjs.Rectangle(-680,-39.5,1200.1,300), new cjs.Rectangle(-680,-39.9,1200.1,300), new cjs.Rectangle(-680,-40.3,1200.1,300), new cjs.Rectangle(-680,-40.8,1200.1,300), new cjs.Rectangle(-680,-41.2,1200.1,300), new cjs.Rectangle(-680,-41.6,1200.1,300), new cjs.Rectangle(-680,-42,1200.1,300), new cjs.Rectangle(-680,-42.4,1200.1,300), new cjs.Rectangle(-680,-42.8,1200.1,300), new cjs.Rectangle(-680,-43.3,1200.1,300), new cjs.Rectangle(-680,-43.7,1200.1,300), new cjs.Rectangle(-680,-44.1,1200.1,300), new cjs.Rectangle(-680,-44.5,1200.1,300), new cjs.Rectangle(-680,-44.9,1200.1,300), new cjs.Rectangle(-680,-45.3,1200.1,300), new cjs.Rectangle(-680,-45.8,1200.1,300), new cjs.Rectangle(-680,-46.2,1200.1,300), new cjs.Rectangle(-680,-46.6,1200.1,300), new cjs.Rectangle(-680,-47,1200.1,300), new cjs.Rectangle(-680,-47.4,1200.1,300), new cjs.Rectangle(-680,-47.8,1200.1,300), new cjs.Rectangle(-680,-48.3,1200.1,300), new cjs.Rectangle(-680,-48.7,1200.1,300), new cjs.Rectangle(-680,-49.1,1200.1,300), new cjs.Rectangle(-680,-49.5,1200.1,300), new cjs.Rectangle(-680,-49.9,1200.1,300)];
+(lib.centre1 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 1
+	this.instance = new lib.pics_anim("synched",0,false);
+	this.instance.parent = this;
+	this.instance.setTransform(0.1,0.1,1,1,0,0,0,0.1,0.1);
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(300));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(-517.3,0,1034.8,250);
+p.frameBounds = [rect, new cjs.Rectangle(-517.8,0,1035.7,250.2), new cjs.Rectangle(-518.2,-0.1,1036.6,250.4), new cjs.Rectangle(-518.7,-0.2,1037.5,250.6), new cjs.Rectangle(-519.2,-0.3,1038.5,250.9), new cjs.Rectangle(-519.6,-0.4,1039.4,251.1), new cjs.Rectangle(-520.1,-0.5,1040.3,251.3), new cjs.Rectangle(-520.6,-0.7,1041.3,251.5), new cjs.Rectangle(-521,-0.8,1042.2,251.8), new cjs.Rectangle(-521.5,-0.9,1043.1,252), new cjs.Rectangle(-522,-1,1044.1,252.2), new cjs.Rectangle(-522.4,-1.1,1045,252.4), new cjs.Rectangle(-522.9,-1.2,1045.9,252.7), new cjs.Rectangle(-523.4,-1.3,1046.8,252.9), new cjs.Rectangle(-523.8,-1.4,1047.8,253.1), new cjs.Rectangle(-524.3,-1.6,1048.7,253.3), new cjs.Rectangle(-524.7,-1.7,1049.6,253.5), new cjs.Rectangle(-525.2,-1.8,1050.6,253.8), new cjs.Rectangle(-525.7,-1.9,1051.5,254), new cjs.Rectangle(-526.1,-2,1052.4,254.2), new cjs.Rectangle(-526.6,-2.1,1053.4,254.5), new cjs.Rectangle(-527.1,-2.2,1054.3,254.7), new cjs.Rectangle(-527.5,-2.3,1055.2,254.9), new cjs.Rectangle(-528,-2.4,1056.1,255.1), new cjs.Rectangle(-528.5,-2.6,1057.1,255.3), new cjs.Rectangle(-528.9,-2.7,1058,255.6), new cjs.Rectangle(-529.4,-2.7,1058.9,255.8), new cjs.Rectangle(-529.9,-2.9,1059.8,256), new cjs.Rectangle(-530.3,-3,1060.8,256.3), new cjs.Rectangle(-530.8,-3.1,1061.7,256.5), new cjs.Rectangle(-531.3,-3.2,1062.6,256.7), new cjs.Rectangle(-531.7,-3.3,1063.6,256.9), new cjs.Rectangle(-532.2,-3.5,1064.5,257.1), new cjs.Rectangle(-532.6,-3.6,1065.4,257.4), new cjs.Rectangle(-533.1,-3.6,1066.4,257.6), new cjs.Rectangle(-533.6,-3.8,1067.3,257.8), new cjs.Rectangle(-534,-3.9,1068.2,258), new cjs.Rectangle(-534.5,-4,1069.2,258.3), new cjs.Rectangle(-535,-4.1,1070.1,258.5), new cjs.Rectangle(-535.4,-4.2,1071,258.7), new cjs.Rectangle(-535.9,-4.4,1071.9,258.9), new cjs.Rectangle(-536.4,-4.5,1072.9,259.2), new cjs.Rectangle(-536.8,-4.5,1073.8,259.4), new cjs.Rectangle(-537.3,-4.7,1074.7,259.6), new cjs.Rectangle(-537.8,-4.8,1075.6,259.8), new cjs.Rectangle(-538.2,-4.9,1076.6,260.1), new cjs.Rectangle(-538.7,-5,1077.5,260.3), new cjs.Rectangle(-539.2,-5.1,1078.4,260.5), new cjs.Rectangle(-539.6,-5.3,1079.4,260.7), new cjs.Rectangle(-540.1,-5.4,1080.3,261), new cjs.Rectangle(-540.6,-5.4,1081.2,261.2), new cjs.Rectangle(-541,-5.6,1082.1,261.4), new cjs.Rectangle(-541.5,-5.7,1083.1,261.6), new cjs.Rectangle(-541.9,-5.8,1084,261.9), new cjs.Rectangle(-542.4,-5.9,1084.9,262), new cjs.Rectangle(-542.9,-6,1085.9,262.3), new cjs.Rectangle(-543.3,-6.2,1086.8,262.5), new cjs.Rectangle(-543.8,-6.3,1087.7,262.8), new cjs.Rectangle(-544.3,-6.3,1088.7,263), new cjs.Rectangle(-544.7,-6.5,1089.6,263.2), new cjs.Rectangle(-545.2,-6.6,1090.5,263.4), new cjs.Rectangle(-545.7,-6.7,1091.4,263.7), new cjs.Rectangle(-546.1,-6.8,1092.4,263.9), new cjs.Rectangle(-546.6,-6.9,1093.3,264.1), new cjs.Rectangle(-547.1,-7.1,1094.2,264.3), new cjs.Rectangle(-547.5,-7.2,1095.2,264.6), new cjs.Rectangle(-548,-7.2,1096.1,264.8), new cjs.Rectangle(-548.4,-7.4,1097,265), new cjs.Rectangle(-548.9,-7.5,1097.9,265.2), new cjs.Rectangle(-549.4,-7.6,1098.9,265.5), new cjs.Rectangle(-549.8,-7.7,1099.8,265.7), new cjs.Rectangle(-550.3,-7.8,1100.7,265.9), new cjs.Rectangle(-550.8,-8,1101.7,266.1), new cjs.Rectangle(-551.2,-8.1,1102.6,266.4), new cjs.Rectangle(-551.7,-8.1,1103.5,266.5), new cjs.Rectangle(-552.2,-8.3,1104.4,266.8), new cjs.Rectangle(-552.6,-8.4,1105.4,267), new cjs.Rectangle(-553.1,-8.5,1106.3,267.3), new cjs.Rectangle(-553.6,-8.6,1107.2,267.5), new cjs.Rectangle(-554,-8.7,1108.2,267.7), new cjs.Rectangle(-554.5,-8.9,1109.1,267.9), new cjs.Rectangle(-555,-9,1110,268.2), new cjs.Rectangle(-555.4,-9,1111,268.4), new cjs.Rectangle(-555.9,-9.2,1111.9,268.6), new cjs.Rectangle(-556.3,-9.3,1112.8,268.8), new cjs.Rectangle(-556.8,-9.4,1113.7,269.1), new cjs.Rectangle(-557.3,-9.5,1114.7,269.3), new cjs.Rectangle(-557.7,-9.6,1115.6,269.5), new cjs.Rectangle(-558.2,-9.8,1116.5,269.7), new cjs.Rectangle(-558.6,-9.9,1117.4,270), new cjs.Rectangle(-559.1,-10,1118.4,270.2), new cjs.Rectangle(-559.5,-10.1,1119.3,270.4), new cjs.Rectangle(-560,-10.2,1120.3,270.6), new cjs.Rectangle(-560.5,-10.3,1121.2,270.9), new cjs.Rectangle(-560.9,-10.4,1122.1,271.1), new cjs.Rectangle(-561.4,-10.5,1123,271.3), new cjs.Rectangle(-561.9,-10.7,1123.9,271.5), new cjs.Rectangle(-562.3,-10.8,1124.9,271.7), new cjs.Rectangle(-562.8,-10.9,1125.8,272), new cjs.Rectangle(-563.3,-10.9,1126.8,272.2), new cjs.Rectangle(-563.7,-11.1,1127.7,272.4), new cjs.Rectangle(-564.2,-11.2,1128.6,272.6), new cjs.Rectangle(-564.7,-11.3,1129.5,272.9), new cjs.Rectangle(-565.1,-11.4,1130.4,273), new cjs.Rectangle(-565.6,-11.5,1131.4,273.3), new cjs.Rectangle(-566.1,-11.7,1132.3,273.5), new cjs.Rectangle(-566.5,-11.8,1133.3,273.8), new cjs.Rectangle(-567,-11.8,1134.2,274), new cjs.Rectangle(-567.4,-12,1135.1,274.2), new cjs.Rectangle(-567.9,-12.1,1136.1,274.4), new cjs.Rectangle(-568.4,-12.2,1137,274.7), new cjs.Rectangle(-568.8,-12.3,1137.9,274.9), new cjs.Rectangle(-569.3,-12.4,1138.8,275.1), new cjs.Rectangle(-569.8,-12.6,1139.8,275.3), new cjs.Rectangle(-570.2,-12.7,1140.7,275.6), new cjs.Rectangle(-570.7,-12.7,1141.6,275.8), new cjs.Rectangle(-571.2,-12.9,1142.5,276), new cjs.Rectangle(-571.6,-13,1143.4,276.2), new cjs.Rectangle(-572.1,-13.1,1144.4,276.5), new cjs.Rectangle(-572.6,-13.2,1145.3,276.7), new cjs.Rectangle(-573,-13.3,1146.3,276.9), new cjs.Rectangle(-573.5,-13.5,1147.2,277.1), new cjs.Rectangle(-574,-13.6,1148.1,277.4), new cjs.Rectangle(-574.4,-13.6,1149.1,277.5), new cjs.Rectangle(-574.9,-13.8,1149.9,277.8), new cjs.Rectangle(-575.3,-13.9,1150.9,278), new cjs.Rectangle(-575.8,-14,1151.8,278.3), new cjs.Rectangle(-576.3,-14.1,1152.8,278.5), new cjs.Rectangle(-576.7,-14.2,1153.7,278.7), new cjs.Rectangle(-577.2,-14.4,1154.6,278.9), new cjs.Rectangle(-577.7,-14.5,1155.6,279.2), new cjs.Rectangle(-578.1,-14.5,1156.5,279.4), new cjs.Rectangle(-578.6,-14.7,1157.4,279.6), new cjs.Rectangle(-579.1,-14.8,1158.4,279.8), new cjs.Rectangle(-579.5,-14.9,1159.3,280.1), new cjs.Rectangle(-580,-15,1160.2,280.3), new cjs.Rectangle(-580.5,-15.1,1161.1,280.5), new cjs.Rectangle(-580.9,-15.3,1162.1,280.7), new cjs.Rectangle(-581.4,-15.4,1163,281), new cjs.Rectangle(-581.9,-15.4,1163.9,281.2), new cjs.Rectangle(-582.3,-15.6,1164.9,281.4), new cjs.Rectangle(-582.8,-15.7,1165.8,281.6), new cjs.Rectangle(-583.2,-15.8,1166.7,281.9), new cjs.Rectangle(-583.7,-15.9,1167.7,282), new cjs.Rectangle(-584.2,-16,1168.6,282.3), new cjs.Rectangle(-584.6,-16.2,1169.5,282.5), new cjs.Rectangle(-585.1,-16.3,1170.4,282.8), new cjs.Rectangle(-585.6,-16.3,1171.4,283), new cjs.Rectangle(-586,-16.5,1172.3,283.2), new cjs.Rectangle(-586.5,-16.6,1173.2,283.4), new cjs.Rectangle(-587,-16.7,1174.2,283.7), new cjs.Rectangle(-587.4,-16.8,1175.1,283.9), new cjs.Rectangle(-587.9,-16.9,1176,284.1), new cjs.Rectangle(-588.4,-17.1,1176.9,284.3), new cjs.Rectangle(-588.8,-17.2,1177.9,284.6), new cjs.Rectangle(-589.3,-17.2,1178.8,284.8), new cjs.Rectangle(-589.8,-17.4,1179.7,285), new cjs.Rectangle(-590.2,-17.5,1180.7,285.2), new cjs.Rectangle(-590.7,-17.6,1181.6,285.5), new cjs.Rectangle(-591.1,-17.7,1182.5,285.7), new cjs.Rectangle(-591.6,-17.8,1183.4,285.9), new cjs.Rectangle(-592.1,-18,1184.4,286.1), new cjs.Rectangle(-592.5,-18.1,1185.3,286.4), new cjs.Rectangle(-593,-18.1,1186.3,286.5), new cjs.Rectangle(-593.5,-18.3,1187.2,286.8), new cjs.Rectangle(-593.9,-18.4,1188.1,287), new cjs.Rectangle(-594.4,-18.5,1189,287.3), new cjs.Rectangle(-594.9,-18.6,1189.9,287.5), new cjs.Rectangle(-595.3,-18.7,1190.9,287.7), new cjs.Rectangle(-595.8,-18.8,1191.8,287.9), new cjs.Rectangle(-596.3,-19,1192.7,288.2), new cjs.Rectangle(-596.7,-19,1193.7,288.4), new cjs.Rectangle(-597.2,-19.1,1194.6,288.5), new cjs.Rectangle(-597.7,-19.3,1195.5,288.8), new cjs.Rectangle(-598.1,-19.4,1196.4,289), new cjs.Rectangle(-598.6,-19.5,1197.4,289.3), new cjs.Rectangle(-599,-19.6,1198.3,289.5), new cjs.Rectangle(-599.5,-19.7,1199.2,289.7), new cjs.Rectangle(-600,-20,1200.2,290), new cjs.Rectangle(-600,0,1200.1,300), new cjs.Rectangle(-600,-0.3,1200.1,300), new cjs.Rectangle(-600,-0.8,1200.1,300), new cjs.Rectangle(-600,-1.2,1200.1,300), new cjs.Rectangle(-600,-1.6,1200.1,300), new cjs.Rectangle(-600,-2,1200.1,300), new cjs.Rectangle(-600,-2.4,1200.1,300), new cjs.Rectangle(-600,-2.8,1200.1,300), new cjs.Rectangle(-600,-3.3,1200.1,300), new cjs.Rectangle(-600,-3.7,1200.1,300), new cjs.Rectangle(-600,-4.1,1200.1,300), new cjs.Rectangle(-600,-4.5,1200.1,300), new cjs.Rectangle(-600,-4.9,1200.1,300), new cjs.Rectangle(-600,-5.3,1200.1,300), new cjs.Rectangle(-600,-5.8,1200.1,300), new cjs.Rectangle(-600,-6.2,1200.1,300), new cjs.Rectangle(-600,-6.6,1200.1,300), new cjs.Rectangle(-600,-7,1200.1,300), new cjs.Rectangle(-600,-7.4,1200.1,300), new cjs.Rectangle(-600,-7.8,1200.1,300), new cjs.Rectangle(-600,-8.3,1200.1,300), new cjs.Rectangle(-600,-8.7,1200.1,300), new cjs.Rectangle(-600,-9.1,1200.1,300), new cjs.Rectangle(-600,-9.5,1200.1,300), new cjs.Rectangle(-600,-9.9,1200.1,300), new cjs.Rectangle(-600,-10.3,1200.1,300), new cjs.Rectangle(-600,-10.8,1200.1,300), new cjs.Rectangle(-600,-11.2,1200.1,300), new cjs.Rectangle(-600,-11.6,1200.1,300), new cjs.Rectangle(-600,-12,1200.1,300), new cjs.Rectangle(-600,-12.4,1200.1,300), new cjs.Rectangle(-600,-12.8,1200.1,300), new cjs.Rectangle(-600,-13.3,1200.1,300), new cjs.Rectangle(-600,-13.7,1200.1,300), new cjs.Rectangle(-600,-14.1,1200.1,300), new cjs.Rectangle(-600,-14.5,1200.1,300), new cjs.Rectangle(-600,-14.9,1200.1,300), new cjs.Rectangle(-600,-15.3,1200.1,300), new cjs.Rectangle(-600,-15.8,1200.1,300), new cjs.Rectangle(-600,-16.2,1200.1,300), new cjs.Rectangle(-600,-16.6,1200.1,300), new cjs.Rectangle(-600,-17,1200.1,300), new cjs.Rectangle(-600,-17.4,1200.1,300), new cjs.Rectangle(-600,-17.8,1200.1,300), new cjs.Rectangle(-600,-18.3,1200.1,300), new cjs.Rectangle(-600,-18.7,1200.1,300), new cjs.Rectangle(-600,-19.1,1200.1,300), new cjs.Rectangle(-600,-19.5,1200.1,300), new cjs.Rectangle(-600,-19.9,1200.1,300), new cjs.Rectangle(-600,-20.3,1200.1,300), new cjs.Rectangle(-600,-20.8,1200.1,300), new cjs.Rectangle(-600,-21.2,1200.1,300), new cjs.Rectangle(-600,-21.6,1200.1,300), new cjs.Rectangle(-600,-22,1200.1,300), new cjs.Rectangle(-600,-22.4,1200.1,300), new cjs.Rectangle(-600,-22.8,1200.1,300), new cjs.Rectangle(-600,-23.3,1200.1,300), new cjs.Rectangle(-600,-23.7,1200.1,300), new cjs.Rectangle(-600,-24.1,1200.1,300), new cjs.Rectangle(-600,-24.5,1200.1,300), new cjs.Rectangle(-600,-24.9,1200.1,300), new cjs.Rectangle(-600,-25.3,1200.1,300), new cjs.Rectangle(-600,-25.8,1200.1,300), new cjs.Rectangle(-600,-26.2,1200.1,300), new cjs.Rectangle(-600,-26.6,1200.1,300), new cjs.Rectangle(-600,-27,1200.1,300), new cjs.Rectangle(-600,-27.4,1200.1,300), new cjs.Rectangle(-600,-27.8,1200.1,300), new cjs.Rectangle(-600,-28.3,1200.1,300), new cjs.Rectangle(-600,-28.7,1200.1,300), new cjs.Rectangle(-600,-29.1,1200.1,300), new cjs.Rectangle(-600,-29.5,1200.1,300), new cjs.Rectangle(-600,-29.9,1200.1,300), new cjs.Rectangle(-600,-30.3,1200.1,300), new cjs.Rectangle(-600,-30.8,1200.1,300), new cjs.Rectangle(-600,-31.2,1200.1,300), new cjs.Rectangle(-600,-31.6,1200.1,300), new cjs.Rectangle(-600,-32,1200.1,300), new cjs.Rectangle(-600,-32.4,1200.1,300), new cjs.Rectangle(-600,-32.8,1200.1,300), new cjs.Rectangle(-600,-33.3,1200.1,300), new cjs.Rectangle(-600,-33.7,1200.1,300), new cjs.Rectangle(-600,-34.1,1200.1,300), new cjs.Rectangle(-600,-34.5,1200.1,300), new cjs.Rectangle(-600,-34.9,1200.1,300), new cjs.Rectangle(-600,-35.3,1200.1,300), new cjs.Rectangle(-600,-35.8,1200.1,300), new cjs.Rectangle(-600,-36.2,1200.1,300), new cjs.Rectangle(-600,-36.6,1200.1,300), new cjs.Rectangle(-600,-37,1200.1,300), new cjs.Rectangle(-600,-37.4,1200.1,300), new cjs.Rectangle(-600,-37.8,1200.1,300), new cjs.Rectangle(-600,-38.3,1200.1,300), new cjs.Rectangle(-600,-38.7,1200.1,300), new cjs.Rectangle(-600,-39.1,1200.1,300), new cjs.Rectangle(-600,-39.5,1200.1,300), new cjs.Rectangle(-600,-39.9,1200.1,300), new cjs.Rectangle(-600,-40.3,1200.1,300), new cjs.Rectangle(-600,-40.8,1200.1,300), new cjs.Rectangle(-600,-41.2,1200.1,300), new cjs.Rectangle(-600,-41.6,1200.1,300), new cjs.Rectangle(-600,-42,1200.1,300), new cjs.Rectangle(-600,-42.4,1200.1,300), new cjs.Rectangle(-600,-42.8,1200.1,300), new cjs.Rectangle(-600,-43.3,1200.1,300), new cjs.Rectangle(-600,-43.7,1200.1,300), new cjs.Rectangle(-600,-44.1,1200.1,300), new cjs.Rectangle(-600,-44.5,1200.1,300), new cjs.Rectangle(-600,-44.9,1200.1,300), new cjs.Rectangle(-600,-45.3,1200.1,300), new cjs.Rectangle(-600,-45.8,1200.1,300), new cjs.Rectangle(-600,-46.2,1200.1,300), new cjs.Rectangle(-600,-46.6,1200.1,300), new cjs.Rectangle(-600,-47,1200.1,300), new cjs.Rectangle(-600,-47.4,1200.1,300), new cjs.Rectangle(-600,-47.8,1200.1,300), new cjs.Rectangle(-600,-48.3,1200.1,300), new cjs.Rectangle(-600,-48.7,1200.1,300), new cjs.Rectangle(-600,-49.1,1200.1,300), new cjs.Rectangle(-600,-49.5,1200.1,300), new cjs.Rectangle(-600,-49.9,1200.1,300)];
+(lib.btn = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 2
+	this.instance = new lib.Symbol1();
+	this.instance.parent = this;
+	this.instance.setTransform(48.5,9.4,1,1,0,0,0,46.2,4.9);
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(1));
+	// Layer 1
+	this.instance_1 = new lib.S();
+	this.instance_1.parent = this;
+	this.instance_1.setTransform(48.5,9.4,1,1,0,0,0,46.2,4.9);
+	this.instance_1.filters = [new cjs.BlurFilter(5, 5, 2)];
+	this.instance_1.cache(-2,-2,97,15);
+	this.timeline.addTween(cjs.Tween.get(this.instance_1).wait(1));
+}).prototype = getMCSymbolPrototype(lib.btn, rect = new cjs.Rectangle(-2.7,-0.5,106,24), [rect]);
+(lib.t1_anim = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 3
+	this.instance = new lib.t1_4("synched",59,false);
+	this.instance.parent = this;
+	this.instance._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(179).to({_off:false},0).wait(1));
+	// Слой 3
+	this.instance_1 = new lib.t1_3("synched",0,false);
+	this.instance_1.parent = this;
+	this.instance_1._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance_1).wait(89).to({_off:false},0).to({_off:true},90).wait(1));
+	// Слой 2
+	this.instance_2 = new lib.t1_2("synched",0,false);
+	this.instance_2.parent = this;
+	this.instance_2.setTransform(0,43,1.064,1.064);
+	this.instance_2._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance_2).wait(19).to({_off:false},0).to({_off:true},160).wait(1));
+	// Layer 2
+	this.instance_3 = new lib.t1_1("synched",0,false);
+	this.instance_3.parent = this;
+	this.instance_3._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance_3).wait(4).to({_off:false},0).to({_off:true},175).wait(1));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = null;
+p.frameBounds = [rect, rect, rect, rect, rect=new cjs.Rectangle(3.8,6.2,171.1,35.1), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(0,6.2,184.2,60.8), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(0,3,184.2,64), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, new cjs.Rectangle(0,0,188,26.3)];
+(lib.logo_anim = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Слой 1
+	this.instance = new lib.logo_1();
+	this.instance.parent = this;
+	this.instance.setTransform(-61.8,-19.5,1,1,0,0,0,-61.8,-19.5);
+	this.instance.alpha = 0;
+	this.timeline.addTween(cjs.Tween.get(this.instance).to({alpha:1},24).wait(1));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(-76,-36,76,36);
+p.frameBounds = [rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.left3 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// t2
+	this.instance = new lib.t3_anim("synched",0,false);
+	this.instance.parent = this;
+	this.instance.setTransform(17,226,1.111,1.111);
+	this.instance._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(25).to({_off:false},0).wait(275));
+	// t1
+	this.instance_1 = new lib.t1_anim("synched",0,false);
+	this.instance_1.parent = this;
+	this.instance_1.setTransform(30.1,12.1,1.461,1.462,0,0,0,0.1,0.1);
+	this.timeline.addTween(cjs.Tween.get(this.instance_1).wait(300));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = null;
+p.frameBounds = [rect, rect, rect, rect, rect=new cjs.Rectangle(35.4,20.9,249.9,51.3), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(29.9,20.9,269,88.9), rect, rect, rect, rect, rect, rect=new cjs.Rectangle(19.4,20.9,279.5,220.2), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(19.4,16.3,279.5,224.8), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(19.4,11.9,285.2,229.2), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.left2 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// t2
+	this.instance = new lib.t3_anim("synched",0,false);
+	this.instance.parent = this;
+	this.instance.setTransform(17,226,1.111,1.111);
+	this.instance._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(25).to({_off:false},0).wait(275));
+	// t1
+	this.instance_1 = new lib.t1_anim("synched",0,false);
+	this.instance_1.parent = this;
+	this.instance_1.setTransform(30,12,1.643,1.644,0,0,0,0.1,0.1);
+	this.timeline.addTween(cjs.Tween.get(this.instance_1).wait(300));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = null;
+p.frameBounds = [rect, rect, rect, rect, rect=new cjs.Rectangle(36,22,281.1,57.7), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(29.8,22,302.6,100), rect, rect, rect, rect, rect, rect=new cjs.Rectangle(19.4,22,313,219.1), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(19.4,16.8,313,224.3), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(19.4,11.8,319.3,229.3), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.left1 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// t2
+	this.instance = new lib.t3_anim("synched",0,false);
+	this.instance.parent = this;
+	this.instance.setTransform(17,226,1.111,1.111);
+	this.instance._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(25).to({_off:false},0).wait(275));
+	// t1
+	this.instance_1 = new lib.t1_anim("synched",0,false);
+	this.instance_1.parent = this;
+	this.instance_1.setTransform(30.1,12,1.97,1.972,0,0,0,0.1,0.1);
+	this.timeline.addTween(cjs.Tween.get(this.instance_1).wait(300));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = null;
+p.frameBounds = [rect, rect, rect, rect, rect=new cjs.Rectangle(37.3,23.9,337,69.2), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(29.8,23.9,362.8,119.9), rect, rect, rect, rect, rect, rect=new cjs.Rectangle(19.4,23.9,373.3,217.2), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(19.4,17.7,373.3,223.4), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(19.4,11.7,380.8,229.4), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.btn_anim = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// Layer 1
+	this.instance = new lib.btn();
+	this.instance.parent = this;
+	this.instance.setTransform(45.5,9.4,1,1,0,0,0,45.5,9.4);
+	this.instance.alpha = 0;
+	this.timeline.addTween(cjs.Tween.get(this.instance).to({alpha:1},24).wait(1));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(-2.7,-0.5,106,24);
+p.frameBounds = [rect, rect=new cjs.Rectangle(-2.7,-1,107,24), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, new cjs.Rectangle(-2.7,-0.5,106,24)];
+(lib.right3 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// logo
+	this.instance = new lib.logo_anim("synched",0,false);
+	this.instance.parent = this;
+	this.instance.setTransform(-18,229,1.664,1.667);
+	this.instance._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(39).to({_off:false},0).wait(261));
+	// BTN
+	this.instance_1 = new lib.btn_anim("synched",0,false);
+	this.instance_1.parent = this;
+	this.instance_1.setTransform(-356,186.7,1.691,1.692,0,0,0,0,0.4);
+	this.instance_1._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance_1).wait(39).to({_off:false},0).wait(261));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = null;
+p.frameBounds = [rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(-357.1,169,339.2,60), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.right2 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// logo
+	this.instance = new lib.logo_anim("synched",0,false);
+	this.instance.parent = this;
+	this.instance.setTransform(-18,229,1.664,1.667);
+	this.instance._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(39).to({_off:false},0).wait(261));
+	// BTN
+	this.instance_1 = new lib.btn_anim("synched",0,false);
+	this.instance_1.parent = this;
+	this.instance_1.setTransform(-356,186.7,1.691,1.692,0,0,0,0,0.4);
+	this.instance_1._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance_1).wait(39).to({_off:false},0).wait(261));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = null;
+p.frameBounds = [rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(-357.1,169,339.2,60), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+(lib.right1 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{});
+	// logo
+	this.instance = new lib.logo_anim("synched",0,false);
+	this.instance.parent = this;
+	this.instance.setTransform(-18,229,1.664,1.667);
+	this.instance._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance).wait(39).to({_off:false},0).wait(261));
+	// BTN
+	this.instance_1 = new lib.btn_anim("synched",0,false);
+	this.instance_1.parent = this;
+	this.instance_1.setTransform(-356,186.7,1.691,1.692,0,0,0,0,0.4);
+	this.instance_1._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance_1).wait(39).to({_off:false},0).wait(261));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = null;
+p.frameBounds = [rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(-357.1,169,339.2,60), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+// stage content:
+(lib.x250 = function(mode,startPosition,loop) {
+	this.initialize(mode,startPosition,loop,{alx_fix:149});
+	// timeline functions:
+	this.frame_0 = function() {
+		stage.addEventListener("resize", res);
+		var _l1 = this.l1;
+		var _l2 = this.l2;
+		var _lor1 = this.lor1;
+		var _lor2 = this.lor2;
+		var _mask1 = this.mask1;
+		var _left1 = this.left1;
+		var _right1 = this.right1;
+		var _left2 = this.left2;
+		var _right2 = this.right2;
+		var _left3 = this.left3;
+		var _right3 = this.right3;
+		var _center1 = this.center1;
+		var _center2 = this.center2;
+		var _center3 = this.center3;
+		var w1 = 900;
+		var w2 = 1280;
+		var w3 = 420;
+		function res() {
+			var pr = stage.canvas.width / window.devicePixelRatio;
+			_l1.x = 0;
+			_l2.x = pr;
+			_lor1.x = 20;
+			if (pr > w3) {
+				_left1.x = 0;
+				_left2.x = 0;
+				_left3.x = 0;
+				_right1.x = pr;
+				_right2.x = pr;
+				_right3.x = pr;
+				_center1.x = Math.round(pr / 2);
+				_center2.x = Math.round(pr / 2);
+				_center3.x = Math.round(pr / 2);
+			}
+			if (pr <= w1) {
+				_center1.y = -600;
+				_center2.y = -600;
+				_center3.y = 0;
+				_left1.y = -600;
+				_left2.y = -600;
+				_left3.y = 0;
+				_right1.y = -600;
+				_right2.y = -600;
+				_right3.y = 0;
+				_lor2.x = pr-180;
+			}
+			if (pr < w2 & pr > w1) {
+				_center1.y = -600;
+				_center2.y = 0;
+				_center3.y = -600;
+				_left1.y = -600;
+				_left2.y = 0;
+				_left3.y = -600;
+				_right1.y = -600;
+				_right2.y = 0;
+				_right3.y = -600;
+				_lor2.x = pr-180;
+			}
+			if (pr >= w2) {
+				_center1.y = 0;
+				_center2.y = -600;
+				_center3.y = -600;
+				_left1.y = 0;
+				_left2.y = -600;
+				_left3.y = -600;
+				_right1.y = 0;
+				_right2.y = -600;
+				_right3.y = -600;
+				_lor2.x = pr-180;
+			}
+		}
+		res();
+	}
+	// actions tween:
+	this.timeline.addTween(cjs.Tween.get(this).call(this.frame_0).wait(300));
+	// br
+	this.l1 = new lib.line();
+	this.l1.parent = this;
+	this.l1.setTransform(0,125);
+	this.l2 = new lib.line();
+	this.l2.parent = this;
+	this.l2.setTransform(990,125);
+	this.shape = new cjs.Shape();
+	this.shape.graphics.f().s("#666666").ss(2,1,1).p("EMNQAAAM4afAAA");
+	this.shape.setTransform(210,250);
+	this.shape_1 = new cjs.Shape();
+	this.shape_1.graphics.f().s("#666666").ss(2,1,1).p("EsNPAAAMYafAAA");
+	this.shape_1.setTransform(210,0);
+	this.timeline.addTween(cjs.Tween.get({}).to({state:[{t:this.shape_1},{t:this.shape},{t:this.l2},{t:this.l1}]}).wait(300));
+	// fade
+	this.instance = new lib.fade_anim("synched",19,false);
+	this.instance.parent = this;
+	this.timeline.addTween(cjs.Tween.get(this.instance).to({_off:true},19).wait(261).to({_off:false,startPosition:0},0).wait(20));
+	// fade 1
+	this.instance_1 = new lib.fade_anim("synched",0,false);
+	this.instance_1.parent = this;
+	this.instance_1._off = true;
+	this.timeline.addTween(cjs.Tween.get(this.instance_1).wait(159).to({_off:false},0).to({_off:true},40).wait(101));
+	// mask (mask)
+	var mask = new cjs.Shape();
+	mask._off = true;
+	var mask_graphics_0 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_14 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_15 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_16 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_17 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_18 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_19 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_20 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_21 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_22 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_23 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_24 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_25 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_26 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_27 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_28 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_29 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_30 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_31 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_32 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_33 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_34 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_35 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_36 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_37 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_38 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_39 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_40 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_41 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_42 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_43 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_44 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_45 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_46 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_47 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_48 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_49 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_50 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_51 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_52 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_53 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_54 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_55 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_56 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_57 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	var mask_graphics_58 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbUMAAACH9g");
+	var mask_graphics_59 = new cjs.Graphics().p("EicPAWVMAAAiH9ME4fBbTMAAACH+g");
+	this.timeline.addTween(cjs.Tween.get(mask).to({graphics:mask_graphics_0,x:1020,y:965.4}).wait(14).to({graphics:mask_graphics_14,x:1020,y:965.4}).wait(1).to({graphics:mask_graphics_15,x:1020,y:946.4}).wait(1).to({graphics:mask_graphics_16,x:1020,y:927.5}).wait(1).to({graphics:mask_graphics_17,x:1020,y:908.6}).wait(1).to({graphics:mask_graphics_18,x:1020,y:889.6}).wait(1).to({graphics:mask_graphics_19,x:1020,y:870.7}).wait(1).to({graphics:mask_graphics_20,x:1020,y:851.7}).wait(1).to({graphics:mask_graphics_21,x:1020,y:832.8}).wait(1).to({graphics:mask_graphics_22,x:1020,y:813.9}).wait(1).to({graphics:mask_graphics_23,x:1020,y:794.9}).wait(1).to({graphics:mask_graphics_24,x:1020,y:776}).wait(1).to({graphics:mask_graphics_25,x:1020,y:757}).wait(1).to({graphics:mask_graphics_26,x:1020,y:738.1}).wait(1).to({graphics:mask_graphics_27,x:1020,y:719.2}).wait(1).to({graphics:mask_graphics_28,x:1020,y:700.2}).wait(1).to({graphics:mask_graphics_29,x:1020,y:681.3}).wait(1).to({graphics:mask_graphics_30,x:1020,y:662.3}).wait(1).to({graphics:mask_graphics_31,x:1020,y:643.4}).wait(1).to({graphics:mask_graphics_32,x:1020,y:624.5}).wait(1).to({graphics:mask_graphics_33,x:1020,y:605.5}).wait(1).to({graphics:mask_graphics_34,x:1020,y:586.6}).wait(1).to({graphics:mask_graphics_35,x:1020,y:567.7}).wait(1).to({graphics:mask_graphics_36,x:1020,y:548.7}).wait(1).to({graphics:mask_graphics_37,x:1020,y:529.8}).wait(1).to({graphics:mask_graphics_38,x:1020,y:510.8}).wait(1).to({graphics:mask_graphics_39,x:1020,y:491.9}).wait(1).to({graphics:mask_graphics_40,x:1020,y:473}).wait(1).to({graphics:mask_graphics_41,x:1020,y:454}).wait(1).to({graphics:mask_graphics_42,x:1020,y:435.1}).wait(1).to({graphics:mask_graphics_43,x:1020,y:416.2}).wait(1).to({graphics:mask_graphics_44,x:1020,y:397.2}).wait(1).to({graphics:mask_graphics_45,x:1020,y:378.3}).wait(1).to({graphics:mask_graphics_46,x:1020,y:359.3}).wait(1).to({graphics:mask_graphics_47,x:1020,y:340.4}).wait(1).to({graphics:mask_graphics_48,x:1020,y:321.5}).wait(1).to({graphics:mask_graphics_49,x:1020,y:302.5}).wait(1).to({graphics:mask_graphics_50,x:1020,y:283.6}).wait(1).to({graphics:mask_graphics_51,x:1020,y:264.6}).wait(1).to({graphics:mask_graphics_52,x:1020,y:245.7}).wait(1).to({graphics:mask_graphics_53,x:1020,y:226.8}).wait(1).to({graphics:mask_graphics_54,x:1020,y:207.8}).wait(1).to({graphics:mask_graphics_55,x:1020,y:188.9}).wait(1).to({graphics:mask_graphics_56,x:1020,y:169.9}).wait(1).to({graphics:mask_graphics_57,x:1020,y:151}).wait(1).to({graphics:mask_graphics_58,x:1020,y:132.1}).wait(1).to({graphics:mask_graphics_59,x:1020,y:113.1}).wait(241));
+	// Layer 4
+	this.lor2 = new lib.line_vert_1();
+	this.lor2.parent = this;
+	this.lor2.setTransform(210,0);
+	var maskedShapeInstanceList = [this.lor2];
+	for(var shapedInstanceItr = 0; shapedInstanceItr < maskedShapeInstanceList.length; shapedInstanceItr++) {
+		maskedShapeInstanceList[shapedInstanceItr].mask = mask;
+	}
+	this.timeline.addTween(cjs.Tween.get(this.lor2).wait(300));
+	// line
+	this.lor1 = new lib.line_vert();
+	this.lor1.parent = this;
+	this.lor1.setTransform(20,0.5);
+	this.timeline.addTween(cjs.Tween.get(this.lor1).wait(300));
+	// left3
+	this.left3 = new lib.left3();
+	this.left3.parent = this;
+	this.timeline.addTween(cjs.Tween.get(this.left3).wait(300));
+	// right3
+	this.right3 = new lib.right3();
+	this.right3.parent = this;
+	this.right3.setTransform(420,0);
+	this.timeline.addTween(cjs.Tween.get(this.right3).wait(300));
+	// center3
+	this.center3 = new lib.centre3();
+	this.center3.parent = this;
+	this.center3.setTransform(210,0);
+	this.timeline.addTween(cjs.Tween.get(this.center3).wait(300));
+	// left2
+	this.left2 = new lib.left2();
+	this.left2.parent = this;
+	this.timeline.addTween(cjs.Tween.get(this.left2).wait(300));
+	// right2
+	this.right2 = new lib.right2();
+	this.right2.parent = this;
+	this.right2.setTransform(420,0);
+	this.timeline.addTween(cjs.Tween.get(this.right2).wait(300));
+	// center2
+	this.center2 = new lib.centre2();
+	this.center2.parent = this;
+	this.center2.setTransform(210,0);
+	this.timeline.addTween(cjs.Tween.get(this.center2).wait(300));
+	// left1
+	this.left1 = new lib.left1();
+	this.left1.parent = this;
+	this.timeline.addTween(cjs.Tween.get(this.left1).wait(300));
+	// right1
+	this.right1 = new lib.right1();
+	this.right1.parent = this;
+	this.right1.setTransform(420,0);
+	this.timeline.addTween(cjs.Tween.get(this.right1).wait(300));
+	// center1
+	this.center1 = new lib.centre1();
+	this.center1.parent = this;
+	this.center1.setTransform(210,0);
+	this.timeline.addTween(cjs.Tween.get(this.center1).wait(300));
+	// bg
+	this.instance_2 = new lib.fade_1();
+	this.instance_2.parent = this;
+	this.instance_2.setTransform(495,0);
+	this.timeline.addTween(cjs.Tween.get(this.instance_2).wait(300));
+}).prototype = p = new cjs.MovieClip();
+p.nominalBounds = rect = new cjs.Rectangle(-4505,124,10495,252);
+p.frameBounds = [rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(-4296,124,10286,252), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(-4505,124,10495,252), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(-4296,124,10286,252), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect=new cjs.Rectangle(-4505,124,10495,252), rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect, rect];
+// library properties:
+lib.properties = {
+	id: '91560AA5E82746A7A2A5FEFA38E52C75',
+	width: 990,
+	height: 250,
+	fps: 30,
+	color: "#000000",
+	opacity: 1.00,
+	webfonts: {},
+	manifest: [
+		{src:"img/logo.png", id:"logo"},
+		{src:"img/pic1.jpg", id:"pic1"},
+		{src:"img/pic2.jpg", id:"pic2"}
+	],
+	preloads: []
+};
+// bootstrap callback support:
+(lib.Stage = function(canvas) {
+	createjs.Stage.call(this, canvas);
+}).prototype = p = new createjs.Stage();
+p.setAutoPlay = function(autoPlay) {
+	this.tickEnabled = autoPlay;
+}
+p.play = function() { this.tickEnabled = true; this.getChildAt(0).gotoAndPlay(this.getTimelinePosition()) }
+p.stop = function(ms) { if(ms) this.seek(ms); this.tickEnabled = false; }
+p.seek = function(ms) { this.tickEnabled = true; this.getChildAt(0).gotoAndStop(lib.properties.fps * ms / 1000); }
+p.getDuration = function() { return this.getChildAt(0).totalFrames / lib.properties.fps * 1000; }
+p.getTimelinePosition = function() { return this.getChildAt(0).currentFrame / lib.properties.fps * 1000; }
+an.bootcompsLoaded = an.bootcompsLoaded || [];
+if(!an.bootstrapListeners) {
+	an.bootstrapListeners=[];
+}
+an.bootstrapCallback=function(fnCallback) {
+	an.bootstrapListeners.push(fnCallback);
+	if(an.bootcompsLoaded.length > 0) {
+		for(var i=0; i<an.bootcompsLoaded.length; ++i) {
+			fnCallback(an.bootcompsLoaded[i]);
+		}
+	}
+};
+an.compositions = an.compositions || {};
+an.compositions['91560AA5E82746A7A2A5FEFA38E52C75'] = {
+	getStage: function() { return exportRoot.getStage(); },
+	getLibrary: function() { return lib; },
+	getSpriteSheet: function() { return ss; },
+	getImages: function() { return img; }
+};
+an.compositionLoaded = function(id) {
+	an.bootcompsLoaded.push(id);
+	for(var j=0; j<an.bootstrapListeners.length; j++) {
+		an.bootstrapListeners[j](id);
+	}
+}
+an.getComposition = function(id) {
+	return an.compositions[id];
+}
+})(createjs = createjs||{}, AdobeAn = AdobeAn||{});
+var createjs, AdobeAn;
+</script>
+<!-- %%EXPORT_LIB_TO%% -->
+<!-- %%EXPORT_INIT_FROM%% -->
+<script>
+var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+function init() {
+	canvas = document.getElementById("alx-canvas");
+	anim_container = document.getElementById("alx-animation_container");
+	dom_overlay_container = document.getElementById("alx-dom_overlay_container");
+	var comp=AdobeAn.getComposition("91560AA5E82746A7A2A5FEFA38E52C75");
+	var lib=comp.getLibrary();
+	var loader = new createjs.LoadQueue(false);
+	loader.addEventListener("fileload", function(evt){handleFileLoad(evt,comp)});
+	loader.addEventListener("complete", function(evt){handleComplete(evt,comp)});
+	var lib=comp.getLibrary();
+	loader.loadManifest(lib.properties.manifest);
+}
+function handleFileLoad(evt, comp) {
+	var images=comp.getImages();	
+	if (evt && (evt.item.type == "image")) { images[evt.item.id] = evt.result; }	
+}
+function handleComplete(evt,comp) {
+	//This function is always called, irrespective of the content. You can use the variable "stage" after it is created in token create_stage.
+	var lib=comp.getLibrary();
+	var ss=comp.getSpriteSheet();
+	var queue = evt.target;
+	var ssMetadata = lib.ssMetadata;
+	for(i=0; i<ssMetadata.length; i++) {
+		ss[ssMetadata[i].name] = new createjs.SpriteSheet( {"images": [queue.getResult(ssMetadata[i].name)], "frames": ssMetadata[i].frames} )
+	}
+	exportRoot = new lib.x250();
+	stage = new lib.Stage(canvas);
+	stage.addChild(exportRoot);	
+	//Registers the "tick" event listener.
+	fnStartAnimation = function() {
+		createjs.Ticker.setFPS(lib.properties.fps);
+		createjs.Ticker.addEventListener("tick", stage);
+	}	
+	var resizeCanvas = function() {			
+		var w = lib.properties.width,
+		realWidth = anim_container.offsetWidth,
+		realHeight = 250,
+		h = lib.properties.height,			
+		iw = window.innerWidth,
+		ih = window.innerHeight,	
+        winWidth = window.innerWidth,
+        pRatio = window.devicePixelRatio || 1,
+        xRatio = iw/w,
+        yRatio = ih/h,
+        sRatio = 1;		
+        canvas.width = realWidth * pRatio;
+        canvas.height = realHeight * pRatio;	
+        canvas.style.width = realWidth + "px";
+        canvas.style.height = realHeight + "px";
+		stage.scaleX = pRatio;			
+		stage.scaleY = pRatio;			
+        stage.dispatchEvent('resize');	
+	}
+	window.addEventListener('resize', resizeCanvas);	
+	resizeCanvas();	  
+	AdobeAn.compositionLoaded(lib.properties.id);
+	fnStartAnimation();
+}
+</script>
+<!-- %%EXPORT_INIT_TO%% -->
+<!-- write your code here -->
+</head>
+<body onload="init();" style="margin:0px;">
+	<div id="alx-animation_container" style="background-color:rgba(0, 0, 0, 1.00); width:100%; height:250px">
+		<canvas id="alx-canvas" width="990" height="250" style="position: absolute; display: block; background-color:rgba(0, 0, 0, 1.00);"></canvas>
+		<div id="alx-dom_overlay_container" style="pointer-events:none; overflow:hidden; width:990px; height:250px; position: absolute; left: 0px; top: 0px; display: block;">
+		</div>
+	</div>
+</body>
+</html>

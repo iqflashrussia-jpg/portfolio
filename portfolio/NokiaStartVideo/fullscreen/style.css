@@ -1,0 +1,193 @@
+*{
+   margin: 0;
+}
+html,
+body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    z-index: 999999;
+
+}
+#banSvg{
+    top: 0px;
+}
+.mainLink{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 999999;
+}
+.exp_bnr_cont {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+    background-color: #263242;
+    overflow: hidden;
+}
+.exp_bnr {
+    position: relative;
+    top: 0px;
+    left: 0px;
+    min-width: 400px;
+    min-height: 400px;
+    max-width: 960px;
+    max-height: 960px;
+    margin: auto;
+    z-index: 999999;
+    background-color: #263242;
+    overflow: hidden;
+}
+
+.scaling-svg-container {
+  position: relative;
+  height:0;
+  width: 100%;
+  padding: 0;
+  padding-bottom: 100%;
+}
+.scaling-svg {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  left: 0;
+  top:0;
+}
+/**/
+
+.video {
+    position: absolute;
+    z-index: 2;
+    left: 0px;
+    top: 0px;
+    width: 640px;
+    height: 360px;
+    z-index: 999999;
+    margin: auto;
+    overflow: visible;
+}
+.video__player {
+    width: 100%;
+}
+.video__play {
+    display: block;
+    position: absolute;
+    z-index: 11;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    margin: -20px -22px;
+    background-image: url('play.png');
+    width: 44px;
+    height: 40px;
+}
+.video__pause,
+.video__pause:before {
+    display: block;
+    position: absolute;
+    z-index: 11;
+    top: 50%;
+    left: 50%;
+    margin: -20px -13px;
+    width: 26px;
+    height: 40px;
+    background-image: url('pause.png');
+}
+.video__pause:before {
+    content: '';
+    top: 0;
+    left: 10px;
+    margin: 0;
+    width: 0;
+}
+.video__mute,
+.video__mute-off {
+    display: block;
+    position: absolute;
+    z-index: 11;
+    bottom: 15px;
+    right: 53px;
+    width: 20px;
+    height: 20px;
+    background: url('mute.png') 0 0 no-repeat;
+}
+.video__mute-off {
+    background-image: url('volume.png');
+}
+.video__zoom,
+.video__zoom-out {
+    display: block;
+    position: absolute;
+    z-index: 11;
+    bottom: 15px;
+    right: 15px;
+    width: 20px;
+    height: 20px;
+    background: url('zoom.png') 0 0 no-repeat;
+}
+.video__play,
+.video__pause,
+.video__mute,
+.video__mute-off,
+.video__zoom,
+.video__zoom-out {
+    display: none;
+    opacity: 0.8;
+}
+.video__play:hover,
+.video__pause:hover,
+.video__mute:hover,
+.video__mute-off:hover,
+.video__zoom:hover,
+.video__zoom-out:hover {
+    opacity: 1;
+}
+.video:hover .video__play,
+.video:hover .video__pause,
+.video:hover .video__mute,
+.video:hover .video__mute-off,
+.video:hover .video__zoom,
+.video:hover .video__zoom-out {
+    display: block;
+}
+
+./* @@classPrefix */video_cont{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 640px;
+    height: 360px;
+    background-color: black;
+    z-index: 999999;
+    overflow: hidden;
+    display: block;
+}
+./* @@classPrefix */exp_close_btn {
+    position: absolute;
+    top:12px;
+    left:12px;
+    width: 15px;
+    height: 15px;
+    background-image: url(cls.svg);
+    z-index: 999999;
+    overflow: hidden;
+    display: block;
+}
+./* @@classPrefix */exp_close {
+    position: absolute;
+    top:12px;
+    left:12px;
+    width: 15px;
+    height: 15px;
+    z-index: 999999;
+    overflow: hidden;
+    display: block;
+    cursor: pointer;
+}

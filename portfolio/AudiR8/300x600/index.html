@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="generator" content="Eldb" data-date="2024-09-04 13:18:38" data-size="262958" data-zip="175670" data-maxtotal="2048000" data-maxzip="150000">
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="ad.size" content="width=300,height=600">
+<title>300x600</title>
+<style>.alx-bnr{position:relative;width:300px;height:600px;border:1px solid #333;box-sizing:border-box;z-index:999999;overflow:hidden}.alx-actor{position:absolute;top:0;left:0;border:0;background-position:50% 50%;background-repeat:no-repeat;background-size:100% auto}.alx-mainLink{position:absolute;top:0;left:0;width:100%;height:100%}.alx-mainLink2{position:absolute;width:155px;height:41px;left:23px;top:167px;cursor:pointer}</style>
+</head>
+<body style="margin:0;overflow:hidden">
+<div id="alx-XXXXX1" style="visibility:hidden;"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.18.5/TweenMax.min.js"></script>
+<script>
+window.eldbConfig={t0:(new Date())/1,ph:document.getElementById("alx-XXXXX1"),H:"XXXXX1",logger:function(){}};
+(function(W) {
+    var C, VD, localIMG = "img/";
+    (function() {
+        var s = "a,n,m,d,f,l,g,e,q,h,x,b,z,s", m = s.split(","), x = s.length * 2 * (2901 - 2868 - 3 - 30), g = x * 32 - 20 - 11 - 1 + 4234233 - 1231231231 + 613498499 + 613498536, h = g + x + 10 * 4242 - 424 - 534534 / 2 * 90 - 23422 + 24035461;
+        W.eldbConfig = W.eldbConfig || W[m[x] + m[g] + m[h] + "Config"] || {};
+    })();
+    C = W.eldbConfig = W.eldbConfig || {};
+    VD = {
+        l: {
+            link1: "https://yousite11.com",
+            link2: "https://yousite22.com"
+        },
+        it: [],
+        ct: [],
+        vars: {}
+    };
+    C.local = W.location.host === "localhost:8888";
+    C.projectName = "Template3";
+    C.demoURL = "https://demo.adluxe.ru/~/";
+    C.cdnURL = "https://cdn.webturn.ru/-/";
+    C.apiURL = "https://api.adluxe.digital/";
+    C.dmpURL = "https://dmp.webturn.ru/";
+    C.logURL = "https://r.webturn.ru/log/v2";
+    C.hashURL = "https://r.webturn.ru/";
+    C.pathConfig = {
+        img: "img/",
+        dynamicImg: C.local ? localIMG : [ C.cdnURL, C.projectName, "/_FEEDS_/" ].join("")
+    };
+    C.wrappedConfig = W._eldb && W._eldb.wrappedConfig ? W._eldb.wrappedConfig : {};
+    C.ID = "Template3_300x600";
+    C.vars = VD.vars || {};
+    C.width = "300px";
+    C.height = "600px";
+    C.minWidth = "300px";
+    C.minHeight = "600px";
+    C.maxWidth = "300px";
+    C.maxHeight = "600px";
+    C.base_path = "";
+    C.fixDur = C.wrappedConfig.fixDur || 0;
+    C.l = C.wrappedConfig.l || C.l || (VD.l ? VD.l : {
+        link1: void 0
+    });
+    C.it = (C.wrappedConfig.it || C.it || []).concat(VD.it);
+    C.ct = (C.wrappedConfig.ct || C.ct || []).concat(VD.ct);
+    C.js = [];
+    C.mainLink = C.l.link1;
+    C.clickParams = C.wrappedConfig.clickParams || C.clickParams || {};
+    C.debugMode = C.local || W.location.hash === "#eldbDebug" || [ "##MODE##" ][0] === "debug";
+    C.debugDepth = 1;
+    C.base64 = "false";
+    C.mcMode = "single" === "multi";
+    C.platform = "yandex";
+    C.optimization = "quality: 100; pngColors:256; interCount:0";
+    C.isWrapper = "";
+    C.border = {};
+    C.googleFonts = {};
+    C.fontFaces = [];
+    C.tag = C.tag || {};
+    C.data = [];
+    C.geo = null;
+    C.dataURL = [];
+    C.logSuffix = "";
+    C.fallback = {
+        _: C.base_path + "backup.jpg",
+        href: C.mainLink
+    };
+    if (C.wrappedConfig.variator) {
+        C.variator = C.wrappedConfig.variator;
+        C.logSuffix = "_" + C.variator;
+    }
+    C.autoPause = /eldbAutoPause/i.test(W.location.hash);
+    C.logging_fraction = 1;
+    C.local_logger = true;
+})(window);
+
+(function(W) {
+    "use strict";
+    var C = W.eldbConfig, D = W.document, H = D.head, B = D.body, DISPATCHER, T, j, BASE = "", IMG = "img/", PN = "Template3", DYNIMG = BASE + "dymanic/", CLASS = ".alx-";
+    var EldbPM = function() {
+        var API, eldbUnitId = "eldb-unit-api", eldbControllerId = "eldb-controller-api", id = "", handlers = {}, isReady = false, queue = [], init = function() {
+            W.addEventListener("message", function(event) {
+                var msg = event.data;
+                if (typeof msg !== "string" || msg.indexOf(eldbUnitId) !== 0) {
+                    return;
+                }
+                if (msg.indexOf(eldbUnitId + ".register") === 0) {
+                    id = msg.split(".").pop();
+                    isReady = true;
+                    send("ready");
+                    applyQueue();
+                    return;
+                }
+                parseMsg(msg.replace(eldbUnitId + ".", ""));
+            });
+        }, send = function(msg, data) {
+            var w = W.parent || W;
+            if (!isReady) {
+                queue.push({
+                    msg: msg,
+                    data: data
+                });
+                return API;
+            }
+            w.postMessage(eldbControllerId + "." + id + "." + msg + (data ? "~$~" + data.toString() : ""), "*");
+            return API;
+        }, parseMsg = function(msg) {
+            var i, length, ar = msg.split("~$~"), event = ar[0], data = ar.length > 1 ? ar[1] : null;
+            if (handlers.hasOwnProperty(event)) {
+                i = 0;
+                length = handlers[event].length;
+                for (i; i < length; i++) {
+                    handlers[event][i]({
+                        msg: event,
+                        data: data
+                    });
+                }
+            }
+        }, addListener = function(msg, listener) {
+            if (!handlers.hasOwnProperty(msg)) {
+                handlers[msg] = [];
+            }
+            handlers[msg].push(listener);
+            return API;
+        }, removeListener = function() {
+            return API;
+        }, removeAllListeners = function() {
+            return API;
+        }, applyQueue = function() {
+            var i = 0, length = queue.length;
+            for (i; i < length; i++) {
+                send(queue[i].msg, queue[i].data);
+            }
+        };
+        API = {
+            send: send,
+            addListener: addListener,
+            removeListener: removeListener,
+            removeAllListeners: removeAllListeners
+        };
+        init();
+        return API;
+    }();
+    W._eldb = W._eldb || {};
+    W._eldb.Q = [];
+    W._eldb.CB = {};
+    W._alx = {
+        CB: W._eldb.CB
+    };
+    var NOOP = function() {}, preloadImages = function(images, callback) {
+        if (images.length === 0) {
+            if (!!callback) {
+                callback();
+            }
+            return;
+        }
+        C.I = C.I || {};
+        var loaded = 0, handler = function() {
+            loaded++;
+            if (loaded === images.length && !!callback) {
+                callback();
+            }
+        }, img = [ IMG ][0], i;
+        for (i = 0; i < images.length; i++) {
+            C.I[images[i]] = new Image();
+            C.I[images[i]].onload = handler;
+            C.I[images[i]].onerror = handler;
+            C.I[images[i]].src = (images[i].indexOf("://") == -1 ? img : "") + images[i];
+        }
+    }, isVisible = function(el) {
+        try {
+            if ("$sf" in W && W.$sf.ext.geom().self.iv < .5) {
+                return false;
+            }
+            if ("hidden" in D && D.hidden === true) {
+                return false;
+            }
+        } catch (e) {}
+        var rect = el.getBoundingClientRect(), wx = D.body.scrollLeft, wy = D.body.scrollTop, offset = {
+            top: rect.top + wy,
+            left: rect.left + wx
+        }, oh = el.offsetHeight, ow = el.offsetWidth, cx = offset.left + ow / 2, cy = offset.top + oh / 2, wh = W.innerHeight, ww = W.innerWidth;
+        if (cy >= wy && cy <= wy + wh && cx >= wx && cx <= wx + ww) {
+            return true;
+        }
+        return false;
+    }, savedViewportState = false, setupViewport = function(w) {
+        var e = D.querySelector("meta[name=viewport]"), c = "width=" + w + ", user-scalable=no";
+        if (!e) {
+            e = D.createElement("meta");
+            e.name = "viewport";
+            e.content = c;
+            H.appendChild(e);
+        } else {
+            savedViewportState = e.content;
+            e.content = c;
+        }
+    }, restoreViewport = function() {
+        var e = D.querySelector("meta[name=viewport]");
+        if (savedViewportState) {
+            e.content = savedViewportState;
+        } else {
+            if (e) {
+                e.parentElement.removeChild(e);
+            }
+        }
+    }, replaceVars = function(s) {
+        var rnd = ~~(Math.random() * 1e9), tagMacros;
+        s = s.replace(/\{random}/g, rnd);
+        s = s.replace(/\+RND\+/g, rnd);
+        s = s.replace(/\{referrer}/g, encodeURIComponent(C.referrer));
+        s = s.replace(/\{ID}/g, C.ID);
+        for (tagMacros in C.tag) if (C.tag.hasOwnProperty(tagMacros)) s = s.replace(new RegExp("{" + tagMacros + "}", "g"), C.tag[tagMacros]);
+        return s;
+    }, addURLParams = function(url, params) {
+        var hasQuestionMark = url.indexOf("?") !== -1, splitter, key;
+        for (key in params) {
+            if (params.hasOwnProperty(key)) {
+                if (!hasQuestionMark) {
+                    hasQuestionMark = true;
+                    splitter = "?";
+                } else {
+                    splitter = "&";
+                }
+                url = url += splitter + key + "=" + params[key];
+            }
+        }
+        return url;
+    }, getPixel = function(pixels) {
+        var i, pic = [];
+        if (pixels && pixels.length) {
+            if (typeof pixels === "string") {
+                pixels = [ pixels ];
+            }
+            for (i = 0; i < pixels.length; i++) {
+                pic[i] = new Image();
+                pic[i].src = replaceVars(pixels[i]);
+            }
+        }
+    }, preventDefault = function(e) {
+        e = e || window.event;
+        if (e.preventDefault) e.preventDefault();
+        e.returnValue = false;
+    }, eldbTimer = function(callback, delay) {
+        var self = this, timerId = 0, start, remaining = delay, fire = function() {
+            timerId = 0;
+            callback();
+        };
+        self.pause = function() {
+            W.clearTimeout(timerId);
+            timerId = 0;
+            remaining -= new Date() - start;
+            return self;
+        };
+        self.resume = function(d) {
+            if (timerId) {
+                return self;
+            }
+            start = new Date();
+            timerId = W.setTimeout(fire, d || remaining);
+            return self;
+        };
+        return self.resume();
+    }, eldbInterval = function(callback, delay) {
+        var self = this, timerId = 0, start, remaining = delay, fire = function() {
+            start = new Date();
+            callback();
+        };
+        self.pause = function() {
+            W.clearInterval(timerId);
+            timerId = 0;
+            remaining -= new Date() - start;
+            return self;
+        };
+        self.resume = function(d) {
+            if (timerId) {
+                return self;
+            }
+            start = new Date();
+            timerId = W.setInterval(fire, d || remaining);
+            return self;
+        };
+        return self.resume();
+    }, A = {
+        G: {},
+        UCN: {}
+    }, listActors = function(parent) {
+        var i, id, name, classes, cn, cName, shortname, pid = parent.id.replace("alx-", ""), actors = parent.querySelectorAll("[id]"), classed = parent.querySelectorAll("[class]");
+        if (pid) {
+            A[pid] = parent;
+        }
+        for (i = 0; i < actors.length; i++) {
+            id = actors[i].id;
+            id = id.replace("alx-", "");
+            name = id !== "" ? id : "actor" + i;
+            if (!A[name]) {
+                A[name] = actors[i];
+            }
+        }
+        for (i = 0; i < classed.length; i++) {
+            cName = classed[i].className;
+            if (cName) {
+                classes = (typeof cName === "string" ? cName : cName.baseVal).split(" ");
+                for (cn = 0; cn < classes.length; cn++) {
+                    cName = classes[cn];
+                    if (!cName) {
+                        continue;
+                    }
+                    if (!A.UCN[cName]) {
+                        A.UCN[cName] = true;
+                        shortname = cName.replace("alx-", "");
+                        A.G[shortname] = parent.querySelectorAll("." + cName);
+                    }
+                }
+            }
+        }
+    }, getScript = function(url, callback) {
+        var script = D.createElement("script"), script_to = 0, done = function(err) {
+            W.clearTimeout(script_to);
+            callback(err === true);
+        }, isError = function() {
+            done(true);
+        };
+        if (callback) {
+            script_to = W.setTimeout(isError, 65e3);
+            if (script.readyState) {
+                script.onreadystatechange = function() {
+                    if (script.readyState === "loaded" || script.readyState === "complete") {
+                        script.onreadystatechange = null;
+                        W.setTimeout(done, 1);
+                    }
+                };
+            } else {
+                script.onload = done;
+                script.onerror = isError;
+            }
+        }
+        script.type = "text/javascript";
+        script.src = replaceVars(url);
+        D.getElementsByTagName("head")[0].appendChild(script);
+        return script;
+    }, JSONP = function(url, callback, CBID) {
+        var restart = function(delay) {
+            W.setTimeout(function() {
+                logger("jsonp_restart");
+                JSONP(url, callback, CBID);
+            }, delay);
+        };
+        CBID = CBID || ~~(Math.random() * 1e9);
+        if (CBID in W._eldb.CB) {
+            logger("jsonp_delayed");
+            restart(50);
+        } else {
+            logger("jsonp_start");
+            W._eldb.CB[CBID] = callback;
+            var jsonp1 = W.setTimeout(function() {
+                logger("jsonp_1s");
+            }, 1e3), jsonp10 = W.setTimeout(function() {
+                logger("jsonp_10s");
+            }, 1e4), jsonp60 = W.setTimeout(function() {
+                logger("jsonp_60s");
+            }, 6e4), script = getScript(url, function(err) {
+                W.clearTimeout(jsonp1);
+                W.clearTimeout(jsonp10);
+                W.clearTimeout(jsonp60);
+                script.parentNode.removeChild(script);
+                delete W._eldb.CB[CBID];
+                if (err) {
+                    W._eldb.CB_fails = (W._eldb.CB_fails || 0) + 1;
+                    if (W._eldb.CB_fails < 4) {
+                        restart(1e3 * W._eldb.CB_fails);
+                    } else {
+                        logger("jsonp_failed");
+                        logger("exception", "JSONP failed: '" + CBID + "' @ '" + url + "'");
+                    }
+                } else {
+                    logger("jsonp_ok");
+                }
+            });
+        }
+    }, requestAnimFrame = function() {
+        var lastTime = 0;
+        return W.requestAnimationFrame || W.webkitRequestAnimationFrame || W.mozRequestAnimationFrame || function(callback, element) {
+            var currTime = new Date().getTime();
+            var timeToCall = Math.max(0, 16 - (currTime - lastTime));
+            var id = W.setTimeout(function() {
+                callback(currTime + timeToCall);
+            }, timeToCall);
+            lastTime = currTime + timeToCall;
+            return id;
+        };
+    }(), cancelAnimFrame = function() {
+        return W.cancelAnimationFrame || W.webkitCancelAnimationFrame || W.webkitCancelRequestAnimationFrame || W.mozCancelAnimationFrame || W.mozCancelRequestAnimationFrame || function(id) {
+            clearTimeout(id);
+        };
+    }(), getParamCache = {
+        url: null,
+        param: {}
+    }, getParam = function(k, v, url) {
+        var p, i, max, pair;
+        try {
+            if (!url) {
+                url = W.location.href;
+            }
+            url = url.split("#")[0];
+            if (!(getParamCache.url && url == getParamCache.url)) {
+                getParamCache.url = url;
+                p = url.split("?")[1].split(/[&;]/);
+                max = p.length;
+                for (i = 0; i < max; i++) {
+                    pair = p[i].split("=");
+                    if (pair[0]) {
+                        getParamCache.param[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1] || "");
+                    }
+                }
+            }
+            if (getParamCache.param.hasOwnProperty(k)) {
+                return getParamCache.param[k];
+            }
+        } catch (e) {}
+        return typeof v === "undefined" ? null : v;
+    }, merge = function(first, second, deep) {
+        var _params = second || {};
+        for (var param in _params) {
+            if (_params.hasOwnProperty(param) && first.hasOwnProperty(param)) first[param] = _params[param];
+        }
+    }, extend = function(first, second) {
+        var _params = second || {};
+        for (var param in _params) {
+            if (_params.hasOwnProperty(param)) first[param] = _params[param];
+        }
+    }, combine = function(first, second) {
+        var obj = {};
+        extend(obj, first);
+        extend(obj, second);
+        return obj;
+    }, compound = function(ar) {
+        var _ar = ar || [], i = 0, length = _ar.length, obj = {};
+        for (i; i < length; i++) extend(obj, _ar[i]);
+        return obj;
+    }, concatUnique = function(ar1, ar2) {
+        var i = 0, _ar1 = ar1.slice(), length = ar2.length;
+        for (i; i < length; i++) if (_ar1.indexOf(ar2[i]) === -1) _ar1.push(ar2[i]);
+        return _ar1;
+    }, leaveUnique = function(ar) {
+        var _ar = ar || [], newAr = [], i = 0, length = _ar.length;
+        for (i; i < length; i++) if (newAr.indexOf(_ar[i]) === -1) newAr.push(_ar[i]);
+        return newAr;
+    }, getTopFrame = function() {
+        var curFrame = W;
+        while (!!curFrame.frameElement && curFrame !== W.top) {
+            try {
+                curFrame = curFrame.parent;
+            } catch (e) {}
+        }
+        return curFrame;
+    }, isArray = function(ar) {
+        if (typeof Array.isArray === "undefined") return Object.prototype.toString.call(ar) === "[object Array]"; else return Array.isArray(ar);
+    }, isObjEmpty = function(obj) {
+        var key;
+        for (key in obj) {
+            if (obj.hasOwnProperty(key)) {
+                return false;
+            }
+        }
+        return true;
+    }, getObjectLength = function(obj) {
+        var i = 0, key;
+        for (key in obj) if (obj.hasOwnProperty(key)) i++;
+        return i;
+    }, getSeparatedObjectsByKey = function(obj, filter) {
+        var k, valid = {}, invalid = {};
+        for (k in obj) {
+            if (obj.hasOwnProperty(k)) {
+                if (filter.test(k)) {
+                    valid[k] = obj[k];
+                } else {
+                    invalid[k] = obj[k];
+                }
+            }
+        }
+        return {
+            valid: valid,
+            invalid: invalid
+        };
+    }, getSeparatedObjectsByValue = function(obj, filter) {
+        var k, valid = {}, invalid = {};
+        for (k in obj) {
+            if (obj.hasOwnProperty(k)) {
+                if (filter.test(obj[k])) {
+                    valid[k] = obj[k];
+                } else {
+                    invalid[k] = obj[k];
+                }
+            }
+        }
+        return {
+            valid: valid,
+            invalid: invalid
+        };
+    }, getKeys = function(obj) {
+        var keys = [], key;
+        for (key in obj) if (obj.hasOwnProperty(key)) keys.push(key);
+        return keys;
+    }, trace = function(log, type, depth) {
+        var isString = typeof log === "string", _type = typeof type === "number" ? type : 0, _depth = typeof depth === "number" ? depth : 0, trc = _type === 3 ? console.error : console.log, er = console.error, styeStr, styAr;
+        if (!trc) trc = NOOP;
+        if (!C.debugMode || !!window.MSInputMethodContext) return;
+        styAr = [ [ "1478fa", "ffffff", "11" ], [ "1478fa", "ffffff", "18" ], [ "f7c708", "d64c00", "11" ], [ "f00000", "ffffff", 11 ] ];
+        styeStr = "background: #" + styAr[_type][0] + "; color: #" + styAr[_type][1] + "; font-size:" + styAr[_type][2] + "px";
+        if (!isString) {
+            trc("%c" + C.ID + ": see below", styeStr);
+            trc(log);
+        } else {
+            trc("%c" + C.ID + ": " + log, styeStr);
+        }
+        return _type;
+    }, toLowerCase = function(obj) {
+        var i, length, newAr, el;
+        if (typeof obj === "string") {
+            return obj.toLowerCase();
+        } else if (isArray(obj)) {
+            i = 0;
+            length = obj.length;
+            newAr = [];
+            for (i; i < length; i++) {
+                el = obj[i];
+                newAr.push(toLowerCase(el));
+            }
+            return newAr;
+        } else if (typeof obj === "number") {
+            return obj;
+        }
+        return obj;
+    }, getObjectParams = function(obj) {
+        var key, ar = [];
+        for (key in obj) if (obj.hasOwnProperty(key)) ar.push(key);
+        return ar;
+    }, createElementFromHTML = function(html) {
+        var div = D.createElement("div");
+        div.innerHTML = html;
+        return div.firstChild;
+    }, appendConsequently = function(ar, parent) {
+        var _ar = isArray(ar) ? ar : [ ar ], i = 0, length = _ar.length;
+        for (i; i < length; i++) {
+            parent.appendChild(_ar[i]);
+        }
+    }, show = function(el) {
+        var _el = !!el.length && el.length > 0 ? el : [ el ], i = 0, length = _el.length;
+        for (i; i < length; i++) {
+            _el[i].style.visibility = "visible";
+        }
+    }, hide = function(el) {
+        var _el = !!el.length && el.length > 0 ? el : [ el ], i = 0, length = _el.length;
+        for (i; i < length; i++) {
+            _el[i].style.visibility = "hidden";
+        }
+    }, setStyle = function(el, style) {
+        var _el = !!el.length && el.length > 0 ? el : [ el ], i = 0, length = _el.length;
+        for (i; i < length; i++) {
+            if (_el[i] && _el[i].style) {
+                extend(_el[i].style, style);
+            }
+        }
+    }, getInlineStyleAsObject = function(inlineStyle) {
+        var rawAr, paramAr, cssParams = {}, i, length;
+        if (typeof inlineStyle !== "string") {
+            return cssParams;
+        }
+        rawAr = inlineStyle.split(";");
+        i = 0;
+        length = rawAr.length;
+        for (i; i < length; i++) {
+            paramAr = rawAr[i].split(":");
+            if (paramAr.length === 2) {
+                cssParams[paramAr[0]] = paramAr[1];
+            }
+        }
+        return cssParams;
+    }, setHTML = function(elements, innerHTML) {
+        var _elements = elements || [], i = 0, length = _elements.length, el;
+        for (i; i < length; i++) {
+            el = _elements[i];
+            if (!!el) {
+                el.innerHTML = innerHTML;
+            } else {
+                trace("NO BLOCK: " + innerHTML);
+            }
+        }
+    }, insertAfter = function(newNode, referenceNode) {
+        referenceNode.parentNode.insertBefore(newNode, referenceNode.nextSibling);
+    }, getChildIndex = function(node) {
+        return Array.prototype.indexOf.call(node.parentNode.childNodes, node);
+    }, doCallbacks = function(callbacks, data) {
+        var i = 0, length = callbacks.length;
+        for (i; i < length; i++) {
+            if (typeof callbacks[i] === "function") {
+                callbacks[i].call(null, data);
+            }
+        }
+    }, getFilteredObject = function(obj, regExp) {
+        var key, result = {};
+        for (key in obj) {
+            if (obj.hasOwnProperty(key) && regExp.test(key)) {
+                result[key] = obj[key];
+            }
+        }
+        return result;
+    }, getValuesAsArray = function(obj) {
+        var key, array = [];
+        for (key in obj) {
+            if (obj.hasOwnProperty(key)) {
+                array.push(obj[key]);
+            }
+        }
+        return array;
+    }, getObjByPath = function(object, path) {
+        var pathAr = path.split("."), i = 0, length = pathAr.length, currentObj = object;
+        for (i; i < length; i++) {
+            currentObj = currentObj[pathAr[i]];
+        }
+        return currentObj;
+    }, getObjectFromURLParams = function(str) {
+        var ar = str.split("&"), i = 0, length = ar.length, data = {}, pair;
+        for (i; i < length; i++) {
+            pair = ar[i].split("=");
+            if (pair.length > 1) data[pair[0]] = pair[1];
+        }
+        return data;
+    }, copyObject = function(object) {
+        return JSON.parse(JSON.stringify(object));
+    };
+    var EldbLibrary = function(library_init) {
+        var library = {};
+        return function(config) {
+            library_init(library, config);
+            var events_queue = [], dispatchEvents = function() {
+                var c, cb, ev, eq = events_queue.shift();
+                if (eq) {
+                    ev = library.events[eq.e];
+                    cb = ev.pre.concat(ev.on, ev.post);
+                    for (c = 0; c < cb.length; c++) {
+                        cb[c].apply(library, eq.a);
+                    }
+                }
+            }, makeHandlerMaker = function(e) {
+                return function(callback) {
+                    if (callback) {
+                        if (!("on" in library.events[e])) {
+                            library.events[e].on = [];
+                        }
+                        library.events[e].on.push(callback);
+                    }
+                    return library.api;
+                };
+            }, e;
+            for (e in library.events) {
+                if (library.events.hasOwnProperty(e)) {
+                    library.api[e] = makeHandlerMaker(e);
+                }
+            }
+            library.api.on = function(event, callback) {
+                library.api[event](callback);
+                return library.api;
+            };
+            library.api.off = function(event, callback) {
+                var e;
+                for (e in library.events) {
+                    if (library.events.hasOwnProperty(e) && (!event || event && e === event)) {
+                        library.events[e].pre = [];
+                        library.events[e].on = [];
+                        library.events[e].post = [];
+                    }
+                }
+                return library.api;
+            };
+            library.api.trigger = function(event, args, urgent) {
+                events_queue.push({
+                    e: event,
+                    a: args
+                });
+                if (urgent) {
+                    dispatchEvents();
+                } else {
+                    setTimeout(dispatchEvents, 1);
+                }
+                return library.api;
+            };
+            return library.api;
+        };
+    };
+    var EldbDispatcher = function(cfg) {
+        var API, handlers = {}, _cfg = {
+            target: null
+        }, init = function() {
+            merge(_cfg, cfg || {});
+        }, on = function(eventType, eventListener, opt) {
+            var _opt = opt || {};
+            if (!handlers.hasOwnProperty(eventType)) {
+                handlers[eventType] = [];
+            }
+            handlers[eventType].push({
+                eventType: eventType,
+                listener: eventListener,
+                opt: _opt
+            });
+            return API;
+        }, one = function(eventType, eventListener) {
+            on(eventType, eventListener, {
+                ondMode: true
+            });
+            return API;
+        }, off = function(eventType, eventListener) {
+            var i, length, eventHandlers = handlers[eventType], handler, toRemove;
+            if (!eventHandlers) {
+                return API;
+            }
+            toRemove = [];
+            i = 0;
+            length = eventHandlers.length;
+            for (i; i < length; i++) {
+                handler = eventHandlers[i];
+                if (!eventListener || handler.listener === eventListener) {
+                    toRemove.push(handler);
+                }
+            }
+            i = 0;
+            length = toRemove.length;
+            for (i; i < length; i++) {
+                removeHandler(toRemove[i]);
+            }
+            return API;
+        }, dispatch = function(eventType, data) {
+            var handlersArray = handlers[eventType], i, length, handler, toRemove, _data;
+            if (!handlersArray || handlersArray && handlersArray.length === 0) {
+                return;
+            }
+            _data = data || {};
+            i = 0;
+            length = handlersArray.length;
+            for (i; i < length; i++) {
+                handler = handlersArray[i];
+                handler.listener(combine({
+                    eventType: eventType,
+                    dispatcher: API,
+                    target: _cfg.target,
+                    info: handler
+                }, _data));
+                if (handler.opt.ondMode) {
+                    if (!toRemove) {
+                        toRemove = [];
+                    }
+                    toRemove.push(handler);
+                }
+            }
+            if (toRemove) {
+                i = 0;
+                length = toRemove.length;
+                for (i; i < length; i++) {
+                    removeHandler(handler);
+                }
+            }
+            return API;
+        }, offAll = function(eventType) {
+            var type;
+            if (eventType) {
+                for (type in handlers) {
+                    if (handlers.hasOwnProperty(type)) {
+                        off(type);
+                    }
+                }
+            } else {
+                off(eventType);
+            }
+        }, removeHandler = function(handler) {
+            var index = handlers[handler.eventType].indexOf(handler);
+            if (index === -1) return;
+            handlers[handler.eventType].splice(index);
+        };
+        API = {
+            on: on,
+            off: off,
+            offAll: offAll,
+            one: one,
+            dispatch: dispatch
+        };
+        init();
+        return API;
+    };
+    var eldbDV = function(cfg) {
+        var API, vars = C.vars, isLoaded = false, _cfg = {}, multiMacrosRegExp = /{{%(.*?)%}}/g, macrosRegExp = /{{([^}]*)}}/g, removeRegExp = /{ | }|{|}/g, celanDataRegExp = /^ | $/g, cleanMultiRegExp = /{{%|%}}/g, absPathRegExp = /^https?:\/\//i, associations = {}, scopeQueue = [], init = function() {}, onLoad = function() {
+            isLoaded = true;
+            applyQueue();
+        }, addRuntimeMacros = function(opt) {}, getValue = function(name, type) {
+            var value = vars[name];
+            if (type === "img" && !absPathRegExp.test(value)) {
+                return DYNIMG + value;
+            }
+            return value;
+        }, getParam = function(request) {
+            var requestArray = request.split("."), macrosName = requestArray[0], param = requestArray[1];
+            if (param === "width") return associations[macrosName].getMeasuredWidth(); else if (param === "height") return associations[macrosName].getMeasuredHeight();
+            return "";
+        }, associate = function(name, element) {
+            associations[name] = element;
+        }, addScope = function(listener) {
+            var start = function(context) {
+                if (isLoaded) listener(context); else {
+                    scopeQueue.push({
+                        context: context,
+                        listener: listener
+                    });
+                }
+            };
+            return {
+                start: start
+            };
+        }, applyQueue = function() {
+            var i = 0, length = scopeQueue.length;
+            for (i; i < length; i++) scopeQueue[i].listener(scopeQueue[i].context);
+        }, parseHTML = function(html) {
+            var matching = html.match(macrosRegExp) || [], i = 0, length = matching.length, macros, value;
+            for (i; i < length; i++) {
+                macros = createMacros(matching[i]);
+                html = html.replace(macros.raw, getValue(macros.name));
+            }
+            return html;
+        }, createMacros = function(raw) {
+            var macros = {
+                raw: raw,
+                value: raw.replace(removeRegExp, "")
+            }, rawData = macros.value.split("|"), i = 0, dataItem, rawName = rawData.shift().replace(celanDataRegExp, ""), isVarObj = rawName.search(/\[.*?]/g) !== -1;
+            macros.name = isVarObj ? rawName.replace(/\[.*?]/g, "") : rawName;
+            macros.key = isVarObj ? rawName.match(/\[.*?]/g)[0].replace(/\[|]/g, "") : null;
+            macros.id = makeId(macros.name + (macros.key || ""));
+            macros.params = {};
+            if (/\./i.test(macros.name)) {
+                macros.params[/\.defined/i.test(macros.name) ? "isDefinition" : "isValue"] = true;
+                macros.parentName = macros.name.split(".")[0];
+                macros.params.data = [];
+            }
+            for (i; i < rawData.length; i++) {
+                if (macros.params.isDefinition) {
+                    macros.params.data.push(rawData[i].replace(celanDataRegExp, ""));
+                } else {
+                    dataItem = rawData[i].replace(celanDataRegExp, "").split(":");
+                    macros.params[dataItem[0]] = dataItem.length === 1 ? true : dataItem[1];
+                }
+            }
+            return macros;
+        }, makeId = function(id) {
+            return id.replace(/ /g, "-");
+        };
+        API = {
+            addRuntimeMacros: addRuntimeMacros,
+            parseHTML: parseHTML,
+            getValue: getValue,
+            getParam: getParam,
+            addScope: addScope,
+            associate: associate,
+            onLoad: onLoad
+        };
+        init();
+        return API;
+    }();
+    var EldbDynamicMatrix = function(matrix) {
+        var prefixID, atLeastOneTrigger = false, _originalMatrix = matrix, _data = {}, _specialKeys = [ "ID" ], _ids = [], _categoryList = [], _errors = [], _defaultIds, _cache = null, _incomings = {}, _value = function(raw, parentIds) {
+            var v, value, a, i, j, length, matching, matchItm, categorisedIds = !!parentIds ? parentIds : [];
+            if (typeof raw === "string") {
+                v = raw;
+                matching = v.match(/\{@\w+}/g) || [];
+                length = matching.length;
+                if (matching[0] === v) {
+                    v = _value(matrix._defs[matching[0].replace(/@|}|{/g, "")]);
+                } else {
+                    for (i = 0; i < length; i++) {
+                        matchItm = matching[i];
+                        v = v.replace(new RegExp(matchItm, "g"), _value(matrix._defs[matching[i].replace(/@|{|}/g, "")]) || "");
+                    }
+                }
+            } else {
+                value = _splitRaw(raw);
+                if (value.s.ID) {
+                    categorisedIds.push(value.s.ID);
+                }
+                v = value.d;
+                if (typeof v === "object") {
+                    for (a in v) {
+                        if (v.hasOwnProperty(a)) {
+                            v[a] = _value(v[a], categorisedIds);
+                        }
+                    }
+                }
+                if (value.m._choice) {
+                    for (i = 0; i < value.m._choice.length; i++) {
+                        _extend(v, _splitRaw(_value(_choose(value.m._choice[i]), categorisedIds)).d);
+                    }
+                }
+                if (value.m._merge) {
+                    length = value.m._merge.length;
+                    for (i = 0; i < length; i++) {
+                        for (j = 0; j < value.m._merge[i].length; j++) {
+                            _extend(v, _splitRaw(_value(value.m._merge[i][j], categorisedIds)).d);
+                        }
+                    }
+                }
+                if (isObjEmpty(v)) {
+                    v = null;
+                }
+                if (!parentIds) {
+                    _ids.push({
+                        id: categorisedIds.join("~"),
+                        category: !!value.m._category ? value.m._category[0] : "common"
+                    });
+                }
+            }
+            return v;
+        }, _extend = function(a, b) {
+            var k;
+            for (k in b) {
+                if (b.hasOwnProperty(k)) a[k] = b[k];
+            }
+        }, _merge = function(from) {
+            var k, d;
+            d = _value(from);
+            for (k in d) {
+                _data[k] = _value(d[k]);
+            }
+        }, _replData = function(m0, m1) {
+            return _unmacro(_data[m1] || "");
+        }, _replIncomings = function(m0, m1) {
+            return _unmacro(_incomings[m1] || "");
+        }, _unmacro = function(str) {
+            return str.replace(/{(\w+)}/g, _replData).replace(/{&((\w|\/)+)}/g, _replIncomings);
+        }, _splitRaw = function(raw) {
+            var k, n, i, m = {}, mItem, name, result = {
+                t: {},
+                m: {},
+                d: {},
+                s: {}
+            };
+            for (k in raw) {
+                if (raw.hasOwnProperty(k)) {
+                    if (k[0] === "_") {
+                        mItem = k.split(".");
+                        name = mItem[0];
+                        if (!m.hasOwnProperty(name)) {
+                            m[name] = [];
+                        }
+                        m[name].push({
+                            ar: raw[k],
+                            i: mItem.length > 1 ? parseInt(mItem[1], 10) : 0
+                        });
+                    } else {
+                        result[k[0] === "&" ? "t" : _specialKeys.indexOf(k) !== -1 ? "s" : "d"][k] = raw[k];
+                    }
+                }
+            }
+            for (n in m) {
+                if (m.hasOwnProperty(n)) {
+                    m[n].sort(sortIComparator);
+                    result.m[n] = [];
+                    for (i = 0; i < m[n].length; i++) {
+                        result.m[n].push(m[n][i].ar);
+                    }
+                }
+            }
+            return result;
+        }, _compare = function(triggers, incomings) {
+            var key, name, cmprtrKey, cmprtrName, triggersAr, trigger, isValid = false, isNegative = false, i, tgLength, j, incAr, incLength, isIncValid, incoming, trigValue;
+            for (key in triggers) {
+                if (triggers.hasOwnProperty(key)) {
+                    triggersAr = isArray(triggers[key]) ? triggers[key] : [ triggers[key] ];
+                    name = key.replace("&", "");
+                    tgLength = triggersAr.length;
+                    i = 0;
+                    for (i; i < tgLength; i++) {
+                        trigger = triggersAr[i];
+                        for (cmprtrKey in trigger) {
+                            if (trigger.hasOwnProperty(cmprtrKey)) {
+                                cmprtrName = cmprtrKey.replace("_!", "");
+                                isNegative = /!/i.test(cmprtrKey);
+                                if (_comparators.hasOwnProperty(cmprtrName)) {
+                                    if (!incomings.hasOwnProperty(name)) return false;
+                                    isIncValid = false;
+                                    incAr = typeof incomings[name] === "number" ? [ incomings[name] ] : incomings[name].split(",");
+                                    incLength = incAr.length;
+                                    for (j = 0; j < incLength; j++) {
+                                        trigValue = toLowerCase(trigger[cmprtrKey]);
+                                        incoming = toLowerCase(incAr[j]);
+                                        if (typeof incoming === "number" && cmprtrName !== "_range") {
+                                            trigValue = parseFloat(trigValue);
+                                        }
+                                        if (_comparators[cmprtrName](trigValue, incoming)) {
+                                            isIncValid = true;
+                                            break;
+                                        }
+                                    }
+                                    isValid = isIncValid && !isNegative || !isIncValid && isNegative;
+                                }
+                            }
+                        }
+                        if (!isValid) {
+                            return false;
+                        }
+                    }
+                }
+            }
+            return isValid;
+        }, hasMap = function(triggers) {
+            var name, comparators, i, length;
+            for (name in triggers) {
+                if (triggers.hasOwnProperty(name)) {
+                    comparators = triggers[name];
+                    i = 0;
+                    length = comparators.length;
+                    for (i; i < comparators.length; i++) {
+                        if (comparators[i].hasOwnProperty("_map")) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }, parseAsMap = function(item, incomings) {
+            var data = {}, name, triggersNames = [], cmprtrs, i, length, trigger, dKey, triggers = [];
+            for (name in item.t) {
+                if (item.t.hasOwnProperty(name)) {
+                    cmprtrs = item.t[name];
+                    triggersNames.push(name);
+                    i = 0;
+                    length = cmprtrs.length;
+                    for (i; i < length; i++) {
+                        if (!!cmprtrs[i]._map) {
+                            triggers.push({
+                                name: name,
+                                d: cmprtrs[i]._map
+                            });
+                        }
+                    }
+                }
+            }
+            i = 0;
+            length = triggers.length;
+            for (i; i < length; i++) {
+                for (dKey in item.d) {
+                    if (item.d.hasOwnProperty(dKey)) {
+                        trigger = {};
+                        trigger[triggers[i].name] = [ {
+                            _eq: dKey
+                        } ];
+                        if (_compare(trigger, _incomings)) {
+                            data[triggers[i].d] = item.d[dKey];
+                        }
+                    }
+                }
+            }
+            return data;
+        }, addError = function(e) {
+            _errors.push(e);
+        }, _comparators = {
+            _eq: function(triggerValue, incomingValue) {
+                return triggerValue === incomingValue;
+            },
+            _in: function(triggerValue, incomingValue) {
+                return triggerValue.indexOf(incomingValue) !== -1;
+            },
+            _range: function(triggerValue, incomingValue) {
+                var values = isArray(triggerValue) ? triggerValue : triggerValue.split(",");
+                return incomingValue >= values[0] && incomingValue <= values[1];
+            },
+            _lt: function(triggerValue, incomingValue) {
+                return incomingValue < triggerValue;
+            },
+            _gt: function(triggerValue, incomingValue) {
+                return incomingValue > triggerValue;
+            },
+            _le: function(triggerValue, incomingValue) {
+                return incomingValue <= triggerValue;
+            },
+            _ge: function(triggerValue, incomingValue) {
+                return incomingValue >= triggerValue;
+            }
+        }, _converters = {}, _choose = function(choice) {
+            var i, j, o, length = choice.length, max = 0, size = 100, variants = [], variant, ar;
+            for (i = 0; i < length; i++) {
+                variant = _splitRaw(choice[i]);
+                variant.m._weight = parseInt(variant.m._weight || 0, 10);
+                max += variant.m._weight;
+                variants.push({
+                    v: variant,
+                    r: choice[i]
+                });
+            }
+            if (max === 0) return variants[Math.floor(Math.random() * variants.length)].r;
+            ar = [];
+            for (j = 0; j < length; j++) for (o = 0; o < Math.ceil((variants[j].r._weight || 0) / max * size); o++) ar.push(variants[j]);
+            return ar[Math.floor(Math.random() * ar.length)].r;
+        }, sortIComparator = function(a, b) {
+            return a.i - b.i;
+        }, API = {
+            process: function(incomings) {
+                var i = 0, data, length, dataItem;
+                matrix = copyObject(_originalMatrix);
+                data = matrix._data;
+                length = data.length;
+                if (matrix._default && matrix._default.ID) {
+                    prefixID = matrix._default.ID;
+                } else {
+                    addError("no default id");
+                }
+                _merge(matrix._default || {});
+                _defaultIds = _ids.slice();
+                _ids.length = 0;
+                _cache = null;
+                extend(_incomings, incomings);
+                for (i; i < length; i++) {
+                    dataItem = _splitRaw(data[i]);
+                    if (hasMap(dataItem.t)) {
+                        _merge(parseAsMap(dataItem, _incomings));
+                    } else if (_compare(dataItem.t, _incomings)) {
+                        atLeastOneTrigger = true;
+                        _merge(data[i]);
+                    }
+                }
+                return API;
+            },
+            reset: function() {
+                prefixID = "";
+                atLeastOneTrigger = false;
+                _data = {};
+                _ids.length = 0;
+                _categoryList.length = 0;
+                _errors.length = 0;
+                _defaultIds.length = 0;
+                _cache = null;
+                _incomings = {};
+            },
+            get data() {
+                var k, d = {};
+                if (!_cache) {
+                    for (k in _data) {
+                        if (typeof _data[k] === "string") {
+                            d[k] = _unmacro(_data[k]);
+                        } else {
+                            d[k] = _data[k];
+                        }
+                    }
+                    _cache = d;
+                }
+                return _cache;
+            },
+            get id() {
+                var idItem, categories = {}, categoriyAr, i = 0, length, sortedAr = [];
+                _categoryList.length = 0;
+                if (!atLeastOneTrigger) {
+                    _ids = _defaultIds.slice();
+                }
+                length = _ids.length;
+                for (i; i < length; i++) {
+                    idItem = _ids[i];
+                    if (idItem.category !== "common" || idItem.category === "common" && !categories.hasOwnProperty(idItem.category)) {
+                        categories[idItem.category] = [];
+                    }
+                    if (_categoryList.indexOf(idItem.category) !== -1) {
+                        _categoryList.splice(_categoryList.indexOf(idItem.category), 1);
+                    }
+                    categories[idItem.category].push(idItem.id);
+                    _categoryList.push(idItem.category);
+                }
+                i = 0;
+                length = _categoryList.length;
+                for (i; i < length; i++) {
+                    categoriyAr = categories[_categoryList[i]];
+                    sortedAr = sortedAr.concat(categoriyAr);
+                }
+                if (atLeastOneTrigger) {
+                    sortedAr = (!!prefixID ? [ prefixID ] : []).concat(sortedAr);
+                } else {
+                    sortedAr.splice(!!prefixID ? 1 : 0, 0, "default");
+                    _categoryList.length = 0;
+                }
+                return _unmacro(sortedAr.join("~")).toLowerCase();
+            },
+            get categories() {
+                return _categoryList;
+            },
+            get triggers() {
+                var dataArray = matrix._data || [], i = 0, length = dataArray.length, triggers, t, name, result = [], mString, regExp = /{&(\w+)}/g, matchResult;
+                for (i; i < length; i++) {
+                    triggers = _splitRaw(dataArray[i]).t;
+                    for (t in triggers) {
+                        if (triggers.hasOwnProperty(t)) {
+                            name = t.replace("&", "");
+                            if (result.indexOf(name) === -1) result.push(name);
+                        }
+                    }
+                }
+                mString = JSON.stringify(matrix) || "";
+                matchResult = mString.match(regExp) || [];
+                i = 0;
+                length = matchResult.length;
+                for (i; i < length; i++) {
+                    name = matchResult[i].replace(/\{|}|&/g, "");
+                    if (result.indexOf(name) === -1) result.push(name);
+                }
+                return result;
+            },
+            get macroTriggers() {
+                var matrixStr = JSON.stringify(matrix), regExp = /{&((\w|\/)+)}/g, raw = matrixStr.match(regExp), ar = raw || [], i = 0, length = ar.length, macros = [];
+                for (i; i < length; i++) {
+                    macros.push(ar[i].replace(/&|\{|}/g, ""));
+                }
+                return macros;
+            },
+            get variants() {
+                var base = {}, dataArray = matrix._data || [], i = 0, length = dataArray.length, triggers, t, name;
+                for (i; i < length; i++) {
+                    triggers = _splitRaw(dataArray[i]).t;
+                    for (t in triggers) {
+                        if (triggers.hasOwnProperty(t)) {
+                            name = t.replace("&", "");
+                            if (!base.hasOwnProperty(name)) base[name] = [];
+                            base[name].push(triggers[t]);
+                        }
+                    }
+                }
+                return base;
+            },
+            get errors() {
+                return _errors;
+            }
+        };
+        return API;
+    };
+    var EldbTriggersUser = function() {
+        var API, C = window.eldbConfig || {}, tag, queue, user, realUser, debugValues, geoData, weatherData, uaData, dmpCache = {}, random = Math.random(), RANDOM = Math.round(Math.random() * 1e7), _types = {}, typeBase = {
+            def: "string",
+            particular: {
+                asIs: [ "geo_city", "geo_country", "geo_region" ],
+                int: [ "width", "height", "week_day", "age" ],
+                float: [ "weather_temp", "weather_humidity", "weather_pressure", "weather_precip" ]
+            }
+        }, _cfg = {
+            list: [],
+            remote: false,
+            onComplete: NOOP,
+            onUpdate: NOOP,
+            filter: [],
+            geoURL: C.apiURL ? C.apiURL + "geoip/my" : "",
+            weatherURL: C.apiURL ? C.apiURL + "weather/now/" : "",
+            uaURL: C.apiURL ? C.apiURL + "ua/" : "",
+            dmpURL: C.dmpURL || ""
+        }, init = function() {
+            var type, ar, i, length;
+            for (type in typeBase.particular) {
+                if (typeBase.particular.hasOwnProperty(type)) {
+                    ar = typeBase.particular[type];
+                    i = 0;
+                    length = ar.length;
+                    for (i; i < length; i++) {
+                        _types[ar[i]] = type;
+                    }
+                }
+            }
+            EldbPM.addListener("tg-user-update", userUpdateHandler);
+        }, request = function(cfg) {
+            var i = 0, list, length, name, processName, debugValue;
+            merge(_cfg, cfg);
+            tag = C.tag || {};
+            list = _cfg.list;
+            queue = [];
+            user = {};
+            realUser = {};
+            length = list.length;
+            debugValues = {};
+            for (i; i < length; i++) {
+                name = list[i];
+                debugValue = C.debugMode ? getParam(list[i], null, getTopFrame().location.href) : null;
+                if (debugValue) {
+                    debugValues[name] = debugValue;
+                }
+                processName = /^dmp/i.test(name) ? "dmp" : /^ua/i.test(name) ? "ua" : name;
+                queue.push({
+                    id: name,
+                    process: processes[processName] || processes.def
+                });
+            }
+            takeStep();
+        }, userUpdateHandler = function(event) {
+            var name, data = getObjectFromURLParams(event.data);
+            for (name in user) {
+                if (user.hasOwnProperty(name)) {
+                    user[name] = data[name] || realUser[name];
+                }
+            }
+            _cfg.onUpdate(user);
+        }, takeStep = function() {
+            var next;
+            if (queue.length === 0) {
+                _cfg.onComplete(user);
+                return;
+            }
+            next = queue.shift();
+            next.process(function(result) {
+                user[next.id] = convertType(debugValues.hasOwnProperty(next.id) ? debugValues[next.id] : result, next.id);
+                realUser[next.id] = convertType(result, next.id);
+                takeStep();
+            }, next.id);
+        }, getUtmAlx = function() {
+            return getParam("utm_eldb");
+        }, getUtmDemoAlx = function() {
+            return getParam("utm_demo_eldb");
+        }, getSize = function() {
+            var realSize = (C.tag && C.realSize ? C.realSize : "").split("x"), size = {};
+            if (realSize.length === 2) {
+                size.width = realSize[0];
+                size.height = realSize[1];
+            } else {
+                size.width = W.innerWidth;
+                size.height = W.innerHeight;
+            }
+            return size;
+        }, getGeo = function(cb) {
+            if (!geoData) {
+                JSONP(_cfg.geoURL, function(geo) {
+                    geoData = geo;
+                    C.geo = geo;
+                    cb(geoData);
+                }, "geoip_my");
+            } else {
+                cb(geoData);
+            }
+        }, getWeather = function(cb) {
+            if (!weatherData) {
+                getGeo(function(geo) {
+                    JSONP(_cfg.weatherURL + (geo.city.name_en + "," + geo.country.iso).toLowerCase(), function(weather) {
+                        weatherData = weather;
+                        cb(weatherData);
+                    }, "weather");
+                });
+            } else {
+                cb(weatherData);
+            }
+        }, getUA = function(name, cb) {
+            var requestArray;
+            if (!uaData) {
+                JSONP(_cfg.uaURL, function(ua) {
+                    uaData = ua;
+                    C.ui = ua;
+                    getUA(name, cb);
+                }, "ua");
+                return;
+            }
+            requestArray = name.split("/");
+            if (!requestArray.shift()) {
+                cb("");
+                return;
+            }
+            cb(uaData[requestArray[0]][requestArray[1]]);
+        }, getDMP = function(name, cb) {
+            var requestArray = name.split("/").splice(1), url;
+            if (requestArray.length !== 3) {
+                console.error("Matrix: incorrect number of dmp params");
+                cb("");
+                return;
+            }
+            url = _cfg.dmpURL + requestArray[0] + "/" + requestArray[1] + ".jsonp";
+            if (dmpCache.hasOwnProperty(url)) {
+                cb(dmpCache[url][requestArray[2]] || "");
+            } else {
+                JSONP(url, function(response) {
+                    dmpCache[url] = response.status === "success" ? response.data : {};
+                    getDMP(name, cb);
+                }, requestArray[0] + "/" + requestArray[1]);
+            }
+        }, convertType = function(value, name) {
+            var type = _types[name] || typeBase.def;
+            switch (type) {
+              case "int":
+                return parseInt(value, 10);
+
+              case "float":
+                return parseFloat(value);
+
+              case "string":
+                return String(value);
+
+              case "asIs":
+                return value;
+            }
+            return value;
+        }, processes = {
+            segment: function(cb) {
+                cb(String(tag.segment || "").replace(/ /g, ""));
+            },
+            campaign_id: function(cb) {
+                cb(String(tag.campaign_id) || "");
+            },
+            creative_id: function(cb) {
+                cb(String(tag.creative_id) || "");
+            },
+            publisher_id: function(cb) {
+                cb(String(tag.publisher_id) || "");
+            },
+            categories: function(cb) {
+                cb(String(tag.categories) || "");
+            },
+            time: function(cb) {
+                cb(new Date().toTimeString().split(" ").shift().substr(0, 5));
+            },
+            week_day: function(cb) {
+                cb(new Date().getDay());
+            },
+            date: function(cb) {
+                cb(new Date().toISOString().substr(0, 10));
+            },
+            age: function(cb) {
+                if (!_cfg.remote) {
+                    cb("");
+                    return trace("age", 3);
+                }
+                setTimeout(function() {
+                    cb(String(90));
+                }, 200);
+            },
+            size: function(cb) {
+                var size = getSize();
+                cb(size.width + "x" + size.height);
+            },
+            utm_eldb: function(cb) {
+                cb(getUtmAlx());
+            },
+            utm_demo_eldb: function(cb) {
+                cb(getUtmDemoAlx());
+            },
+            width: function(cb) {
+                cb(String(getSize().width));
+            },
+            height: function(cb) {
+                cb(String(getSize().height));
+            },
+            def: function(cb, name) {
+                cb(tag[name] || "");
+            },
+            random: function(cb) {
+                cb(String(random));
+            },
+            rnd: function(cb) {
+                cb(String(Math.random()));
+            },
+            RANDOM: function(cb) {
+                cb(String(RANDOM));
+            },
+            geo_city: function(cb) {
+                getGeo(function(geo) {
+                    cb(String(geo.city.name_en).toLowerCase());
+                });
+            },
+            geo_country: function(cb) {
+                getGeo(function(geo) {
+                    cb(String(geo.country.name_en).toLowerCase());
+                });
+            },
+            geo_region: function(cb) {
+                getGeo(function(geo) {
+                    cb(String(geo.region.name_en).toLowerCase());
+                });
+            },
+            weather_description: function(cb) {
+                getWeather(function(weather) {
+                    cb(weather.weather_description || "");
+                });
+            },
+            weather_temp: function(cb) {
+                getWeather(function(weather) {
+                    cb(weather.weather_temp || "0");
+                });
+            },
+            weather_humidity: function(cb) {
+                getWeather(function(weather) {
+                    cb(weather.weather_humidity || "0");
+                });
+            },
+            weather_pressure: function(cb) {
+                getWeather(function(weather) {
+                    cb(weather.weather_pressure || "0");
+                });
+            },
+            weather_clouds: function(cb) {
+                getWeather(function(weather) {
+                    cb(weather.weather_clouds || "0");
+                });
+            },
+            weather_wind: function(cb) {
+                getWeather(function(weather) {
+                    cb(weather.weather_wind || "0");
+                });
+            },
+            weather_precip: function(cb) {
+                getWeather(function(weather) {
+                    cb(weather.weather_precip || "0");
+                });
+            },
+            ua: function(cb, name) {
+                getUA(name, function(result) {
+                    cb(result);
+                });
+            },
+            dmp: function(cb, name) {
+                getDMP(name, function(result) {
+                    cb(result);
+                });
+            }
+        };
+        API = {
+            request: request,
+            get types() {
+                return _types;
+            }
+        };
+        init();
+        return API;
+    }();
+    var EldbTriggers = function() {
+        var API, basicTriggers = [ "size", "width", "height" ], dataList, matrixList, _user, _triggerable, _id, _categories, _cfg = {
+            remote: false
+        }, process = function(callback, cfg) {
+            merge(_cfg, cfg || {});
+            if (C.data.length === 0 && (!_cfg.remote || C.dataURL.length === 0)) {
+                trace("no data");
+                _triggerable = false;
+                callback();
+                return;
+            }
+            _triggerable = true;
+            trace("triggers");
+            dataList = [];
+            matrixList = [];
+            if (C.data.length > 0) dataList.push(C.data[0]);
+            load(function() {
+                var i = 0, length, matrix, triggers = [], macrotriggers, hasDefault = false;
+                length = dataList.length;
+                for (i; i < length; i++) {
+                    matrix = new EldbDynamicMatrix(dataList[i]);
+                    matrixList.push(matrix);
+                    triggers = concatUnique(triggers, matrix.triggers);
+                    if (!hasDefault && !isObjEmpty(dataList[i]._default)) hasDefault = true;
+                }
+                if (triggers.length === 0 && !hasDefault) {
+                    callback();
+                    return trace("no triggers and defaults");
+                }
+                triggers = leaveUnique(triggers.concat(basicTriggers).concat(matrix.macroTriggers));
+                EldbPM.send("tg-ready", triggers);
+                EldbTriggersUser.request({
+                    list: triggers,
+                    remote: _cfg.remote,
+                    onComplete: function(user) {
+                        var i = 0, length = matrixList.length, matrix;
+                        _user = user;
+                        _id = "";
+                        for (i; i < length; i++) {
+                            matrix = matrixList[i];
+                            matrix.process(user);
+                            extend(C.vars, matrix.data);
+                            _id += (i === 0 ? "" : "|") + matrix.id;
+                        }
+                        _categories = matrix.categories;
+                        if (C.debugMode) {
+                            W._eldb = W._eldb || {};
+                            W._eldb._triggers = API;
+                        }
+                        if (!!_id) {
+                            _id = _id + (C.tag && C.tag.log ? "~" + C.tag.log : "");
+                            C.logSuffix = "_" + _id;
+                            C.categories = matrix.categories.join(", ");
+                        }
+                        callback();
+                        EldbPM.send("tg-variants", JSON.stringify(API.variants));
+                        EldbPM.send("tg-user", JSON.stringify(API.user));
+                    },
+                    onUpdate: function(user) {
+                        matrix.reset();
+                        matrix.process(user);
+                        extend(C.vars, matrix.data);
+                        _id = matrix.id;
+                        _user = user;
+                        DISPATCHER.dispatch("vars-updated");
+                        EldbPM.send("tg-user", JSON.stringify(API.user));
+                    }
+                });
+            });
+        }, load = function(callback) {
+            if (C.dataURL.length === 0 || !_cfg.remote) {
+                callback();
+                return;
+            }
+            callback();
+        };
+        API = {
+            process: process,
+            get user() {
+                return _user;
+            },
+            get id() {
+                return _id;
+            },
+            get categories() {
+                return _categories;
+            },
+            get triggerable() {
+                return _triggerable;
+            },
+            get types() {
+                return EldbTriggersUser.types;
+            },
+            get variants() {
+                var i = 0, j, length = matrixList.length, mutual = {}, matrixVariants, trigger;
+                for (i; i < length; i++) {
+                    matrixVariants = matrixList[i].variants;
+                    for (trigger in matrixVariants) {
+                        if (matrixVariants.hasOwnProperty(trigger)) {
+                            if (!mutual.hasOwnProperty(trigger)) mutual[trigger] = [];
+                            for (j = 0; j < matrixVariants[trigger].length; j++) {
+                                mutual[trigger].push(matrixVariants[trigger][j]);
+                            }
+                        }
+                    }
+                }
+                return mutual;
+            }
+        };
+        return API;
+    }();
+    var preload_images = [ "bg.jpg", "car.png", "headlights.png", "legal_min.png", "wheel.png" ];
+    var logger = NOOP, makeClickHandler = function(links, url, log, callback) {
+        var i, _links = "nodeType" in links ? [ links ] : links, onclick = function(e) {
+            if (callback) {
+                callback();
+            }
+        };
+        for (i = 0; i < _links.length; i++) {
+            _links[i].target = "_blank";
+            _links[i].href = typeof yandexHTML5BannerApi === "undefined" ? "" : yandexHTML5BannerApi.getClickURLNum(_links[i].getAttribute("href").replace(/\D/g, ""));
+            _links[i].addEventListener("click", onclick);
+        }
+    };
+    DISPATCHER = new EldbDispatcher();
+    EldbTriggers.process(function() {
+        preloadImages(C.base64 ? [] : preload_images, function() {
+            var t_banner = '<style>.alx-bnr{position:relative;width:300px;height:600px;border:1px solid #333;box-sizing:border-box;z-index:999999;overflow:hidden}.alx-actor{position:absolute;top:0;left:0;border:0;background-position:50% 50%;background-repeat:no-repeat;background-size:100% auto}.alx-mainLink{position:absolute;top:0;left:0;width:100%;height:100%}.alx-mainLink2{position:absolute;width:155px;height:41px;left:23px;top:167px;cursor:pointer}</style><div class="alx-bnr"><svg xmlns="http://www.w3.org/2000/svg" id="300x600_Audi_R8" width="300" height="600" baseProfile="basic" preserveAspectRatio="xMidYMid slice" viewBox="0 0 300 600" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Scene1" overflow="visible"><g id="bg"><path id="Layer4_0_FILL" fill="#050709" d="M300 0H0v600h300V0z"/></g><image id="alx-city" width="300" height="600" overflow="visible" xlink:href="img/bg.jpg"/><g id="alx-car_mc"><image id="alx-car" width="300" height="151" overflow="visible" xlink:href="img/car.png" transform="translate(-7 326.9)"/><image id="alx-headlights" width="225" height="108" overflow="visible" xlink:href="img/headlights.png" transform="translate(65 347.9)"/><g id="alx-wheelmc_2" transform="matrix(.124 -.01 .05 .722 14 394)"><g id="alx-wheel_2"><image id="alx-wheel2" width="70" height="70" overflow="visible" xlink:href="img/wheel.png"/></g></g><g id="alx-wheelmc_1" transform="matrix(.298 -.02 .067 .954 73 394)"><g id="alx-wheel_1"><image id="alx-wheel1" width="70" height="70" overflow="visible" xlink:href="img/wheel.png"/></g></g></g><image id="alx-legal_min" width="59" height="38" overflow="visible" xlink:href="img/legal_min.png" transform="translate(241 562)"/><g id="alx-speed"><path id="Layer3_0_FILLa" fill="#FFF" stroke-width="1.2" d="M34.88 545.6q-.36.18-.72.42-.3.3-.54.6-.24.36-.42.72t-.24.78q-.12.36-.12.84 0 .66.24 1.2.18.54.6.9t1.02.6q.6.24 1.32.24.78 0 1.44-.24.66-.24 1.14-.6v.66h.96l1.92-6.6H40.4l-.24.48q-.42-.3-1.08-.42-.72-.18-1.38-.18-.54 0-1.02.06-.54.06-.96.18l-.84.36m-.72 3.24q0-.66.3-1.26.24-.54.78-.9.48-.36 1.08-.54.66-.24 1.38-.24.6 0 1.14.12.6.12 1.02.3l-1.08 3.9q-.54.3-1.14.48-.6.18-1.14.18-.54 0-.96-.12-.42-.06-.72-.36-.3-.24-.48-.66-.18-.36-.18-.9m-4.02-3.42q-.42-.24-1.02-.36-.6-.06-1.2-.06-.72 0-1.56.12-.9.18-1.5.42l-.24.96q.6-.24 1.5-.36.9-.18 1.68-.18.96 0 1.44.18.24.12.36.24.12.18.12.42t-.18.48q-.18.18-.54.36-.36.12-.84.24-.48.06-1.08.06H25.7l-.3.96h1.62q.96 0 1.5.18.36.06.48.24.18.18.18.42 0 .3-.18.48-.18.24-.6.36-.36.12-.9.18t-1.2.06q-1.32-.06-1.8-.12-.72-.18-1.2-.42l-.3.9q.24.18.6.3l.84.18q1.02.24 1.98.24.84 0 1.56-.12.78-.18 1.32-.42.6-.3.9-.66.36-.36.36-.96 0-.48-.36-.84-.3-.3-.96-.48l.72-.24q.36-.12.6-.36.24-.18.42-.48.12-.3.12-.66 0-.42-.24-.78-.24-.24-.72-.48m3.3-15q.06-.42.06-.9 0-.48-.18-.9-.24-.42-.66-.72-.42-.36-1.02-.54-.72-.18-1.56-.18h-3.54l-2.76 9.3h1.32l1.02-3.42h2.52q1.02 0 1.86-.24l.84-.24q.36-.12.72-.36.36-.18.6-.48.3-.24.48-.6t.3-.72m-3.84-2.22q.66 0 1.14.12.48.12.78.3.3.18.48.48.12.24.12.54 0 .42-.06.72-.12.3-.24.48-.3.42-.84.66-.48.24-1.14.36-.54.06-1.26.06h-2.1l1.08-3.72h2.04m13.26 1.68h-1.08l-.24.48q-.42-.3-1.14-.42-.72-.18-1.32-.18-.54 0-1.02.06-.54.06-.96.18l-.84.36q-.36.24-.72.42-.3.3-.54.6-.24.36-.42.72t-.24.78q-.12.36-.12.84 0 .66.24 1.2.18.54.6.9t1.02.6q.6.24 1.32.24.78 0 1.44-.24.6-.24 1.08-.6v.66h1.02l1.92-6.6m-7.32 3.72q0-.66.3-1.26.24-.54.78-.9.48-.36 1.08-.54.66-.24 1.38-.24.54 0 1.08.12.66.12 1.08.3l-1.14 3.9q-.54.3-1.08.54-.6.12-1.14.12-.54 0-.96-.06-.42-.12-.72-.42-.3-.24-.48-.66-.18-.36-.18-.9m23.28 15.12v-.06h6.24q.18-.54.18-1.2 0-.54-.24-1.02-.24-.42-.66-.78-.48-.3-1.08-.48-.6-.18-1.32-.18-.54 0-.96.06-.48.06-.9.24-.42.12-.78.36-.3.12-.6.42-.3.24-.54.54-.18.3-.36.66-.12.36-.24.78-.06.36-.06.78 0 .72.3 1.32.24.54.72.9.54.42 1.2.6.66.24 1.44.24.9 0 1.56-.18.72-.12 1.32-.42l.3-1.02q-.66.3-1.38.42-.72.12-1.56.12-.66 0-1.08-.12-.48-.12-.84-.36-.3-.3-.48-.66-.18-.42-.18-.96m.12-.96q.18-.42.42-.78.24-.36.6-.6t.84-.36q.48-.12 1.02-.12.42 0 .84.12t.72.36q.3.18.48.48t.18.66l-.06.24h-5.04m-3.54-1.08q-.24-.54-.66-.96-.36-.3-.96-.54-.6-.18-1.38-.18-.72 0-1.38.18-.66.24-1.14.54v-.6h-1.02l-2.82 9.3h1.32l.96-3.12q.42.3 1.08.42.66.18 1.32.18l1.02-.12q.48-.06.96-.18l.84-.36q.36-.24.66-.48.36-.24.6-.54.24-.36.42-.72.18-.42.3-.84.06-.42.06-.84 0-.6-.18-1.14m-1.2 1.92q-.12.36-.24.6-.3.6-.78.96-.48.36-1.14.54-.6.18-1.32.18-.6 0-1.2-.12-.54-.06-.96-.24l1.08-3.84q.54-.36 1.14-.54.6-.24 1.14-.24.6 0 1.02.18.42.12.72.36t.42.66q.18.36.18.84 0 .3-.06.66m-3.12-17.94q-.24-.24-.72-.48-.42-.24-1.02-.36-.6-.06-1.2-.06-.72 0-1.56.12-.9.18-1.5.42l-.24.96q.6-.24 1.5-.36.9-.18 1.68-.18.96 0 1.44.18.24.12.36.24.12.18.12.42t-.18.48q-.18.18-.54.36-.36.12-.84.24-.48.06-1.08.06h-1.38l-.3.96h1.62q.96 0 1.5.18.36.06.48.24.18.18.18.42 0 .3-.18.48-.18.24-.6.36-.36.18-.9.24t-1.2.06q-1.32-.06-1.8-.18-.72-.18-1.2-.42l-.3.9q.24.18.6.3l.84.18q1.02.24 1.98.24.84 0 1.56-.12.78-.18 1.32-.42.6-.3.9-.6.36-.42.36-1.02 0-.48-.36-.84-.3-.3-.96-.48l.72-.18q.36-.18.6-.42.24-.18.42-.48.12-.3.12-.66 0-.42-.24-.78m9.12.18l.3-.96h-5.88l-1.98 6.6h1.32l1.62-5.64h4.62m7.98-.18q-.48-.48-1.2-.72-.96-.18-1.56-.18-1.26.06-1.8.24-.42.12-.78.3-.36.24-.66.42-.3.24-.54.54-.24.36-.42.72t-.24.78q-.12.42-.12.9 0 .6.24 1.14.24.6.72.96.48.42 1.14.66.48.12 1.56.24.66 0 1.86-.3.42-.12.78-.3.36-.24.66-.42.3-.24.54-.54.24-.36.42-.72t.24-.78q.12-.48.12-.84 0-.66-.24-1.2-.3-.6-.72-.9m-.42 2.22q0 .6-.24 1.14-.24.54-.66.96-.42.36-.96.54-.6.12-1.26.12-.54 0-1.02-.06-.42-.18-.78-.48-.3-.3-.48-.66-.18-.42-.18-.96 0-.6.3-1.14.18-.54.6-.9.42-.42 1.02-.6.6-.18 1.26-.18.54 0 1.02.18.42.12.72.42.36.3.48.66.18.42.18.96m24.78 12.3q-.6-.18-1.38-.18-.72 0-1.38.18-.66.24-1.14.54v-.6h-1.02l-2.82 9.3h1.32l.96-3.12q.42.3 1.08.42.66.18 1.32.18l1.02-.12q.48-.06.96-.18l.84-.36q.36-.24.66-.48.36-.24.6-.54.24-.36.42-.72.18-.42.3-.84.06-.42.06-.84 0-.6-.18-1.14-.24-.54-.66-.96-.36-.3-.96-.54m-.12 1.26q.3.24.42.66.18.36.18.84 0 .3-.06.66-.12.36-.24.6-.3.6-.78.96-.48.36-1.14.54-.6.18-1.32.18-.6 0-1.2-.12-.54-.06-.96-.24l1.08-3.84q.54-.36 1.14-.54.6-.24 1.14-.24.6 0 1.02.18.42.12.72.36m-20.22 1.32l3.6-2.64H74l-3.18 2.34q-.36.3-.6.36-.3.12-.72.12h-.48l.84-2.82h-1.32l-1.92 6.6h1.32l.78-2.88h.6q.48 0 .78.12.3.06.48.36l1.86 2.4H74l-2.1-2.7q-.36-.48-.84-.66.54-.18 1.14-.6m8.28-2.76q-1.26.06-1.8.24-.42.12-.78.3-.36.18-.66.42-.3.24-.54.54-.24.36-.36.72-.18.36-.24.78-.12.42-.12.9 0 .6.24 1.14.18.6.66.96.48.42 1.14.66.48.12 1.56.24.66 0 1.86-.3.42-.12.78-.3.36-.24.66-.48.3-.18.54-.48.24-.36.42-.72t.24-.78q.12-.48.12-.84 0-.66-.24-1.2-.3-.6-.72-.96-.48-.42-1.2-.66-.96-.18-1.56-.18m-1.32 1.08q.6-.18 1.26-.18.54 0 1.02.18.42.12.72.42.36.3.48.66.18.42.18.96 0 .6-.24 1.14-.24.54-.66.96-.42.36-.96.48-.6.18-1.26.18-.54 0-1.02-.12-.42-.12-.78-.42-.3-.3-.48-.66-.18-.42-.18-.96 0-.6.3-1.14.18-.54.6-.9.42-.42 1.02-.6m-.18-16.2l-.84 2.64h-5.1l.78-2.64h-1.26l-1.98 6.6h1.32l.84-3h5.16l-.9 3h1.32l1.92-6.6h-1.26m6.96 0q-.9 0-1.56.18-.66.12-1.14.42-.48.24-.72.66-.18.42-.18.96 0 .36.12.66.12.3.36.48.18.18.54.3.3.18.66.24-.36.12-.78.48l-2.94 2.22h1.74l2.82-2.16q.3-.24.66-.36.3-.06.78-.06h.6l-.78 2.58h1.32l1.92-6.6h-3.42m-1.86 2.88q-.18-.12-.3-.3t-.12-.42q0-.3.12-.54.18-.24.42-.36.3-.18.66-.24.42-.06.9-.06h2.04l-.66 2.1h-1.92q-.78 0-1.14-.18m22.26 18.96h1.32l.84-3h5.16l-.84 3h1.26l1.92-6.6h-1.26l-.84 2.64h-5.1l.78-2.64h-1.26l-1.98 6.6m-7.74-6.6l-.78 2.58q-.42 1.08-.78 1.74-.36.66-.78 1.02-.48.24-1.08.24h-.48l-.96 3.3h1.14l.72-2.28h7.62l-.66 2.28h1.14l1.02-3.3h-1.38l1.62-5.58H98.6m.12 3.72q.3-.66.9-2.76h3.78l-1.38 4.62h-4.68q.48-.18.72-.6.36-.48.66-1.26m-1.02-18.36q-.48-.36-1.08-.54-.6-.18-1.32-.18-.54 0-.96.06-.48.06-.9.24-.42.12-.78.36-.3.18-.6.42t-.54.54q-.18.3-.36.66-.12.36-.24.78-.06.36-.06.78 0 .72.3 1.32.24.54.72.9.54.42 1.2.6.66.24 1.44.24.9 0 1.56-.18.72-.12 1.32-.42l.3-1.02q-.66.3-1.38.42-.72.18-1.56.18-.66 0-1.08-.12-.48-.18-.84-.42-.3-.3-.48-.66-.18-.42-.18-.96v-.06h6.24q.18-.54.18-1.2 0-.54-.24-1.02-.24-.42-.66-.72m-.3 1.8l-.06.24H92.3q.18-.42.42-.78.24-.36.6-.6t.84-.36q.48-.12 1.02-.12.42 0 .84.12t.72.36q.3.18.48.48t.18.66m7.38-1.44h3l.3-.96h-7.32l-.3.96h3l-1.68 5.64h1.32l1.68-5.64m10.86-.66q-.42-.18-.96-.3-.66-.12-1.2-.12l-.96.06q-.54.06-.96.18-.48.18-.84.36-.42.24-.72.42-.36.3-.6.6-.3.36-.48.72t-.24.84q-.12.36-.12.84 0 .6.24 1.14.24.54.66.9.42.36 1.02.6.6.24 1.38.24.6 0 1.26-.12.54-.12.9-.3l.3-.96q-.54.18-1.02.3-.54.06-1.08.06t-.96-.06q-.42-.18-.72-.42t-.48-.66q-.18-.36-.18-.9 0-.66.3-1.2.24-.54.78-.96.48-.36 1.08-.54.66-.18 1.32-.18.48 0 1.02.12.6.12.96.24l.3-.9m9.12 19.08q0-.42-.18-.78-.18-.3-.48-.54-.3-.24-.84-.36-.48-.12-1.2-.12h-2.4l.66-2.34h-1.26l-1.98 6.6h4.08q.78 0 1.38-.12.66-.12 1.14-.42.54-.3.78-.72.3-.48.3-1.2m-2.82-.84q.42 0 .72.06.24.06.42.18.3.24.3.66 0 .48-.18.78-.18.24-.48.42-.24.12-.66.18h-3.42l.72-2.28h2.58m9.66.3v-.06h6.24q.18-.54.18-1.2 0-.54-.24-1.02-.24-.42-.66-.78-.48-.3-1.08-.48-.6-.18-1.32-.18-.54 0-.96.06-.48.06-.9.24-.42.12-.78.36-.3.12-.6.42-.3.24-.54.54-.18.3-.36.66-.12.36-.24.78-.06.36-.06.78 0 .72.3 1.32.24.54.72.9.54.42 1.2.6.66.24 1.44.24.9 0 1.56-.18.72-.12 1.32-.42l.3-1.02q-.66.3-1.38.42-.72.12-1.56.12-.66 0-1.08-.12-.48-.12-.84-.36-.3-.3-.48-.66-.18-.42-.18-.96m.12-.96q.18-.42.42-.78.24-.36.6-.6t.84-.36q.48-.12 1.02-.12.42 0 .84.12t.72.36q.3.18.48.48t.18.66l-.06.24h-5.04m-2.88-2.64h-1.32l-1.98 6.6h1.32l1.98-6.6m-7.5-11.22h.6l-.78 2.58h1.32l1.92-6.6h-3.42q-.9 0-1.56.18-.66.12-1.14.42-.48.24-.72.66-.18.42-.18.96 0 .36.12.66.12.3.36.48.18.18.54.3.3.18.66.24-.36.12-.78.48l-2.94 2.22h1.74l2.82-2.16q.3-.24.66-.36.3-.06.78-.06m.84-.96h-1.92q-.78 0-1.14-.18-.18-.12-.3-.3t-.12-.42q0-.3.12-.54.18-.24.42-.36.3-.18.66-.24.42-.06.9-.06h2.04l-.66 2.1m15 3.54l-.66 2.28h1.14l1.02-3.24h-1.38l1.62-5.64h-6.36l-.78 2.58q-.42 1.08-.78 1.74-.36.66-.78 1.02-.48.3-1.08.3h-.48l-.96 3.24h1.14l.72-2.28h7.62m-4.5-2.88q.3-.66.9-2.76h3.78l-1.38 4.68h-4.68q.48-.24.72-.66.36-.48.66-1.26m34.56 9.24q-.42-.3-1.08-.42-.6-.18-1.44-.18-.9 0-1.74.18-.78.12-1.44.42l-.36 1.08q.9-.3 1.62-.42.84-.18 1.68-.18.6 0 .96.12.42.06.72.18.24.18.36.42t.12.54q0 .48-.3.96-.3.36-.9.9-.48.42-1.32 1.02l-5.16 3.24-.3 1.02h8.1l.36-1.02H161l2.28-1.38q1.32-.84 2.22-1.38.9-.66 1.5-1.26.54-.54.84-1.08.24-.54.24-1.14 0-.54-.18-.96-.24-.36-.66-.66m-12.84 7.32v1.44l-1.74 1.98h1.08l.72-.54q.9-.72 1.32-1.32.3-.3.42-.6t.12-.42q0-.3-.18-.42t-.54-.12h-1.2m-2.52-7.32q-.48-.3-1.08-.42-.54-.18-1.26-.18-.84 0-1.68.18-.78.12-1.5.42l-.3 1.02q.78-.24 1.68-.42.84-.12 1.56-.12l.84.06q.3.06.6.24.3.12.42.36.18.3.18.6 0 .54-.24.9-.3.3-.72.54-.36.18-.9.3t-1.08.12h-1.08l-.3 1.02h1.14q.6 0 1.08.12.48.12.78.3.3.24.42.48.18.24.18.6 0 .48-.24.84t-.66.54q-.48.24-1.02.36-.6.06-1.26.06-1.38 0-3.18-.54l-.3 1.02q.54.24 1.38.42.6.12 1.98.24.78 0 2.1-.24.54-.18 1.38-.66.3-.18.54-.36.24-.24.36-.48.3-.6.3-1.26 0-.36-.12-.66-.12-.3-.3-.54-.18-.24-.48-.42-.24-.18-.6-.3.54-.12.96-.36.42-.24.66-.54.36-.36.48-.72.18-.42.18-.96 0-.48-.24-.9-.24-.36-.66-.66m-5.04-12.9q-.96-.18-1.56-.18-1.26.06-1.8.24-.42.12-.78.3-.36.24-.66.42-.3.24-.54.54-.24.36-.42.72t-.24.78q-.12.42-.12.9 0 .6.24 1.14.24.6.72.96.48.42 1.14.66.48.12 1.56.24.66 0 1.86-.3.42-.12.78-.3.36-.24.66-.42.3-.24.54-.54.24-.36.42-.72t.24-.78q.12-.48.12-.84 0-.66-.24-1.2-.3-.6-.72-.9-.48-.48-1.2-.72m.12 1.32q.36.3.48.66.18.42.18.96 0 .6-.24 1.14-.24.54-.66.96-.42.36-.96.54-.6.12-1.26.12-.54 0-1.02-.06-.42-.18-.78-.48-.3-.3-.48-.66-.18-.42-.18-.96 0-.6.3-1.14.18-.54.6-.9.42-.42 1.02-.6.6-.18 1.26-.18.54 0 1.02.18.42.12.72.42m10.8-2.28l2.64-.54-2.1 7.02h-2.46l-.3 1.02h6.3l.3-1.02h-2.52l2.46-8.28h-.84l-3.12.72-.36 1.08m31.44 16.68q-.48-.3-1.08-.48-.6-.18-1.26-.18-.54 0-.96.06-.48.06-.9.24-.42.12-.78.36-.3.12-.6.42-.3.24-.54.54-.18.3-.36.66-.12.36-.24.78-.06.36-.06.78 0 .72.3 1.32.24.54.72.9.54.42 1.2.6.66.24 1.44.24.9 0 1.5-.18.72-.12 1.32-.42l.3-1.02q-.66.3-1.38.42-.66.12-1.5.12-.66 0-1.08-.12-.48-.12-.84-.36-.3-.3-.48-.66-.18-.42-.18-.96v-.06h6.18q.18-.54.18-1.2 0-.54-.24-1.02-.24-.42-.66-.78m-1.68.36q.42.12.72.36.3.18.48.48t.18.66l-.06.24h-4.98q.18-.42.42-.78.24-.36.6-.6t.84-.36q.48-.12 1.02-.12.42 0 .78.12m-8.4-1.02l-1.02.06q-.54.06-.96.18-.48.18-.84.36-.42.18-.72.42-.36.3-.6.6-.3.36-.48.72t-.24.84q-.12.36-.12.84 0 .6.24 1.14.24.54.66.9.42.36 1.02.6.6.24 1.38.24.6 0 1.26-.12.6-.12.96-.3l.3-.96q-.54.18-1.08.24-.54.12-1.08.12t-.96-.12q-.42-.12-.72-.36t-.48-.66q-.18-.36-.18-.9 0-.66.3-1.2.24-.54.78-.96.48-.36 1.08-.54.66-.18 1.38-.18.48 0 1.02.12.6.12.96.24l.3-.9q-.42-.18-.96-.3-.66-.12-1.2-.12m-3.96-14.58q0-.72-.24-1.32-.3-.66-.72-1.08-.72-.54-1.2-.72-1.08-.3-1.74-.3-.66 0-1.32.12-.6.18-1.14.42-.54.24-.96.6-.42.3-.78.72-.36.42-.66.96-.24.48-.42 1.02t-.3 1.2q-.06.6-.06 1.14 0 .72.24 1.32.24.66.72 1.14l.54.36q.3.24.66.36.36.12.78.18.42.12.9.12.72 0 1.32-.18.6-.12 1.14-.36.54-.24 1.02-.54.42-.36.78-.84.36-.42.6-.96.3-.48.48-1.02t.24-1.2q.12-.6.12-1.14m-1.56-.9q.12.48.12 1.02-.06 1.2-.24 1.8-.48 1.14-.84 1.62-.24.42-.6.72-.3.3-.72.54-.36.18-.78.3-.48.12-.96.12-.66 0-1.14-.18-.48-.18-.78-.6-.3-.3-.48-.78-.18-.48-.18-.96 0-.66.3-1.86l.36-.84q.18-.42.42-.78.3-.36.6-.66.36-.3.72-.54.42-.24.84-.3.42-.12.96-.12.6 0 1.14.18.42.18.78.54.3.36.48.78m11.88-.42q-.3-.66-.72-1.08-.72-.54-1.2-.72-1.08-.3-1.74-.3-.66 0-1.32.12-.6.18-1.14.42-.54.24-.96.6-.42.3-.78.72-.36.42-.66.96-.24.48-.42 1.02t-.3 1.2q-.06.6-.06 1.14 0 .72.24 1.32.24.66.72 1.14l.54.36q.3.24.66.36.36.12.78.18.42.12.9.12.72 0 1.32-.18.6-.12 1.14-.36.54-.24 1.02-.54.42-.36.78-.84.36-.42.6-.96.3-.48.48-1.02t.24-1.2q.12-.6.12-1.14 0-.72-.24-1.32m-1.32.42q.12.48.12 1.02-.06 1.2-.24 1.8-.48 1.14-.84 1.62-.24.42-.6.72-.3.3-.72.54-.36.18-.78.3-.48.12-.96.12-.66 0-1.14-.18-.48-.18-.78-.6-.3-.3-.48-.78-.18-.48-.18-.96 0-.66.3-1.86l.36-.84q.18-.42.42-.78.3-.36.6-.66.36-.3.72-.54.42-.24.84-.3.42-.12.96-.12.6 0 1.14.18.42.18.78.54.3.36.48.78m33.18 15.6l-.84 2.64h-5.16l.78-2.64h-1.26l-1.98 6.6h1.32l.84-3h5.22l-.9 3h1.32l1.92-6.6h-1.26m-22.62 0h-1.32l-1.92 6.6h1.32l.78-2.88h.6q.48 0 .78.12.3.06.48.36l1.86 2.4h1.56l-2.1-2.7q-.36-.48-.84-.66.54-.18 1.14-.6l3.6-2.64h-1.8l-3.18 2.34q-.36.3-.6.36-.3.12-.72.12h-.48l.84-2.82m7.56 0h-1.32l1.38 6.36-1.02 1.14q-.36.36-.66.54-.36.18-.72.24-.42.12-.84.12-.3 0-.66-.12l-.3 1.08q.36.12.84.12.72 0 1.32-.18.6-.12 1.08-.48.48-.3 1.02-.78.42-.42.96-1.14l5.58-6.9h-1.5l-4.14 5.28-1.02-5.28m-8.04-12.54q-.3.12-.72.12h-.48l.84-2.82h-1.32l-1.92 6.6h1.32l.78-2.88h.6q.48 0 .78.12.3.06.48.36l1.86 2.4h1.56l-2.1-2.7q-.36-.48-.84-.66.54-.12 1.14-.6l3.6-2.64h-1.8l-3.18 2.34q-.36.3-.6.36m11.22 2.34l4.02-3.36-1.5 4.92h1.26l1.98-6.6h-1.38l-4.62 3.78-2.4-3.78h-1.26l-1.98 6.6h1.26l1.5-5.22 2.28 3.66h.84m33.12 16.8h1.32l1.98-6.6h-1.32l-1.98 6.6m-1.44-3.78q-.3-.24-.84-.36-.48-.12-1.2-.12h-2.4l.66-2.34h-1.26l-1.98 6.6h4.08q.78 0 1.38-.12.66-.12 1.14-.42.54-.3.78-.72.3-.48.3-1.2 0-.42-.18-.78-.18-.3-.48-.54m-1.44.54q.24.06.42.18.3.24.3.66 0 .48-.18.78-.18.24-.48.42-.24.12-.66.18h-3.42l.72-2.28h2.58q.42 0 .72.06m-13.26-3.36l-.78 2.58q-.42 1.08-.78 1.74-.36.66-.78 1.02-.48.24-1.08.24h-.48l-.96 3.3h1.14l.72-2.28H227l-.66 2.28h1.14l1.02-3.3h-1.38l1.62-5.58h-6.3m.12 3.72q.3-.66.9-2.76h3.72l-1.38 4.62h-4.62q.48-.18.72-.6.36-.48.66-1.26m-2.28-21.66h-1.38l-7.86 9.3h1.44l7.8-9.3m7.74 2.7h-1.32l-.96 3.18q-.6.24-1.26.36-.54.12-1.32.12l-.72-.06q-.36-.06-.6-.24-.24-.12-.36-.3-.12-.24-.12-.54 0-.24.12-.72l.54-1.8h-1.32l-.54 1.8q-.18.48-.18.96t.24.84q.18.36.48.6.36.24.9.36.48.12 1.14.12.72 0 1.5-.12.54-.12 1.2-.36l-.72 2.4h1.32l1.98-6.6m14.88 21.84h1.68l.42-1.56h-1.68l-.42 1.56z"/></g><g id="alx-btn_go"><g id="black_btn"><path id="Layer14_0_FILL" fill-opacity=".2" stroke-width="1.1" d="M178.064 207.996V167H23v40.996h155.064z"/></g><g id="alx-str"><path id="Layer13_0_FILL" fill="#FFF" stroke-width="1.1" d="M168.202 188.317l-5.46-5.817-.82.776 4.806 5.096-5.078 5.596.82.72 5.732-6.37z"/></g><g id="frame"><path id="Layer12_0_FILL" fill="#FFF" stroke-width="1.1" d="M178.064 207.996V167H23v40.996h155.064m-1.092-39.888v38.78H24.092v-38.78h152.88z"/></g><g id="btn_txt"><path id="Layer11_0_FILL" fill="#FFF" stroke-width="1.1" d="M44.727 180.915h-1.474l-2.894 6.482-2.73-6.482H36.1l3.604 8.033-.055.055q-.71 1.44-1.038 1.773-.273.222-.546.332-.273.11-.656.11h-.49v1.11l.6.055q.655 0 1.146-.167.492-.166.874-.554.437-.387.82-.997.326-.61.71-1.44l3.657-8.31m6.333 5.263q0-.5-.218-.887-.218-.386-.6-.663-.383-.277-.874-.388-.546-.167-1.2-.167-.71 0-1.366.11-.546.167-.983.388v1.054q.436-.166.982-.277.6-.166 1.255-.166.71 0 1.147.333.437.332.437.83 0 .61-.436.998-.218.167-.49.278-.33.056-.766.056h-1.256v1.108h1.42q.49 0 .82.055.327.11.545.277.437.332.437.942 0 .554-.437.886-.218.166-.6.222-.328.11-.82.11-.764 0-1.42-.11-.436-.11-1.037-.333v1.165q.546.22 1.092.332.656.11 1.475.11.764 0 1.365-.165.546-.166.982-.5.383-.33.6-.72.22-.442.22-.94 0-.333-.11-.666-.11-.277-.273-.554-.38-.498-1.09-.775.545-.277.873-.72.327-.554.327-1.22m8.846-1.938H58.54v3.378h-3.767v-3.38h-1.365v8.034h1.365v-3.546h3.768v3.546h1.366v-8.033m5.296.996q.49 0 .82.11.38.112.6.333.218.22.327.553.054.333.054.83v.61h-.765q-.984 0-1.748.167-.764.166-1.31.443-.492.332-.765.83-.273.444-.273 1.11 0 .498.164.94.218.39.546.666.328.33.82.497.436.11 1.036.11.656 0 1.31-.22.547-.167 1.038-.555l.11.61h1.2v-5.43q0-.72-.218-1.274t-.6-.886q-.383-.332-.983-.443-.546-.167-1.2-.167-.766 0-1.476.22-.654.167-1.2.444v1.108q.546-.22 1.092-.387.71-.222 1.42-.222m-1.693 4.93q0-.387.163-.61.164-.33.546-.497.327-.168.873-.278.6-.11 1.365-.11h.546v1.993q-.437.333-.93.5-.49.165-1.09.165-.71 0-1.093-.277-.38-.332-.38-.886m12.448-4.765v-1.163h-6.17v1.162h2.403v6.87h1.31v-6.87h2.458m7.48 4.488q0-.554-.218-.998-.164-.443-.546-.72-.382-.332-.874-.443-.546-.167-1.256-.167h-1.638v-3.324H77.54v8.032h2.84q.765 0 1.366-.166.546-.167.928-.444.382-.332.546-.775.218-.443.218-.997m-1.802-.942q.383.332.383.942 0 .664-.438.94-.22.168-.546.278-.328.056-.765.056h-1.364v-2.55h1.475q.82 0 1.256.334m13.214-7.424v-1.274l-2.567.61q-1.092.276-1.692.72-.38.166-.654.443-.273.332-.492.665-.218.387-.382.83l-.273 1.053q-.165 1.774-.165 3.048 0 1.108.164 1.995.217.94.654 1.55.22.333.492.555.273.22.6.388.328.166.71.277.437.055.874.055.655 0 1.692-.277.655-.33 1.092-.885.437-.554.655-1.275.218-.72.218-1.606 0-.83-.164-1.607-.218-.775-.6-1.33-.437-.553-1.093-.83-.927-.333-1.582-.333t-1.256.222q-.546.166-.983.498.054-.72.218-1.218.164-.5.382-.776.273-.332.71-.554.382-.166 1.037-.332l2.403-.61m-2.785 3.934q.6 0 1.037.22.437.167.71.555.273.388.437.942.108.554.108 1.22 0 .664-.11 1.162-.108.554-.38.942-.274.387-.656.608-.437.222-1.038.222-.6 0-.983-.277-.435-.277-.708-.72-.22-.5-.328-1.22-.164-.664-.164-1.606l.055-1.44q.437-.332.928-.443.49-.166 1.092-.166m11.848-.167q-.437-.608-1.146-.885-.328-.166-.765-.222l-.928-.11-.928.11q-.382.056-.71.222-.71.277-1.147.886-.437.555-.656 1.33-.218.777-.218 1.663 0 .942.218 1.662.22.776.6 1.33.438.554 1.147.886.33.112.766.223l.928.055q.655 0 1.693-.277.655-.33 1.092-.885.435-.554.654-1.33.218-.776.218-1.662 0-.886-.218-1.662-.22-.775-.6-1.33m-1.093.777q.274.388.383.942.11.608.11 1.273 0 .72-.11 1.22-.11.553-.382.94-.272.444-.654.665-.437.222-1.092.222-.6 0-1.092-.222-.382-.22-.655-.664-.273-.388-.382-.942-.11-.5-.11-1.22 0-.664.11-1.273.11-.555.382-.943.273-.443.655-.665.49-.22 1.092-.22.655 0 1.092.22.382.222.655.665m6.39-.665h2.51v6.87h1.366v-8.033h-5.078l-.382 4.098q-.11.998-.273 1.607-.11.554-.273.83-.218.444-.655.444l-.546-.112v1.108q.326.11.763.11.492 0 .874-.165.382-.22.655-.664.273-.443.437-1.22.163-.72.272-1.827l.327-3.048m8.026-1.163h-1.365v8.032h2.84q.764 0 1.365-.166.546-.167.928-.444.382-.332.546-.775.217-.443.217-.997t-.218-.998q-.165-.443-.547-.72-.382-.332-.874-.443-.547-.167-1.256-.167h-1.638v-3.324m0 4.375h1.474q.82 0 1.256.333.382.332.382.942 0 .664-.437.94-.217.168-.545.278-.328.056-.764.056h-1.364v-2.55m17.035-4.375h-1.364v6.868h-3.276v-6.87h-1.31v6.87h-3.33v-6.87h-1.366v8.034h10.647v-8.033m8.027.94q-.437-.553-1.037-.83-.6-.277-1.42-.277t-1.474.332q-.6.277-1.038.83-.382.555-.6 1.33-.22.776-.22 1.663 0 .997.22 1.772.218.776.655 1.33.437.554 1.147.83.655.278 1.528.278.82 0 1.53-.166.654-.11 1.146-.388v-1.108q-1.365.5-2.566.5-.546 0-.983-.223-.437-.166-.71-.5-.273-.33-.437-.885-.11-.5-.164-1.163h5.242v-.554q0-.886-.218-1.55-.164-.72-.6-1.22m-1.093.61q.273.277.382.72.164.388.164.942h-3.876q.055-.554.164-.942.164-.443.382-.72.273-.277.6-.443.383-.166.82-.166.437 0 .764.167.328.166.6.443z"/></g></g><g id="alx-tagline_2"><path id="Layer2_0_FILL" fill="#FFF" stroke-width="2.294" d="M34.4 99.035h-3.685L23 126.01h3.685l6.218-21.717 5.988 14.288h2.19l14.277-14.287-6.218 21.717h3.57l7.83-26.975h-4.377L40.848 114.58 34.4 99.035M52.594 56.86q0-2.06-.69-4.002l-.923-1.943q-.574-.914-1.265-1.6-.806-.8-1.727-1.372-.922-.686-2.073-1.03-1.152-.456-2.65-.684Q41.77 46 40.158 46q-1.842 0-3.684.343-1.728.23-3.34.914-1.612.686-2.994 1.6-1.382.915-2.534 2.058-1.036 1.257-1.958 2.63-.92 1.37-1.496 2.97-.576 1.487-.922 3.087-.23 1.714-.23 3.314 0 2.172.69 4 1.152 2.4 2.074 3.43.806.8 1.727 1.486 1.037.57 2.19 1.03 1.15.456 2.532.684 1.382.23 2.994.23 1.957 0 3.8-.344 1.727-.343 3.34-1.03 1.496-.684 2.993-1.713 1.38-.916 2.532-2.06 1.152-1.142 2.073-2.4.806-1.37 1.382-2.856.69-1.486.92-3.2.347-1.6.347-3.315m-5.988-5.602q1.036 1.143 1.612 2.63.46 1.485.46 3.313-.23 3.088-.806 4.802-.345 1.143-1.036 2.172-.576 1.143-1.382 2.057-.806 1.03-1.957 1.83-1.037.8-2.188 1.372-1.268.57-2.65.914-1.497.343-3.11.343-2.302 0-4.03-.687-1.61-.457-2.647-1.6-1.037-1.03-1.497-2.515-.576-1.486-.576-3.2 0-1.6.806-4.8.46-1.258 1.036-2.287.576-1.142 1.382-2.17.92-1.03 1.843-1.715 1.036-1.03 2.303-1.6 1.266-.572 2.648-.8 1.497-.343 2.994-.343 2.303 0 4.03.57 1.727.573 2.764 1.716m26.6 50.978h17.042l.92-3.2H70.33l-7.6 26.974h20.84l.922-3.086H67.333l2.648-9.144h14.74l.922-3.086h-14.74l2.303-8.458M83.8 49.43l.92-3.087H64.57l-7.716 26.975H69.06q2.533 0 4.72-.457 2.304-.457 3.916-1.485.92-.686 1.612-1.258-.308-.685 1.152-1.486.46-.8.69-1.827.346-1.03.346-2.172 0-1.37-.576-2.514-.575-1.257-1.727-2.17-1.15-.916-2.88-1.373-1.84-.57-4.03-.57H65.03l2.418-8.574h16.35m-6.677 14.058q.346.57.346 1.372 0 1.714-.806 2.743-.69 1.028-1.958 1.6-1.15.57-2.763.8-1.268.114-2.995.114H61.46l2.65-8.915h7.253q1.727 0 2.88.343 1.15.228 1.84.8.692.457 1.038 1.143m37.08-17.145H95.313L87.6 73.318h3.8l6.793-23.89h15.085l.92-3.085m63.333 70.294q0-1.485-.69-2.857-.69-1.257-1.957-2.172-1.267-1.028-3.11-1.6-1.842-.457-4.26-.457h-6.794l2.993-10.515h-3.8l-7.715 26.975h11.976q2.073 0 5.642-.457l2.188-.686q1.036-.457 1.958-1.03.806-.456 1.497-1.256.69-.685 1.15-1.713.46-.8.69-1.944.23-1.028.23-2.286m-20.726 6.287l2.994-10.287h7.37q1.612 0 2.994.343 1.266.343 1.957.914.69.572 1.036 1.372.345.8.345 1.714 0 1.83-.805 3.086-.69 1.258-2.073 1.944-1.15.57-2.994.8-1.38.114-3.224.114h-7.6m-35.81-23.89h-3.8l-3.916 13.832q-1.728.457-4.03.8-2.188.228-3.916.228-1.382 0-2.418-.228-1.036-.23-1.727-.686-.69-.457-1.036-1.143-.345-.572-.345-1.6 0-1.6.46-2.858l2.304-8.345h-3.8l-2.304 8.458q-.576 1.83-.576 3.087 0 1.714.576 2.97.575 1.144 1.727 1.944 1.036.686 2.533 1.143 1.497.343 3.34.343 2.187 0 4.375-.343 2.304-.342 4.032-.914l-2.994 10.287h3.8l7.715-26.975m5.757 3.2h11.055l-6.91 23.775h3.8l6.794-23.774h10.94l.92-3.2h-25.563l-1.037 3.2m17.388-45.377q0-2.06-.69-4.002l-.922-1.943q-.576-.914-1.267-1.6-.807-.8-1.728-1.372-.92-.686-2.073-1.03-1.152-.456-2.534-.684-1.497-.23-3.11-.23-1.842 0-3.684.343-1.842.23-3.455.914-1.612.686-2.993 1.6-1.382.915-2.534 2.058-1.036 1.257-1.957 2.63-.92 1.37-1.497 2.97-.576 1.487-.92 3.087-.232 1.714-.232 3.314 0 2.172.69 4 1.153 2.4 2.074 3.43.806.8 1.727 1.486 1.036.57 2.188 1.03 1.15.456 2.533.684 1.382.23 2.994.23 2.073 0 3.915-.344 1.727-.343 3.34-1.03 1.497-.684 2.878-1.713 1.382-.916 2.534-2.06 1.15-1.142 2.072-2.4.805-1.37 1.38-2.856.692-1.486.922-3.2.346-1.6.346-3.315m-4.376-2.973q.46 1.486.46 3.314-.23 3.088-.805 4.802-.346 1.143-1.037 2.172-.575 1.143-1.382 2.057-.806 1.03-1.842 1.83t-2.188 1.372q-1.266.57-2.648.914-1.497.343-3.224.343-2.303 0-4.03-.687-1.613-.457-2.65-1.6-1.035-1.03-1.496-2.515-.576-1.486-.576-3.2 0-1.6.806-4.8.46-1.258 1.037-2.287.575-1.142 1.38-2.17.923-1.03 1.844-1.715 1.037-1.03 2.304-1.6 1.266-.572 2.763-.8 1.497-.343 2.994-.343 2.304 0 4.032.57 1.612.573 2.648 1.716t1.612 2.63m51.933 45.147h-3.685l-7.715 26.975h3.685l7.715-26.975M169.47 73.318h3.8l7.716-26.975h-3.8l-3.34 11.887H156.46l3.453-11.887h-3.8l-7.715 26.975h3.8l3.34-11.887h17.387L169.47 73.32m20.037-23.432q-.69.686-1.152 1.6-.46.8-.69 1.715-.116.915-.116 2.173 0 1.37.46 2.514.46 1.03 1.267 1.83.806.8 2.072 1.37 1.15.572 2.533.8-1.382.458-2.534 1.372l-11.746 10.058h5.182l11.054-9.487q1.037-.8 2.073-1.142 1.036-.343 2.648-.343h2.88l-3.11 10.973h3.686l7.83-26.975h-10.363q-4.26.23-5.988.57-3.224.916-4.376 1.716-.922.57-1.613 1.256m11.515-.457h6.103l-2.764 9.715h-5.87q-1.73 0-2.995-.115-1.267-.228-2.188-.686-.92-.57-1.382-1.257-.576-.8-.576-1.943 0-1.6.69-2.63.576-1.028 1.843-1.713 1.15-.685 2.994-1.028 1.727-.343 4.145-.343m35.236 11.658l.92-3.086h-14.853l2.303-8.573h17.042l.92-3.087h-20.84l-7.6 26.975h20.956l.922-3.2h-17.273l2.648-9.03h14.855m25.91-11.66h10.938l.92-3.085H248.35l-.923 3.086h11.055l-7.024 23.888h3.915l6.794-23.89z"/></g><g id="alx-tagline_1"><g id="alx-txt_1_2"><path id="Layer10_0_FILL" fill="#FFF" stroke-width="2.002" d="M46.512 128.13l5.202-1.002-4.202 14.33H42.71l-.6 2.203h12.406l.6-2.203h-4.902l4.802-16.934h-1.7l-6.204 1.403-.6 2.204m-3.302-3.607h-3.2l-11.807 16.232-2.502-16.232H23l3.202 19.138h2.8l14.208-19.137M35.806 88.15q-1.4 0-2.6.2-1.302.2-2.402.702-1.2.4-2.2 1.002-1.002.6-1.902 1.403-.8.8-1.5 1.904-.7.902-1.2 2.005-.402 1.002-.702 2.204-.2 1.2-.2 2.504l.1 1.603q.1.802.4 1.503.3.702.7 1.403.4.6 1 1.102.5.5 1.202.902.6.5 1.4.7.8.302 1.6.502.902.1 1.902.1 1.6 0 3.202-.2 1.5-.2 2.4-.602l.7-2.305q-3.2.902-5.6.902-1.402 0-2.503-.3-1.1-.3-2-.902-.9-.802-1.3-1.904l-.402-1.304-.1-1.503q0-1.002.202-2.104.2-1.003.6-1.804.4-.902 1-1.604.6-.7 1.3-1.302.7-.702 1.502-1.203.8-.5 1.7-.8.8-.302 1.8-.502.902-.1 1.802-.1 1.5 0 2.602.2 1.5.2 2.6.7l.6-2.103q-1-.5-2.5-.8-1.5-.202-3.202-.202m36.52 36.072q-1.302 0-2.603.2-1.2.3-2.3.802-1 .5-1.902 1.203-.8.7-1.5 1.603-.7.902-1.3 1.904-.5 1.002-.8 2.204-.4 1.102-.6 2.405-.1 1.202-.1 2.405 0 1.402.4 2.605.5 1.403 1.5 2.304l1 .902q.6.4 1.3.6.802.3 1.602.5.8.102 1.8.102 1.302 0 2.602-.3 1.2-.2 2.2-.702 1.102-.5 1.902-1.203.9-.7 1.6-1.703.7-.902 1.202-1.904.6-1.002.9-2.204.4-1.103.5-2.405.2-1.202.2-2.404 0-1.403-.5-2.605-.4-1.402-1.4-2.304-1.4-1.102-2.302-1.503-2.1-.5-3.4-.5m-2.002 2.304q.9-.3 1.8-.3 1.3 0 2.302.4.9.4 1.5 1.102.6.8 1 1.703.3.9.3 1.903-.2 2.505-.6 3.808-.9 2.405-1.6 3.407-.5.702-1.2 1.303-.6.702-1.4 1.103-.702.5-1.602.7-.9.302-1.8.302-1.302 0-2.302-.4-.9-.402-1.5-1.304-.7-.6-1-1.603-.302-.9-.302-2.003 0-1.202.6-3.707l.6-1.804q.4-.802 1.002-1.503.5-.802 1.1-1.503.7-.6 1.4-1.002.8-.4 1.702-.6m-3.802-18.94l-1.3 4.51h2.5l1.9-6.713h-3.2l4.802-16.934H57.317q-1.7 5.913-2.5 8.117-1.602 3.908-2.402 5.21-.5 1.002-1.1 1.604-.6.702-1.2 1.203-.602.4-1.202.6-.6.202-1.3.202h-1.1l-1.802 6.713h2.302l1.3-4.51h18.21m1.4-16.933l-4.102 14.73H52.215q.9-.602 1.6-1.503.8-1.002 1.5-2.305.6-1.102 2.002-4.71 1.1-2.905 2.1-6.212h8.505m22.512 2.405q0-1.303-.5-2.104-.5-.902-1.4-1.403-1.002-.6-2.302-.802-1.3-.3-2.902-.3h-6.103l-5.403 19.14h7.804q2.3 0 4.102-.302 1.2-.2 3.002-1.002.6-.3 1-.8.5-.402.8-.903.3-.7.5-1.303.1-.6.1-1.402 0-.702-.2-1.303-.2-.6-.6-1.102-.4-.4-1.1-.802-.5-.5-1.3-.8 1-.3 1.8-.702.9-.4 1.4-1.002.7-.6 1.002-1.403.3-.8.3-1.703m-5.603-2.305q.9.1 1.602.4.6.302.9.803.3.6.3 1.403 0 1.003-.4 1.704-.4.6-1.3 1.002-.8.4-2.002.5-1.1.2-2.6.2h-3.803l1.8-6.21h3.403q1.2 0 2.1.2m1.302 9.92q.3.5.3 1.302 0 .902-.5 1.603-.4.702-1.3 1.103-.802.4-2.102.6-1.2.102-2.802.102h-4.602l1.8-6.413h4.603q1.2 0 2.1.2.9.2 1.5.5.7.402 1.002 1.003m57.128 23.848l-3.402 11.723q-.3 1.303-.9 2.305-.7 1.003-1.6 1.704-.9.802-2.102 1.102-1.1.4-2.6.4-1.102 0-1.902-.2-.8-.2-1.4-.7-.5-.502-.8-1.103-.3-.6-.3-1.403 0-1.002.3-2.104l3.4-11.723h-2.7l-3.303 11.623q-.3 1.202-.3 2.204 0 1.303.4 2.405.502 1.002 1.402 1.704.9.8 2.2 1.1 1.302.402 2.803.402 2 0 3.5-.4 1.102-.302 2.903-1.204l1-1.002 1-1.302q.6-.902 1.502-3.106l3.5-12.425h-2.6m-27.814 0h-2.7l-5.404 19.138h13.007l.6-2.203h-10.306l4.802-16.934m-8.104 6.613q.2-.802.2-1.703 0-1.103-.4-1.904-.5-.903-1.3-1.504-.9-.702-2.102-1.102-1.3-.4-3-.4h-7.005l-5.502 19.137h2.7l2.002-7.113h5.002q2 0 3.602-.4l1.6-.502q.8-.3 1.5-.7.7-.402 1.2-1.003.502-.602.902-1.303.4-.702.6-1.504m-2.8-2.605q.2.502.2 1.103 0 .7-.1 1.303-.2.6-.5 1.102-.602.902-1.702 1.403-.9.4-2.2.602-1.102.2-2.403.2h-4.302l2.2-7.515h4.103q1.3 0 2.2.2 1.002.2 1.602.602.6.4.9 1m11.406-40.08h-3l-17.51 15.632 4.502-15.63h-2.6l-5.504 19.137h3.102l17.41-15.732-4.504 15.73h2.602l5.502-19.137m18.11 2.205l.6-2.204H121.35l-5.504 19.14h2.702l4.802-16.935h10.706m43.02 34.47l-1.5-1.003-1.2 1.303q-.7.9-1.1 1.803l-.2-1.202-.6-1.904-1.702.802 1 3.006q-.7-.2-1.8-.2h-1.9l-.502 1.803h1.9q1.002 0 1.902-.2-.8.5-1.5 1.402l-1.3 1.403 1.5 1.102 1.2-1.403q.6-.8 1.1-1.703l.8 3.106 1.702-.902-1-2.905q.7.1 1.8.1h1.9l.502-1.804h-1.9q-1.102 0-2.002.3.8-.5 1.6-1.403l1.3-1.503m-15.707-.6q-1.702-.302-3.803-.302-1.9 0-3.602.4-1.5.302-2.7 1.103-1.1.702-1.702 1.704-.7 1.1-.7 2.403 0 1.002.5 1.904.4.802 1.2 1.403.7.5 1.802 1.002l2.2.902q1.502.6 3.302 1.503.5.4.8.8.2.402.2 1.003 0 .802-.4 1.403-.5.6-1.3 1.102-.9.5-2.1.702-1.302.2-2.902.2-1.7 0-3.402-.3-1.4-.3-2.7-.802l-.602 2.204q1.202.5 2.603.8 1.1.2 3.9.302 1.602 0 4.204-.4 1.2-.302 3.1-1.204 1.202-.8 1.802-1.803.6-1.102.6-2.305 0-1.102-.4-1.904-.4-.8-1.2-1.402-.602-.602-1.802-1.103l-2.402-.9q-1.5-.5-3.3-1.503-.502-.4-.702-.802-.2-.4-.2-.902 0-.8.4-1.403.4-.6 1.1-1.102.7-.4 1.802-.6 1.1-.2 2.4-.2 1.802 0 3.403.3 1.3.3 2.5.8l.7-2.204q-1.1-.5-2.6-.8m-14.308-21.745l.9 4.81h2.702l-3.702-19.14h-3.002l-14.507 19.14h3.002l3.602-4.81h11.005m-2.1-12.025l1.7 9.92h-9.005l7.304-9.92m21.412-.1h7.704l.6-2.204h-17.91l-.6 2.205h7.504l-4.702 16.934h2.6l4.804-16.935m25.312 0l.6-2.204h-14.607l-5.402 19.14h14.707l.7-2.205h-12.106l1.8-6.513h10.406l.7-2.305H178.08l1.7-5.912h11.906m19.61 0l-4.802 16.934h2.6l5.504-19.14H200.19q-1.802 6.113-2.503 8.317-1.5 4.008-2.2 5.31-.5 1.003-1 1.704-.502.703-1.102 1.104-.5.5-1.1.6-.6.2-1.3.2-1.202 0-1.702-.2l-.6 2.005q.8.4 2.6.4.802 0 1.602-.2t1.4-.502q.9-.5 2.202-1.904 1.2-1.703 2.8-5.61.902-2.406 3.003-9.02h9.004m17.81 16.935l.7-2.205h-12.107l1.8-6.513h10.406l.7-2.305H220.2l1.7-5.912h11.905l.6-2.204H219.8l-5.302 19.14h14.607m17.31-5.312l10.004-10.22-4.403 15.53h2.602l5.402-19.137h-3L246.21 99.374 241.71 88.45h-2.602l-5.503 19.14h2.602l4.402-15.532 4.3 10.22h1.502z"/></g><g id="alx-txt_1_1"><path id="Layer9_0_FILL" fill="#FFF" stroke-width="2.002" d="M41.11 52.4h-3.102L23 71.74h3.102l3.7-4.81H41.21l.9 4.81h2.8l-3.8-19.34m-2.102 2.305l1.8 10.02h-9.304l7.504-10.02M68.823 52.4L65.32 64.225q-.5 1.403-1.1 2.405-.7 1-1.6 1.703-1 .8-2.2 1.102-1.202.4-2.703.4-1.2 0-2-.2t-1.4-.8q-.502-.402-.902-1.003-.3-.602-.3-1.403 0-1.103.3-2.206L57.017 52.4h-2.8l-3.503 11.724q-.3 1.203-.3 2.305 0 1.3.5 2.303.5 1.103 1.4 1.804.9.802 2.302 1.102 1.3.4 2.9.4 2.102 0 3.603-.4 1.1-.3 3-1.203l1.2-1.002 1.002-1.303q.6-.902 1.5-3.206L71.524 52.4h-2.7m25.412 7.516q0-.802-.3-1.603-.1-.702-.4-1.403-.3-.702-.7-1.203-.5-.7-1.002-1.202-.6-.5-1.4-.902-.7-.4-1.4-.7-.9-.202-1.902-.402l-9.104-.1-5.603 19.34h8.404q1.3 0 2.7-.2 1.3-.2 2.602-.702 1.1-.4 2.3-1.002 1-.602 1.902-1.503.9-.702 1.6-1.604.7-1.003 1.2-2.105.5-1.002.7-2.204.402-1.202.402-2.504m-4.503-3.708q.8.702 1.2 1.704.4 1.102.4 2.304 0 .902-.1 1.804-.3 1.002-.7 1.804-.4.8-.9 1.603-.5.8-1.1 1.403-.8.6-1.6 1.102-.8.5-1.802.8-.9.502-1.9.603-1.1.2-2.1.2h-5.304l4.403-14.93h4.8q1.602 0 2.802.4 1.2.402 1.9 1.203m15.01 15.53l.7-2.203h-3.503l4.402-14.93h3.5l.602-2.204h-9.705l-.6 2.205h3.5l-4.402 14.93h-3.502l-.6 2.204h9.605m32.417-18.337q-.9-.5-2.2-.802-1.302-.2-3.103-.2h-6.903l-5.702 19.34h2.802l2.3-7.916h2.402q1.1 0 1.6.1.5.2.9.8l5.304 7.015h3.2l-5.4-7.115q-.502-.7-1.302-1.102 1.9-.1 3.402-.6 1.4-.502 2.3-1.404 1.1-.803 1.702-1.905l.4-1.403.1-1.402q0-1.103-.4-2.004-.5-.802-1.4-1.403m-2.202 1.703q.6.3.9.802.3.5.3 1.202 0 .6-.2 1.203-.2.5-.5 1.102-.5.8-1.7 1.302-.9.4-2.402.602-1.1.2-2.5.2h-3.803l2.002-6.915h4.002q1.4 0 2.3.1.902.1 1.602.4m26.113 1.504q0-.903-.5-1.804-.602-.802-1.602-1.403-.9-.6-2.3-1.002-1.302-.4-3.003-.4-2.1 0-3.702.4-1.8.402-3 1.103l-1.202.802q-.5.5-.8 1.002-.3.6-.5 1.202-.2.6-.2 1.302 0 .6.2 1.202.2.5.6.902.6.902 2.002 1.403-2.8.7-4.002 1.602-1.1.7-1.6 1.603-.3.5-.5 1.202-.2.602-.2 1.203 0 1.102.5 2.104.5.902 1.5 1.503 1.1.7 2.6 1.102 1.202.3 3.903.4 1.6 0 4.302-.5 1.3-.302 3.202-1.203l1.2-.902q.4-.6.7-1.102.7-1.103.7-2.305 0-.902-.3-1.503-.3-.6-.8-1.102-.8-.902-2.2-1.603 1.1-.3 2.1-.702.9-.4 1.5-1.102.702-.6 1.002-1.503.4-.902.4-1.904m-5.604-2.205q.8.2 1.4.6.7.402 1 1.003.302.5.302 1.202t-.4 1.303q-.6.7-1.3 1.202-.802.5-1.902.702-1.2.3-2.502.3-1.2 0-2.2-.2-.8-.2-1.5-.7-.602-.302-.902-1.003-.3-.5-.3-1.103 0-.7.5-1.4.4-.603 1.2-1.204.8-.4 1.902-.7 1.2-.302 2.5-.302 1.302 0 2.202.3m-9.905 9.42q1.002-.5 2.302-.802 1.4-.3 2.802-.3 1.5 0 2.6.3 1.002.2 1.902.7.6.402 1 1.003.3.602.3 1.403 0 .702-.5 1.403-.5.702-1.4 1.203-1 .702-2.3 1.002-1.302.3-2.803.3-1.5 0-2.6-.3-1.102-.2-1.802-.7-.7-.502-1.1-1.103-.3-.6-.3-1.303 0-.802.5-1.604.5-.6 1.4-1.202z"/></g></g><g id="alx-audi_logo"><g id="black_logo_audi"><path id="Layer8_0_FILL" d="M300 0H0v600h300V0z"/></g><g id="audi_logo_rnd"><path id="Layer7_0_FILL" fill="#FFF" stroke-width="1.2" d="M225 320.4q8.4-8.46 8.4-20.4 0-11.94-8.4-20.34-8.46-8.46-20.4-8.46-5.1 0-9.84 1.74-4.56 1.68-8.34 4.74-3.84-3.06-8.4-4.74-4.74-1.74-9.84-1.74t-9.78 1.74q-4.56 1.68-8.4 4.74-3.84-3.06-8.34-4.74-4.74-1.74-9.84-1.74-5.04 0-9.84 1.74-4.56 1.68-8.4 4.74-3.72-3.06-8.34-4.74-4.74-1.74-9.78-1.74-12 0-20.4 8.46-8.46 8.4-8.46 20.34t8.46 20.4q8.4 8.4 20.4 8.4 5.04 0 9.78-1.74 4.62-1.62 8.34-4.68 3.84 3.06 8.4 4.68 4.8 1.74 9.84 1.74 5.1 0 9.84-1.74 4.5-1.62 8.34-4.68 3.84 3.06 8.4 4.68 4.68 1.74 9.78 1.74t9.84-1.74q4.56-1.62 8.4-4.68 3.78 3.06 8.34 4.68 4.74 1.74 9.84 1.74 11.94 0 20.4-8.4m-4.68-36.06q6.42 6.54 6.42 15.66 0 9.18-6.42 15.72-6.6 6.48-15.72 6.48-7.56 0-13.56-4.68 2.88-3.66 4.44-8.1 1.5-4.5 1.5-9.42 0-9.72-5.94-17.46 6-4.62 13.56-4.62 9.12 0 15.72 6.42m-42.9 6.3q-1.62 4.56-1.62 9.36 0 4.92 1.62 9.42 1.5 4.44 4.32 8.1-6 4.68-13.56 4.68-7.5 0-13.5-4.68 2.88-3.66 4.38-8.1 1.62-4.5 1.62-9.42 0-9.72-6-17.46 6-4.62 13.5-4.62 7.56 0 13.56 4.62-2.82 3.72-4.32 8.1m5.04 9.36q0-6.96 3.96-12.54 3.9 5.58 3.9 12.54 0 7.02-3.9 12.6-3.96-5.64-3.96-12.6m-37.08-17.46q-2.88 3.72-4.44 8.1-1.56 4.56-1.56 9.36 0 4.92 1.56 9.42 1.56 4.44 4.44 8.1-6 4.68-13.56 4.68-7.56 0-13.56-4.68 2.82-3.66 4.38-8.1 1.56-4.5 1.56-9.42 0-9.72-5.94-17.46 6-4.62 13.56-4.62 7.56 0 13.56 4.62m4.62 4.92q3.96 5.64 3.96 12.54 0 6.9-3.96 12.6-3.96-5.7-3.96-12.6 0-6.9 3.96-12.54M109.68 300q0-6.96 3.9-12.54 3.96 5.58 3.96 12.54 0 6.96-3.96 12.6-3.9-5.58-3.9-12.6m-5.1-9.36q-1.56 4.56-1.56 9.36 0 4.92 1.56 9.42 1.5 4.44 4.38 8.1-5.94 4.68-13.5 4.68-9.18 0-15.72-6.48-6.48-6.54-6.48-15.72 0-9.12 6.48-15.66 6.54-6.42 15.72-6.42 7.5 0 13.5 4.62-2.88 3.72-4.38 8.1z"/></g></g><g id="alx-audi_sport"><g id="black_logo_sport"><path id="Layer6_0_FILL" d="M300 0H0v600h300V0z"/></g><g id="logo_audi_sport"><g id="Layer5_0_FILL"><path fill="#FFF" stroke-width="1.2" d="M44.83 286.16L29.95 313.7h30l14.88-27.54h-30m25.98 2.22l-12.3 23.04H33.79l12.24-23.04h24.78m23.7-1.8h-4.98l-11.16 21.06h5.28l2.22-4.38h12.18l2.28 4.38h5.34l-11.16-21.06m1.8 13.08h-8.64l4.32-8.52 4.32 8.52m29.04-6.96h-4.62v10.68q-1.26.54-2.22.84-1.2.36-2.52.36-2.1 0-3.06-.84-.9-.9-.9-2.82v-8.22h-4.62v8.76q0 3.72 2.28 5.34 1.8 1.26 5.16 1.26 1.74-.06 3.42-.54 1.68-.54 2.76-1.38l.3 1.5h4.02V292.7m18.72 1.02q-1.08-.72-2.64-1.08-1.56-.42-3.24-.42-4.2 0-6.54 2.16-2.28 2.04-2.28 5.76 0 3.72 2.28 5.82 2.22 2.1 6.36 2.1 1.8 0 3.54-.54 1.74-.6 2.76-1.5l.36 1.62h4.02v-21.06h-4.62v7.14m-2.34 2.34q1.08.3 2.34.96v6.36q-1.26.54-2.34.84-1.26.3-2.82.3-2.34 0-3.6-1.08-1.2-1.2-1.2-3.3 0-2.1 1.2-3.24 1.26-1.08 3.6-1.08 1.56 0 2.82.24m16.32-3.36h-4.62v14.94h4.62V292.7m0-6.12h-4.62v3.96h4.62v-3.96m31.8 4.44v-3.54q-1.38-.6-3.24-.96-2.1-.42-4.5-.42-5.28 0-7.92 1.86-2.4 1.62-2.4 4.5 0 2.58 2.16 4.08 2.1 1.56 6.42 2.4 3.3.66 4.5 1.2 1.38.6 1.38 1.62 0 1.32-1.62 2.04-1.62.66-4.8.66-2.1 0-4.5-.42-1.98-.3-3.66-.9v3.6q1.44.54 3.54.96 2.34.36 4.8.36 5.46 0 8.4-1.86 2.76-1.74 2.76-4.62 0-2.64-2.22-4.2-1.98-1.44-6.42-2.28-3.3-.66-4.5-1.2-1.44-.66-1.44-1.62 0-2.58 5.52-2.58 3.66 0 7.74 1.32m24.6 8.94q0-3.6-2.22-5.64-2.28-2.1-6.24-2.1-3.78 0-6.54 2.16l-.3-1.68h-3.96v21h4.56v-7.08q1.08.72 2.76 1.14 1.56.3 3.3.3 4.14 0 6.42-2.16 2.22-2.1 2.22-5.94m-5.94-3q1.26 1.14 1.26 3.18 0 2.16-1.26 3.3-1.2 1.08-3.54 1.08-1.56 0-2.82-.3-1.14-.3-2.4-.84v-6.36q1.26-.6 2.4-.9 1.26-.24 2.82-.24 2.34 0 3.54 1.08m26.28-2.64q-2.58-2.1-7.5-2.1-4.8 0-7.5 2.22-2.58 2.04-2.58 5.7 0 3.78 2.58 5.88 2.64 2.04 7.5 2.04 4.86 0 7.5-2.16 2.64-2.04 2.64-5.76 0-3.78-2.64-5.82m-7.5 1.32q2.46 0 3.9 1.2 1.5 1.26 1.5 3.3 0 2.16-1.5 3.42-1.44 1.14-3.9 1.14-2.4 0-3.84-1.14-1.5-1.32-1.5-3.42 0-2.1 1.5-3.36 1.44-1.14 3.84-1.14m25.86-3.12q-.96-.24-2.22-.24-3.66 0-5.34 3.18l-.18-2.76h-4.2v14.94h4.62v-9.36q.6-.9 1.74-1.38 1.26-.66 3.06-.66 1.44 0 2.52.24v-3.96m9.84.18v-3.72h-3.9l-.48 3.72h-3.54v3.3h3.36v6.42q0 2.76 1.56 4.14 1.68 1.38 5.04 1.38 1.2 0 2.7-.18 1.38-.24 2.22-.54v-3.36q-1.68.48-4.02.48-1.62 0-2.28-.48-.66-.6-.66-1.98V296h6.9v-3.3h-6.9z"/><path fill="#B0242A" stroke-width="1.2" d="M58.51 311.42l12.3-23.04H46.03l-12.24 23.04h24.72z"/></g></g></g><g id="alx-black"><path id="Layer1_0_FILL" d="M300 0H0v600h300V0z"/></g></g></svg> <a class="alx-mainLink" target="_blank" href="%link1%"></a></div>';
+            C.ph.innerHTML = t_banner;
+            T = new TimelineMax();
+            listActors(C.ph);
+            C.ph.style.visibility = "";
+            var eldbGSAP = function() {
+                var API, internalAPI, isInitialized = false, fixTimer, fixShotDur = -1, fixLbl = "eldb_fix", tweensToPlay = [], listeners = {}, currentStatus, events = {
+                    STATUS: "status",
+                    PLAY: "play",
+                    PAUSE: "pause",
+                    FIX: "fix",
+                    FOUND: "found",
+                    REWIND: "rewind",
+                    STOP: "stop",
+                    READY: "ready",
+                    ERROR: "error",
+                    INFO: "info",
+                    FINISHED: "finished"
+                }, init = function() {
+                    setInterval(checkStatus, 100);
+                }, play = function() {
+                    T.play();
+                    waitForFixShot();
+                    return API;
+                }, pause = function() {
+                    T.pause();
+                    stopFixShotWaiting();
+                    return API;
+                }, stop = function() {
+                    pause();
+                    T.pause(0);
+                    return API;
+                }, replay = function() {
+                    T.play(0);
+                    waitForFixShot();
+                    return API;
+                }, goto = function(to) {
+                    if (typeof to === "string" && getLabelNames(getLablesFromTineline(T)).indexOf(to) === -1 || typeof to === "number" && (to < 0 || to > T.duration())) {
+                        console.info("NONE");
+                        return API;
+                    }
+                    T.pause(to);
+                    stopFixShotWaiting();
+                    console.info("DONE");
+                    return API;
+                }, listenTo = function(event, listener) {
+                    if (!listeners.hasOwnProperty(event)) listeners[event] = [];
+                    listeners[event].push(listener);
+                    return API;
+                }, setFixShot = function(dur) {
+                    fixShotDur = dur;
+                    waitForFixShot();
+                    return internalAPI;
+                }, waitForFixShot = function() {
+                    console.log("WAIING FOR F S");
+                    if (fixShotDur <= 0 || getLabelNames(getLablesFromTineline(T)).indexOf(fixLbl) === -1) return;
+                    console.log("WAIING FOR F S");
+                    stopFixShotWaiting();
+                    fixTimer = W.setTimeout(function() {
+                        pause();
+                        T.seek(fixLbl);
+                        if (!C.debugMode) TweenMax.pauseAll();
+                    }, fixShotDur * 1e3);
+                }, stopFixShotWaiting = function() {
+                    if (fixTimer) clearTimeout(fixTimer);
+                }, getLabelNames = function(lbls) {
+                    var names = [], i = 0;
+                    for (i; i < lbls.length; i++) names.push(lbls[i].name);
+                    return names;
+                }, dispatchEvent = function(event, data) {
+                    var i;
+                    if (listeners.hasOwnProperty(event)) for (i = 0; i < listeners[event].length; i++) listeners[event][i]({
+                        type: event,
+                        data: data
+                    });
+                }, checkStatus = function() {
+                    var status = !T.paused();
+                    if (currentStatus !== status || typeof currentStatus === "undefined") {
+                        if (status && !isInitialized) {
+                            isInitialized = true;
+                            firstPlayHandler();
+                        }
+                        currentStatus = status;
+                        dispatchEvent(status ? events.PLAY : events.PAUSE);
+                    }
+                }, firstPlayHandler = function() {
+                    if (C.fixDur > 0) setFixShot(C.fixDur);
+                }, getLablesFromTineline = function(tl) {
+                    var ar, key, labels;
+                    if (!!tl.getLabelsArray) {
+                        return tl.getLabelsArray();
+                    }
+                    ar = [];
+                    labels = tl.labels || {};
+                    for (key in labels) {
+                        ar.push({
+                            name: key,
+                            time: labels[key]
+                        });
+                    }
+                    return ar;
+                };
+                API = {
+                    play: play,
+                    pause: pause,
+                    stop: stop,
+                    replay: replay,
+                    restart: replay,
+                    goto: goto,
+                    listenTo: listenTo,
+                    get duration() {
+                        return T.duration();
+                    },
+                    get totalTime() {
+                        return T.duration();
+                    },
+                    get labels() {
+                        return getLablesFromTineline(T);
+                    },
+                    get currentLabel() {
+                        return T.currentLabel();
+                    },
+                    get currentTime() {
+                        return T.time();
+                    },
+                    get currentRatio() {
+                        return T.time() / T.duration();
+                    },
+                    get paused() {
+                        return T.paused();
+                    }
+                };
+                internalAPI = {
+                    addLegal: NOOP,
+                    setFixShot: setFixShot
+                };
+                if (C.debugMode) {
+                    W._eldb = W._eldb || {};
+                    W._eldb._debug = API;
+                }
+                init();
+                return internalAPI;
+            }();
+            (function() {
+                var API, queue, isAA = typeof EldbAA !== "undefined", start = function() {
+                    var i = 0, j = 0, labels, common = [], currentPfx = null, matching, pfx;
+                    labels = W._eldb._debug.labels;
+                    queue = [];
+                    for (i; i < labels.length; i++) if (/legal_|gif/g.test(labels[i].name)) {
+                        matching = labels[i].name.match(/\D+/i);
+                        pfx = matching[0] || null;
+                        if (currentPfx !== pfx) {
+                            currentPfx = pfx;
+                            common.push([]);
+                        }
+                        common[common.length - 1].push(labels[i]);
+                    }
+                    for (j; j < common.length; j++) {
+                        common[j].sort(labelSort);
+                        queue = queue.concat(common[j]);
+                    }
+                    if (isAA) {
+                        W._eldb._debug.stop();
+                        EldbAAUtils.waitOneTick(next);
+                    } else setTimeout(next, 5);
+                    if (!!W._eldb._debug._hideNoGIFObjects) W._eldb._debug._hideNoGIFObjects();
+                    if (!!W._eldb._debug._showOnlyGIFObjects) W._eldb._debug._showOnlyGIFObjects();
+                    return API;
+                }, labelSort = function(a, b) {
+                    var _a = a.name.match(/\d+/i), _b = b.name.match(/\d+/i);
+                    return (_a ? parseInt(_a[0], 10) : 0) - (_b ? parseInt(_b[0], 10) : 0);
+                }, next = function() {
+                    var label;
+                    if (queue.length === 0) {
+                        W._eldb._debug.goto(-1);
+                        return API;
+                    }
+                    label = queue.shift();
+                    console.info(label.name);
+                    W._eldb._debug.goto(label.name);
+                    return API;
+                };
+                API = {
+                    start: start,
+                    next: next
+                };
+                if (isAA) {
+                    EldbAA.extendDebug("gif", API);
+                } else if (_eldb._debug) {
+                    _eldb._debug.gif = API;
+                }
+            })();
+            makeClickHandler(A.G.mainLink);
+            var p2io = Power2.easeInOut, p2i = Power2.easeIn, p2o = Power2.easeOut, p4io = Power4.easeInOut, p4i = Power4.easeIn, p4o = Power4.easeOut;
+            T.add("repeat").set([ A.headlights ], {
+                autoAlpha: 0
+            }).add("start").to(A.black, 1, {
+                autoAlpha: 0,
+                ease: p2io
+            }, "start").add("car").from(A.car_mc, 3, {
+                rotation: .01,
+                scale: .6,
+                x: "-=240",
+                y: "-=20",
+                ease: p2o
+            }, "car").staggerFrom([ A.wheel1, A.wheel_2 ], 3, {
+                rotation: "-=1800",
+                transformOrigin: "50% 50%",
+                ease: p2o
+            }, 0, "car").add("tagline_1").from(A.legal_min, 1, {
+                autoAlpha: 0,
+                ease: p2io
+            }, "tagline_1").from(A.speed, 1, {
+                autoAlpha: 0,
+                ease: p2io
+            }, "tagline_1").staggerFrom([ A.txt_1_1, A.txt_1_2 ], .5, {
+                rotation: .01,
+                autoAlpha: 0,
+                x: "-=300",
+                ease: p4o
+            }, .2, "tagline_1").add("wheel", "-=1").staggerTo([ A.wheel_1, A.wheel_2 ], 3, {
+                autoAlpha: 0,
+                ease: p2i
+            }, 0, "wheel").add("tagline_2", "+=2").staggerTo([ A.txt_1_1, A.txt_1_2 ], .5, {
+                autoAlpha: 0,
+                ease: p4i
+            }, 0, "tagline_2").staggerFrom([ A.tagline_2 ], .5, {
+                rotation: .01,
+                autoAlpha: 0,
+                x: "-=300",
+                ease: p4o
+            }, 0, "tagline_2+=0.5").from(A.btn_go, 1, {
+                autoAlpha: 0,
+                ease: p2io
+            }, "tagline_2+=1").add("headlights").to(A.headlights, 1, {
+                autoAlpha: 1,
+                ease: p2io
+            }, "headlights").add("str").to(A.str, .3, {
+                x: "+=5",
+                ease: p2io
+            }, "str").to(A.str, .3, {
+                x: "-=5",
+                ease: p2io
+            }, "str+=0.3").to(A.str, .3, {
+                x: "+=5",
+                ease: p2io
+            }, "str+=0.6").to(A.str, .3, {
+                x: "-=5",
+                ease: p2io
+            }, "str+=0.9").add("audi_logo", "+=2").from(A.audi_logo, 1, {
+                autoAlpha: 0,
+                ease: p2io
+            }, "audi_logo").add("audi_sport", "+=2").from(A.audi_sport, 1, {
+                autoAlpha: 0,
+                ease: p2io
+            }, "audi_sport").add("fin", "+=2").to(A.black, 1, {
+                autoAlpha: 1,
+                ease: p2io
+            }, "fin").call(function() {
+                T.seek("repeat");
+            });
+            if (typeof eldbReady !== "undefined") {
+                eldbReady();
+            }
+        });
+    });
+    if (C.js && C.js.length) {
+        for (j = 0; j < C.js.length; j++) {
+            getScript(C.js[j]);
+        }
+    }
+})(window);
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    -webkit-touch-callout: none
+}
+
+body,
+body * {
+    border: 0;
+    font: 100%/1.5 Arial, sans-serif;
+    margin: 0;
+    outline: 0;
+    padding: 0;
+    vertical-align: baseline
+}
+
+.fit,
+#container_dc,
+#content_ad,
+.spritesheet,
+.spritesheet-img {
+    height: 400px;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 240px
+}
+
+#container_dc {
+    background-color: #fff;
+    border: 1px solid #7a7a7a;
+    box-sizing: border-box;
+    margin: auto;
+    opacity: 0;
+    overflow: hidden;
+    -moz-transform-origin: 0 0;
+    -ms-transform-origin: 0 0;
+    -o-transform-origin: 0 0;
+    -webkit-transform-origin: 0 0
+}
+
+#content_ad {
+    background: #69c;
+    left: -1px;
+    top: -1px;
+    z-index: 100
+}
+
+.spritesheet {
+    overflow: hidden
+}
+
+#heading {
+    height: 360px
+}
+
+#justice-league {
+    height: 206px
+}
+
+.copy1 {
+    position: absolute;
+    width: 240px;
+    height: 400px;
+    top: 0px
+}
+
+.copy1 .spritesheet-img {
+    top: 0px
+}
+
+#legal {
+    height: 15px;
+    top: 190px
+}
+
+#legal .spritesheet-img {
+    top: -190px
+}
+
+#cta {
+    height: 44px;
+    top: 368px
+}
+
+#cta .spritesheet-img {
+    top: -367px
+}
+
+#razor {
+    height: 183px;
+    left: -12px;
+    position: absolute;
+    top: 140px;
+    width: 100px
+}
+
+#flare-mask {
+    overflow: hidden;
+    width: 294px
+}
+
+#flare-blue {
+    height: 16px;
+    left: 119px;
+    position: absolute;
+    top: 81px;
+    width: 171px
+}
+
+#flare-white {
+    height: 85px;
+    left: 148px;
+    position: absolute;
+    top: 47px;
+    width: 126px
+}
+
+#copy2-a {
+    position: absolute;
+    width: 240px;
+    height: 400px;
+    top: 0px
+}
+
+#copy2-b {
+
+}
+
+#copy2-b .spritesheet-img {
+    top: 0px
+}
+
+#background_exit_dc {
+    background: url("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7") 0 0 repeat;
+    cursor: pointer;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 400
+}

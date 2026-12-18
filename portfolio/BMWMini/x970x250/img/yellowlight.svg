@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="86.74" height="23.71" viewBox="0 0 86.74 23.71">
+  <defs>
+    <radialGradient id="radial-gradient" cx="43.37" cy="11.85" r="38.28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fdf4bd"/>
+      <stop offset="1" stop-color="#fad873"/>
+    </radialGradient>
+  </defs>
+  <title>yellowlight</title>
+  <g id="yellowlight">
+    <polygon points="4.01 0 83.78 0 86.74 23.71 0 23.71 4.01 0" style="fill: url(#radial-gradient)"/>
+  </g>
+</svg>

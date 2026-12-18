@@ -1,0 +1,155 @@
+*{
+   margin: 0;
+}
+html,
+body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+}
+.elastic {
+    position: relative;
+    min-width: 880px;
+    max-width: 1680px;
+    height:250px;
+    background-color: black;
+    z-index: 999999;
+    overflow: hidden;
+}
+.bnr {
+    position: relative;
+    width:880px;
+    height:250px;
+    margin: 0 auto;
+    overflow: visible;
+    background-color: black;
+}
+.mainLink{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.actor {
+    position:absolute;
+    float:none;
+    background-repeat: no-repeat;
+    overflow: visible;
+}
+.black {
+    width:970px;
+    height:250px;
+    background-color: black;
+}
+.blur_cont_1 {
+    width:970px;
+    height:250px;
+}
+.blur_cont_2 {
+    width:970px;
+    height:250px;
+}
+.blur_1 {
+    width:970px;
+    height:250px;
+    background-image:url(../img/blur.jpg);
+}
+.blur_2 {
+    width:970px;
+    height:250px;
+    background-image:url(../img/blur.jpg);
+}
+.darkness {
+    width:970px;
+    height:250px;
+    background-image:url(../img/darkness.jpg);
+}
+.interior_cont {
+    width:970px;
+    height:732px;
+}
+.interior {
+    width:970px;
+    height:732px;
+    background-image:url(../img/interior.jpg);
+}
+.light_1 {
+    width:970px;
+    height:250px;
+    background-image:url(../img/light.jpg);
+}
+.light_2 {
+    width:970px;
+    height:250px;
+    background-image:url(../img/light.jpg);
+}
+.logo_big_cont {
+    width:970px;
+    height:250px;
+    background-color: black;
+}
+.logo_big {
+    width:160px;
+    height:56px;
+    left: 45%;
+    top: 50%;
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    -o-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    background: url(../img/logo_big.png) no-repeat;
+}
+.logo_sm {
+    width:110px;
+    height:38px;
+    left: 3.2%;
+    top: 10%;
+    background-image:url(../img/logo_sm.png);
+}
+.txt_1_cont {
+    width:402px;
+    height:86px;
+    left: 3.7%;
+    top: 37%;
+}
+.txt_1_1 {
+    width:317px;
+    height:46px;
+    background-image:url(../img/txt_1_1.png);
+}
+.txt_1_2 {
+    width:205px;
+    height:38px;
+    top: 50%;
+    background-image:url(../img/txt_1_2.png);
+}
+.txt_1_3 {
+    width:198px;
+    height:48px;
+    left: 50%;
+    top: 45%;
+    background-image:url(../img/txt_1_3.png);
+}
+.txt_2 {
+    width:402px;
+    height:86px;
+    left: 3.4%;
+    top: 37%;
+    background-image:url(../img/txt_2.png);
+}
+.txt_3 {
+    width:271px;
+    height:106px;
+    left: 3%;
+    top: 36%;
+    background-image:url(../img/txt_3.png);
+}
+.audiru {
+    width:126px;
+    height:12px;
+    right: 5%;
+    bottom: 10%;
+    background-image:url(../img/audiru.png);
+}
