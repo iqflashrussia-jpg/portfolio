@@ -2608,3 +2608,30 @@ padding-right: 5vw;
 
 /* Portfolio interactive slides */
 .my-iframe-int, .my-iframe-int .fancybox__content, .my-iframe-int iframe, iframe.my-iframe-int { pointer-events: auto !important; }
+
+body {
+    background-color: #171717;
+    background-image: url("../back_gradient.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.portfolio_shape_container_dark {
+    background-color: transparent;
+}
+
+/* Animated transparent cutouts */
+.portfolio_shape_container.portfolio-cutout {
+    position: relative;
+    background: transparent !important;
+}
+.portfolio-cutout > img { opacity: 0; }
+.portfolio-cutout-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: block;
+}
