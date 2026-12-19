@@ -2605,3 +2605,6 @@ padding-right: 5vw;
 }
 
 }
+
+/* Portfolio interactive slides */
+.my-iframe-int, .my-iframe-int .fancybox__content, .my-iframe-int iframe, iframe.my-iframe-int { pointer-events: auto !important; }

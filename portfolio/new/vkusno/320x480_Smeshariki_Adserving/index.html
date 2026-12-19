@@ -1,0 +1,95 @@
+<!-- Adserving Interactive v3, 2026-08-06 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>index</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1">
+    <meta name="ad.size" content="width=320,height=480">
+<script src="createjs.min.js"></script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        #animation_container,
+        #canvas {
+            width: 320px;
+            height: 480px;
+        }
+        #canvas {
+            cursor: default;
+        }
+    </style>
+<script src="index.js"></script>
+    <script>
+    function isLocal() {
+        return /^(file:)|localhost|127\.0\.0\.1|192\.168\./.test(window.location.href);
+    }
+    function clickthrough1() {
+        if (!isLocal() && window.EB && typeof EB.clickthrough === "function") {
+            EB.clickthrough();
+        }
+    }
+    function startAd() {
+        init();
+    }
+    function initEB() {
+        if (!window.EB || !window.EBG || typeof EB.isInitialized !== "function") {
+            startAd();
+            return;
+        }
+        if (!EB.isInitialized()) {
+            EB.addEventListener(EBG.EventName.EB_INITIALIZED, startAd);
+        } else {
+            startAd();
+        }
+    }
+    var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+    function init() {
+        canvas = document.getElementById("canvas");
+        anim_container = document.getElementById("animation_container");
+        dom_overlay_container = document.getElementById("dom_overlay_container");
+	var comp=AdobeAn.getComposition("C97BC7DC1376F647BD7626C0387E74F7");
+	var lib=comp.getLibrary();
+	var loader = new createjs.LoadQueue(false);
+	loader.addEventListener("fileload", function(evt){handleFileLoad(evt,comp)});
+	loader.addEventListener("complete", function(evt){handleComplete(evt,comp)});
+	var lib=comp.getLibrary();
+	loader.loadManifest(lib.properties.manifest);
+    }
+function handleFileLoad(evt, comp) {
+	var images=comp.getImages();
+	if (evt && (evt.item.type == "image")) { images[evt.item.id] = evt.result; }
+}
+function handleComplete(evt,comp) {
+	var lib=comp.getLibrary();
+	var ss=comp.getSpriteSheet();
+	var queue = evt.target;
+	var ssMetadata = lib.ssMetadata;
+	for(i=0; i<ssMetadata.length; i++) {
+		ss[ssMetadata[i].name] = new createjs.SpriteSheet( {"images": [queue.getResult(ssMetadata[i].name)], "frames": ssMetadata[i].frames} )
+	}
+	exportRoot = new lib._320x480();
+	stage = new lib.Stage(canvas);
+	stage.enableMouseOver();
+    fnStartAnimation = function() {
+		stage.addChild(exportRoot);
+		createjs.Ticker.framerate = lib.properties.fps;
+		createjs.Ticker.addEventListener("tick", stage);
+	}
+	AdobeAn.makeResponsive(false,'both',false,1,[canvas,anim_container,dom_overlay_container]);
+	AdobeAn.compositionLoaded(lib.properties.id);
+	fnStartAnimation();
+}
+    </script>
+</head>
+<body onload="init();">
+    <div id="animation_container" style="background-color:rgba(255, 255, 255, 1.00); width:320px; height:480px; position:relative;">
+        <canvas id="canvas" width="320" height="480" style="position:absolute; display:block; background-color:rgba(255, 255, 255, 1.00);"></canvas>
+        <div id="dom_overlay_container" style="pointer-events:none; overflow:hidden; width:320px; height:480px; position:absolute; left:0; top:0; display:block;"></div>
+    </div>
+</body>
+</html>
