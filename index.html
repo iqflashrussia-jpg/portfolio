@@ -19,9 +19,9 @@
 		<link rel="preload" as="style" href="libs/fancybox/fancybox.css" onload="this.rel='stylesheet'">
 		<link rel="stylesheet" href="styles/portfolio.css?v=3">
 		<script src='libs/gsap-public/minified/gsap.min.js' defer></script>
-		<script src='scripts/portfolio.js?v=2' defer></script>
+		<script src='scripts/portfolio.js?v=4292' defer></script>
 
-	<script src="scripts/fullscreen-transparent.js" defer></script>
+	<script src="scripts/fullscreen-transparent.js?v=4292" defer></script>
 	</head>
 
 	<body>
@@ -299,16 +299,18 @@
 		</div>
 		<!-- section_4 end -->
 
-		<script src="libs/fancybox/fancybox.umd.js"></script>
+		<script src="libs/fancybox/fancybox.umd.js?v=4292"></script>
 		
 		<script>
 			Fancybox.bind('[data-fancybox="iframe"]', {
 				Thumbs: false,
 				hideScrollbar: true,
 				preload: false,
-				Carousel: { preload: 0 },
+				Carousel: { preload: 0, portfolioStableSlides: true },
 				Html : {
 					autoSize: false,
+                    portfolioInline: true,
+                    preload: false,
 				},
 			})    
 		</script>

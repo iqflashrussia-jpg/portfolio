@@ -81,7 +81,7 @@ getRandom();
 
     function loadBanner(frame) {
         if (!frame.matches('iframe.fancybox__iframe')) return;
-        const src = frame.getAttribute('src');
+        const src = frame.getAttribute('data-banner-src');
         if (!src) return;
         const url = new URL(src, document.baseURI);
         if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)
@@ -94,7 +94,7 @@ getRandom();
                 return response.text();
             })
             .then(html => {
-                if (!frame.isConnected || frame.getAttribute('src') !== src) return;
+                if (!frame.isConnected || frame.getAttribute('data-banner-src') !== src) return;
                 const base = document.createElement('base');
                 base.href = new URL('.', url).href;
                 const tag = base.outerHTML;
@@ -121,7 +121,7 @@ getRandom();
         }
     });
     observer.observe(document.documentElement, {
-        childList: true, subtree: true, attributes: true, attributeFilter: ['src']
+        childList: true, subtree: true, attributes: true, attributeFilter: ['data-banner-src']
     });
     scan(document.documentElement);
 })();

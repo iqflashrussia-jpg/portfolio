@@ -7,7 +7,7 @@
   function update(frame) {
     if (!(frame instanceof HTMLIFrameElement)) return;
     let url;
-    try { url = new URL(frame.getAttribute('src') || 'about:blank', document.baseURI); } catch (_) { return; }
+    try { url = new URL(frame.getAttribute('data-banner-src') || frame.getAttribute('src') || 'about:blank', document.baseURI); } catch (_) { return; }
     const active = url.origin === location.origin && paths.has(url.pathname);
     const content = frame.closest('.fancybox__content');
     frame.classList.toggle('portfolio-fullscreen-transparent', active);
@@ -15,7 +15,7 @@
     if (!active) return;
     try {
       const doc = frame.contentDocument;
-      if (!doc || !doc.head || doc.location.pathname !== url.pathname) return;
+      if (!doc || !doc.head || !frame.hasAttribute('data-banner-src') && doc.location.pathname !== url.pathname) return;
       if (doc.getElementById('portfolio-fullscreen-transparent-style')) return;
       const style = doc.createElement('style');
       style.id = 'portfolio-fullscreen-transparent-style';
@@ -33,6 +33,6 @@
         node.querySelectorAll('iframe').forEach(update);
       }
     }
-  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'data-banner-src'] });
   document.querySelectorAll('iframe').forEach(update);
 })();
