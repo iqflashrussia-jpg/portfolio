@@ -2635,3 +2635,40 @@ body {
     pointer-events: none;
     display: block;
 }
+
+/* Compact portfolio contact header */
+.portfolio-contact-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    min-height: 76px;
+    padding: 14px clamp(16px, 3vw, 48px);
+    background: rgba(15, 15, 15, .24);
+    border-bottom: 1px solid rgba(255, 252, 225, .12);
+    color: var(--color-text);
+}
+.portfolio-contact-identity { min-width: 0; }
+.portfolio-contact-identity h1 { font-size: 19px; font-weight: 600; line-height: 1.3; }
+.portfolio-contact-role { font-size: 13px; line-height: 1.5; opacity: .75; margin-top: 3px; }
+.portfolio-contact-links { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.portfolio-contact-links a {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 38px; max-width: 100%; padding: 8px 12px;
+    border: 1px solid rgba(255, 252, 225, .22); border-radius: 8px;
+    color: inherit; text-decoration: none; font-size: 13px;
+    transition: background-color .2s, border-color .2s;
+}
+.portfolio-contact-links a:hover { background: rgba(255, 252, 225, .1); border-color: var(--color-blue); }
+.portfolio-contact-links a:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }
+.portfolio-contact-links svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.portfolio-contact-links span { overflow-wrap: anywhere; }
+/* Keep the gallery centered in the remaining viewport, allowing natural scrolling. */
+body:has(> .portfolio-contact-header) { min-height: 100vh; display: flex; flex-direction: column; }
+.portfolio-contact-header + .section_4 { width: 100%; height: auto; flex: 1 0 auto; padding: 24px 0; }
+.portfolio-contact-header + .section_4 .portfolio_container { padding-top: 0; max-width: 100%; }
+@media (max-width: 760px) {
+    .portfolio-contact-header { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .portfolio-contact-links a { min-height: 44px; }
+}
