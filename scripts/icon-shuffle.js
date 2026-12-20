@@ -10,7 +10,8 @@
     const face = a => a.querySelector('.thumbnails, .portfolio_shape_container, .portfolio_shape_container_dark');
     const holes = [];
     let slots = [], occupants = [], timer, active, lastTile, signature = '';
-    let hovering = false, visible = true;
+    let hovering = false, visible = true, keyboard = false;
+    let pointer = null;
     let remaining = 0, chainHole = null;
     const chainTiles = new Set();
     const original = tiles.map(a => a.style.transform);
@@ -41,15 +42,42 @@
       for (const fraction of [.34,.68]) addHole(tiles[Math.floor(tiles.length*fraction)]);
       const getItems = () => [...grid.children].filter(a => tiles.includes(a) || holes.includes(a));
       const rect = a => (holes.includes(a) ? a.firstElementChild : face(a)).getBoundingClientRect();
-      // Left-aligned rows share the same column centers.
+      // Count columns by horizontal wrap, not by face Y: inline images
+      // and decorative flex faces can have slightly different baselines.
       let items = getItems();
-      const firstY = rect(items[0]).top + rect(items[0]).height/2;
-      const last = rect(items[items.length-1]);
-      const lastY = last.top + last.height/2;
-      const countRow = y => items.filter(a => { const r=rect(a); return Math.abs(r.top+r.height/2-y)<2; }).length;
-      const columns = countRow(firstY), tail = countRow(lastY);
-      if (Math.abs(firstY-lastY)>2 && tail<columns) {
-        for (let n=tail; n<columns; n++) addHole(null);
+      const wrap = items.findIndex((item, i) => i > 0 &&
+        rect(item).left <= rect(items[i-1]).left + 1);
+      const columns = wrap < 0 ? items.length : wrap;
+      if (columns > 0 && wrap >= 0) {
+        const total = Math.ceil(items.length / columns) * columns;
+        const rows = total / columns;
+        const count = total - tiles.length;
+        // Spread holes across the middle, edges and bottom, keeping the
+        // first row and bottom-right tile occupied where space permits.
+        const candidates = [];
+        const offer = (r,c) => {
+          const i = r*columns+c;
+          if (r >= 1 && r < rows && c >= 0 && c < columns &&
+              i !== total-1 && !candidates.includes(i)) candidates.push(i);
+        };
+        offer(rows-1, Math.floor(columns/2));
+        offer(Math.max(1,Math.floor(rows/3)), Math.floor(columns/3));
+        offer(Math.max(1,Math.floor(rows*2/3)), columns-1);
+        offer(Math.max(1,rows-2), 0);
+        offer(rows-1, Math.floor(columns/4));
+        offer(rows-1, Math.floor(columns*3/4));
+        for (let r=1;r<rows;r++) {
+          for (let c=0;c<columns;c++) offer(r,(c+r*3)%columns);
+        }
+        // Tiny grids may need a hole in the first row as well.
+        for (let i=0;i<total-1;i++) if (!candidates.includes(i)) candidates.push(i);
+        const empty = new Set(candidates.slice(0,count));
+        holes.splice(0).forEach(h => h.remove());
+        let tileIndex=0;
+        for (let i=0;i<total;i++) {
+          if (empty.has(i)) addHole(tiles[tileIndex] || null);
+          else tileIndex++;
+        }
         items = getItems();
       }
       slots = items.map(a => {
@@ -61,7 +89,9 @@
       schedule(3000);
     }
     function paused() {
-      return hovering || !visible || document.hidden || reduced.matches || grid.contains(document.activeElement) || !!document.querySelector('.fancybox__container');
+      const r = grid.getBoundingClientRect();
+      const over = pointer && pointer.x >= r.left && pointer.x < r.right && pointer.y >= r.top && pointer.y < r.bottom;
+      return (pointer ? over : hovering) || !visible || document.hidden || reduced.matches || (keyboard && grid.contains(document.activeElement)) || !!document.querySelector('.fancybox__container');
     }
     function schedule(ms) { clearTimeout(timer); timer = setTimeout(move,ms); }
     function move() {
@@ -101,6 +131,12 @@
         schedule(remaining ? 60 : 1000+Math.random()*1800);
       };
     }
+    document.addEventListener('pointerdown', () => { keyboard=false; }, true);
+    document.addEventListener('keydown', e => { if(e.key==='Tab' || e.key.startsWith('Arrow')) keyboard=true; }, true);
+    document.addEventListener('pointermove', e => {
+      if(e.pointerType==='mouse') pointer={x:e.clientX,y:e.clientY};
+    }, {capture:true, passive:true});
+    document.documentElement.addEventListener('pointerleave', () => { pointer=null; hovering=false; });
     grid.addEventListener('pointerenter', e => { if(e.pointerType==='mouse') hovering=true; });
     grid.addEventListener('pointerleave', () => { hovering=false; });
     const check = () => {
