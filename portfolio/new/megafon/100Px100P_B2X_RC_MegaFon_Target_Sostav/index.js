@@ -1429,7 +1429,7 @@ if (reversed == null) { reversed = false; }
 	this.shape.setTransform(120,200);
 
 	this.shape_1 = new cjs.Shape();
-	this.shape_1.graphics.f("#FFFFFF").s().p("EgUTAg0MAAAhBnMAonAAAMAAABBng");
+	this.shape_1.graphics.f("rgba(255,255,255,0)").s().p("EgUTAg0MAAAhBnMAonAAAMAAABBng");
 	this.shape_1.setTransform(120,200);
 
 	this.timeline.addTween(cjs.Tween.get({}).to({state:[{t:this.shape_1},{t:this.shape}]}).wait(240));
@@ -1445,7 +1445,7 @@ lib.properties = {
 	height: 400,
 	fps: 30,
 	color: "#FFFFFF",
-	opacity: 1.00,
+	opacity: 0.00,
 	manifest: [
 		{src:"index_atlas_P_1.png", id:"index_atlas_P_1"}
 	],
